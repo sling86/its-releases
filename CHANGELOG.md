@@ -15,6 +15,15 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.33.1] - 2026-12-11
+
+### Fixed
+
+- `its entra groups add-member|remove-member` check membership first: adding an existing member or removing a non-member is reported as nothing to do and sends no write, even with `--confirm`. The remove preview says whether the user or device is a member.
+- `its unifi devices set-port-profile` gives a clean error for a bad port, switch or profile instead of "Unexpected error" and a stack trace.
+- `its teams presence get <user>` no longer suggests `its teams setup` on a missing-permission error, and says a new consent can take a few minutes to reach tokens (`its auth refresh` clears cached ones).
+- `its teams presence get` drops Graph's `@odata.context` from the output and keeps the out-of-office and status-message fields.
+
 ## [0.33.0] - 2026-12-11
 
 **Breaking:** the `gh`, `cf` and `m365` providers are gone (deprecated in 0.32.0). Use the official `gh` and `cf` CLIs, and `its entra health` / `its entra messages` for Microsoft 365 service health. Running `its gh|cf|m365` now says so. `CLOUDFLARE_API_TOKEN` is no longer a keychain secret.
