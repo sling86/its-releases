@@ -68,6 +68,7 @@ why. Edit it by hand when a write command changes.
 | `intune win32-apps upload`, `intune apps assign` | `/deviceAppManagement/mobileApps`, `.../assignments` | `DeviceManagementApps.ReadWrite.All` |
 | `intune app-configs create\|assign`, `intune update-rings create\|update\|assign`, `intune enrolment set-restriction` | `/deviceAppManagement/mobileAppConfigurations`, `/deviceManagement/deviceConfigurations`, `/deviceManagement/deviceEnrollmentConfigurations`, `/deviceManagement/windows*UpdateProfiles` | `DeviceManagementConfiguration.ReadWrite.All` |
 | `intune autopilot import\|deregister\|sync\|tag`, `intune esp update`, `intune android qr` | `/deviceManagement/importedWindowsAutopilotDeviceIdentities`, `.../windowsAutopilotDeviceIdentities`, `.../windowsAutopilotSettings/sync`, `.../androidDeviceOwnerEnrollmentProfiles/{id}/createToken` | `DeviceManagementServiceConfig.ReadWrite.All` |
+| `intune cloudpcs list\|get\|policies\|restart\|reprovision` | `/deviceManagement/virtualEndpoint/cloudPCs`, `.../reboot`, `.../reprovision`, `.../provisioningPolicies` | `CloudPC.ReadWrite.All` (covers the reads) |
 
 ## Scope table: SharePoint, OneDrive, Teams, Outlook
 

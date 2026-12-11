@@ -46,12 +46,12 @@ its <provider> <resource> [action] [args] [--flags]
 | Entra ID | `entra` | 150 commands, 26 resources | [entra.md](./entra.md) |
 | Dokploy | `dokploy` | 126 commands, 25 resources | [dokploy.md](./dokploy.md) |
 | Bitwarden | `bw` | 72 commands, 17 resources | [bw.md](./bw.md) |
-| SharePoint | `sp` | 62 commands, 12 resources | [sp.md](./sp.md) |
-| UniFi Network | `unifi` | 56 commands, 20 resources | [unifi.md](./unifi.md) |
+| SharePoint | `sp` | 66 commands, 13 resources | [sp.md](./sp.md) |
+| UniFi Network | `unifi` | 57 commands, 20 resources | [unifi.md](./unifi.md) |
 | Wrike | `wrike` | 66 commands, 17 resources | [wrike.md](./wrike.md) |
 | Azure CLI | `az` | 30 commands, 14 resources | [az.md](./az.md) |
 | Exchange Online | `exo` | 95 commands, 19 resources | [exo.md](./exo.md) |
-| Intune | `intune` | 78 commands, 24 resources | [intune.md](./intune.md) |
+| Intune | `intune` | 87 commands, 27 resources | [intune.md](./intune.md) |
 | UniFi Protect | `protect` | 16 commands, 10 resources | [protect.md](./protect.md) |
 | Power BI | `pbi` | 30 commands, 9 resources | [pbi.md](./pbi.md) |
 | Power Platform | `pa` | 16 commands, 5 resources | [pa.md](./pa.md) |

@@ -60,6 +60,7 @@ Site-aware commands accept a site code, object ID or friendly name via `--site`.
 | `src/providers/unifi/definition.ts` | definition |
 | `src/providers/unifi/port-profile-set.ts` | port profile set |
 | `src/providers/unifi/port-vlans.ts` | port vlans |
+| `src/providers/unifi/radio-set.ts` | radio set |
 
 ## Resources
 
@@ -138,6 +139,7 @@ its unifi sites sysinfo
 | Command | Description |
 |---------|-------------|
 | `its unifi aps` | AP radio stats across a site: channel, transmit power, utilisation, clients, retries and satisfaction. One row per radio; unavailable stats stay unknown. |
+| `its unifi aps set-radio <ap>` | Change one radio on an access point: transmit power, channel and/or width. Reads the AP, changes only that band's radio_table entry and sends the full radio_table back. Preview (current -> new) without --confirm; reads back after. |
 
 #### `its unifi aps`
 
@@ -152,6 +154,27 @@ AP radio stats across a site: channel, transmit power, utilisation, clients, ret
 
 ```bash
 its unifi aps
+```
+
+#### `its unifi aps set-radio <ap>`
+
+Change one radio on an access point: transmit power, channel and/or width. Reads the AP, changes only that band's radio_table entry and sends the full radio_table back. Preview (current -> new) without --confirm; reads back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--band` | `` | Radio band | — |
+| `--power` | `` | Transmit power: auto, low, medium, high or a number of dBm | — |
+| `--channel` | `` | Channel number valid for the band, or auto | — |
+| `--width` | `` | Channel width in MHz | — |
+| `--confirm` | `` | Apply the change | — |
+| `--site` | `` | Site code, ID or friendly name | — |
+
+**Examples:**
+
+```bash
+its unifi aps set-radio "Office AP" --band 5g --power low --channel 36 --site hq --confirm
 ```
 
 ---

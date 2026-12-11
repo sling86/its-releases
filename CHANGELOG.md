@@ -15,6 +15,17 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.37.0] - 2026-12-11
+
+### Added
+
+- `its unifi aps set-radio <ap> --band 2g|5g|6g [--power] [--channel] [--width]`: one radio on one AP. Changes only that band's entry and sends the full radio table; channels are checked against the UK plan.
+- `its intune cloudpcs` (list), `cloudpcs get`, `cloudpcs policies`, `cloudpcs restart` and `cloudpcs reprovision`. Reprovision wipes the PC, so it needs `--confirm` and `--confirm-name <the PC name again>`. Needs CloudPC.ReadWrite.All (declared on its-cli-admin) and a Windows 365 role.
+- `its sp libraries settings <site> <library>` and `its sp libraries set` (`--versioning`, `--major-limit`, `--minor`, `--require-checkout`, `--approval`). Lowering the version limit is warned about in the preview.
+- `its sp files checked-out <site> <library>` and `its sp files check-in <site> <library> --all | <path>...`: bulk check-in by path (the older `files checkin` takes one Graph item id).
+- `its intune profiles assign <profile> --group ... [--exclude-group] [--remove]`: device configuration and settings catalog profiles; reads, merges and sends the full assignment list.
+- `its intune edge block-urls`, `add-block-url`, `remove-block-url --policy <name>`: the Edge URLBlocklist in a settings catalog policy, merged and read back.
+
 ## [0.36.0] - 2026-12-11
 
 ### Added

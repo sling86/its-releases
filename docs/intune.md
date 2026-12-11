@@ -31,6 +31,9 @@ Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.m
 - [enrolment](#enrolment)
 - [update-rings](#update-rings)
 - [filters](#filters)
+- [profiles](#profiles)
+- [edge](#edge)
+- [cloudpcs](#cloudpcs)
 - [graph](#graph)
 
 ## Setup
@@ -1530,6 +1533,181 @@ Change an assignment filter's --rule, --name or --description. A new rule is che
 
 ```bash
 its intune filters update "Windows - Autopilot" --rule '(device.model -startsWith "Latitude")' --confirm
+```
+
+---
+
+### profiles
+
+> Source: `src/providers/intune/commands/profiles.ts`
+
+| Command | Description |
+|---------|-------------|
+| `its intune profiles assign <profile>` | Assign a configuration profile (device configuration or settings catalog policy) to groups: --group to include, --exclude-group to exclude (both repeatable or comma-separated). --remove takes the named groups off instead. Graph's assign call replaces the whole list, so this reads the current assignments, merges and sends the full list. Previews the result without --confirm; reads back after. |
+
+#### `its intune profiles assign <profile>`
+
+Assign a configuration profile (device configuration or settings catalog policy) to groups: --group to include, --exclude-group to exclude (both repeatable or comma-separated). --remove takes the named groups off instead. Graph's assign call replaces the whole list, so this reads the current assignments, merges and sends the full list. Previews the result without --confirm; reads back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--group` | `` | Group id or exact name to include | — |
+| `--exclude-group` | `` | Group id or exact name to exclude | — |
+| `--remove` | `` | Remove the named group(s) instead of adding | — |
+| `--confirm` | `` | Apply the change | — |
+
+**Examples:**
+
+```bash
+its intune profiles assign "Edge policy" --group "All Staff" --confirm
+
+its intune profiles assign "Edge policy" --exclude-group "Kiosks" --confirm
+
+its intune profiles assign "Edge policy" --group "All Staff" --remove --confirm
+```
+
+---
+
+### edge
+
+> Source: `src/providers/intune/commands/edge.ts`
+
+| Command | Description |
+|---------|-------------|
+| `its intune edge block-urls` | Show the Edge URL block list. With --policy, that settings catalog policy; without it, every policy that has an Edge URLBlocklist setting. |
+| `its intune edge add-block-url <url>` | Add URL patterns to the Edge URLBlocklist in a settings catalog policy. Reads the current list, merges, sends the whole setting back. --create makes the policy (Windows, unassigned) when no policy has that name. Previews without --confirm; reads back after. |
+| `its intune edge remove-block-url <url>` | Take URL patterns off the Edge URLBlocklist in a settings catalog policy. Reads the current list, drops the exact matches, sends the whole setting back. Previews without --confirm; reads back after. |
+
+#### `its intune edge block-urls`
+
+Show the Edge URL block list. With --policy, that settings catalog policy; without it, every policy that has an Edge URLBlocklist setting.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--policy` | `` | Settings catalog policy id or exact name | — |
+
+**Examples:**
+
+```bash
+its intune edge block-urls
+
+its intune edge block-urls --policy "Edge block list"
+```
+
+#### `its intune edge add-block-url <url>`
+
+Add URL patterns to the Edge URLBlocklist in a settings catalog policy. Reads the current list, merges, sends the whole setting back. --create makes the policy (Windows, unassigned) when no policy has that name. Previews without --confirm; reads back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--policy` | `` | Settings catalog policy id or exact name | — |
+| `--create` | `` | Create the policy if it does not exist | — |
+| `--confirm` | `` | Apply the change | — |
+
+**Examples:**
+
+```bash
+its intune edge add-block-url example.com "*.bad.net" --policy "Edge block list" --confirm
+```
+
+#### `its intune edge remove-block-url <url>`
+
+Take URL patterns off the Edge URLBlocklist in a settings catalog policy. Reads the current list, drops the exact matches, sends the whole setting back. Previews without --confirm; reads back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--policy` | `` | Settings catalog policy id or exact name | — |
+| `--confirm` | `` | Apply the change | — |
+
+**Examples:**
+
+```bash
+its intune edge remove-block-url example.com "*.bad.net" --policy "Edge block list" --confirm
+```
+
+---
+
+### cloudpcs
+
+> Source: `src/providers/intune/commands/cloudpcs.ts`
+
+| Command | Description |
+|---------|-------------|
+| `its intune cloudpcs` | List Windows 365 Cloud PCs: name, user, status, provisioning policy, service plan, last login (when Graph returns it). Needs CloudPC.Read.All. Read-only. |
+| `its intune cloudpcs get <pc>` | Show one Cloud PC by id, exact name or exact user principal name. Read-only. |
+| `its intune cloudpcs policies` | List Windows 365 provisioning policies (what new and reprovisioned Cloud PCs are built from). Needs CloudPC.Read.All. Read-only. |
+| `its intune cloudpcs restart <pc>` | Restart (reboot) a Cloud PC. Whoever is signed in loses unsaved work. Exact name or id only. Previews without --confirm. Needs CloudPC.ReadWrite.All. |
+| `its intune cloudpcs reprovision <pc>` | REPROVISION a Cloud PC: WIPES it and rebuilds it from its provisioning policy. Everything on it is lost and the user is disconnected. its cannot tell whether you are signed in to that PC, so it needs --confirm AND --confirm-name <the PC's name>. Exact name or id only. Needs CloudPC.ReadWrite.All. |
+
+#### `its intune cloudpcs`
+
+List Windows 365 Cloud PCs: name, user, status, provisioning policy, service plan, last login (when Graph returns it). Needs CloudPC.Read.All. Read-only.
+
+**Examples:**
+
+```bash
+its intune cloudpcs list
+```
+
+#### `its intune cloudpcs get <pc>`
+
+Show one Cloud PC by id, exact name or exact user principal name. Read-only.
+
+**Examples:**
+
+```bash
+its intune cloudpcs get CPC-tony
+```
+
+#### `its intune cloudpcs policies`
+
+List Windows 365 provisioning policies (what new and reprovisioned Cloud PCs are built from). Needs CloudPC.Read.All. Read-only.
+
+**Examples:**
+
+```bash
+its intune cloudpcs policies
+```
+
+#### `its intune cloudpcs restart <pc>`
+
+Restart (reboot) a Cloud PC. Whoever is signed in loses unsaved work. Exact name or id only. Previews without --confirm. Needs CloudPC.ReadWrite.All.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--confirm` | `` | Apply the change | — |
+
+**Examples:**
+
+```bash
+its intune cloudpcs restart CPC-tony --confirm
+```
+
+#### `its intune cloudpcs reprovision <pc>`
+
+REPROVISION a Cloud PC: WIPES it and rebuilds it from its provisioning policy. Everything on it is lost and the user is disconnected. its cannot tell whether you are signed in to that PC, so it needs --confirm AND --confirm-name <the PC's name>. Exact name or id only. Needs CloudPC.ReadWrite.All.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--confirm` | `` | Apply the change | — |
+| `--confirm-name` | `` | The Cloud PC's name, typed again | — |
+
+**Examples:**
+
+```bash
+its intune cloudpcs reprovision CPC-tony --confirm --confirm-name CPC-tony
 ```
 
 ---

@@ -11,6 +11,7 @@ Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.m
 - [sites](#sites)
 - [drives](#drives)
 - [lists](#lists)
+- [libraries](#libraries)
 - [files](#files)
 - [search](#search)
 - [permissions](#permissions)
@@ -51,6 +52,7 @@ SharePoint can use dedicated credentials (`SP_CLIENT_ID`/`SP_CLIENT_SECRET`) or 
 | `src/providers/sp/find-group.ts` | find group |
 | `src/providers/sp/inheritance.ts` | inheritance |
 | `src/providers/sp/item-grant.ts` | item grant |
+| `src/providers/sp/library-settings.ts` | library settings |
 | `src/providers/sp/role-level.ts` | role level |
 | `src/providers/sp/share-scope.ts` | share scope |
 
@@ -397,12 +399,58 @@ its sp lists delete-item <site-id> --list <list-id> --item <item-id> --confirm
 
 ---
 
+### libraries
+
+> Source: `src/providers/sp/commands/libraries.ts`
+
+| Command | Description |
+|---------|-------------|
+| `its sp libraries settings <site> <library>` | Versioning, major/minor version limits, require check-out and content approval for a document library (SharePoint REST). |
+| `its sp libraries set <site> <library>` | Change a document library's settings: versioning, major version limit, minor versions, require check-out, content approval. Only the flags you give change. Lowering --major-limit deletes the oldest versions of each file on its next edit. Without --confirm, shows the change and warnings and does nothing. Reads it back. |
+
+#### `its sp libraries settings <site> <library>`
+
+Versioning, major/minor version limits, require check-out and content approval for a document library (SharePoint REST).
+
+**Examples:**
+
+```bash
+its sp libraries settings https://example.sharepoint.com/sites/Finance "Documents"
+```
+
+#### `its sp libraries set <site> <library>`
+
+Change a document library's settings: versioning, major version limit, minor versions, require check-out, content approval. Only the flags you give change. Lowering --major-limit deletes the oldest versions of each file on its next edit. Without --confirm, shows the change and warnings and does nothing. Reads it back.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--versioning` | `` | Keep version history | — |
+| `--major-limit` | `` | Major versions to keep (1-50000; needs versioning on) | — |
+| `--minor` | `` | Draft (minor) versions | — |
+| `--require-checkout` | `` | People must check a file out to edit it | — |
+| `--approval` | `` | Content approval | — |
+| `--confirm` | `` | Apply the change | — |
+
+**Examples:**
+
+```bash
+its sp libraries set https://example.sharepoint.com/sites/Finance "Documents" --versioning on --major-limit 50 --dry-run
+
+its sp libraries set https://example.sharepoint.com/sites/Finance "Documents" --require-checkout off --confirm
+```
+
+---
+
 ### files
 
 > Source: `src/providers/sp/commands/files.ts`
 
 | Command | Description |
 |---------|-------------|
+| `its sp files checked-out <site> <library>` | Files checked out in a document library, who has them and when they were last modified (a checked-out file keeps its last-modified time from when it was checked out). SharePoint REST. |
+| `its sp files check-in <site> <library> [path]` | Check in checked-out files in a library as a major version: --all, or server-relative paths starting with /. Not the same as `files checkin`, which does one item by Graph id. Without --confirm, lists what would be checked in and does nothing. Reports each file and reads the list back. |
 | `its sp files download` | Download a drive item to disk (--out) or pipe binary-safe to stdout. Resolves the pre-signed @microsoft.graph.downloadUrl from item metadata and fetches that — `sp graph get .../content` corrupts binary on the UTF-8 path. |
 | `its sp files upload <siteId>` | Upload a text file. Stream a local file to the resource. |
 | `its sp files folder <siteId>` | Create a folder under a parent item. |
@@ -414,6 +462,36 @@ its sp lists delete-item <site-id> --list <list-id> --item <item-id> --confirm
 | `its sp files checkin <siteId>` | Check in a file. Releases the lock after editing. |
 | `its sp files versions <siteId>` | List file version history. Returns version history for a file. |
 | `its sp files restore <siteId>` | Restore a file to a previous version. Restore a soft-deleted item from trash. |
+
+#### `its sp files checked-out <site> <library>`
+
+Files checked out in a document library, who has them and when they were last modified (a checked-out file keeps its last-modified time from when it was checked out). SharePoint REST.
+
+**Examples:**
+
+```bash
+its sp files checked-out https://example.sharepoint.com/sites/Finance "Documents"
+```
+
+#### `its sp files check-in <site> <library> [path]`
+
+Check in checked-out files in a library as a major version: --all, or server-relative paths starting with /. Not the same as `files checkin`, which does one item by Graph id. Without --confirm, lists what would be checked in and does nothing. Reports each file and reads the list back.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--all` | `` | Check in every checked-out file in the library | — |
+| `--comment` | `` | Check-in comment (up to 1023 characters) | — |
+| `--confirm` | `` | Check the files in | — |
+
+**Examples:**
+
+```bash
+its sp files check-in https://example.sharepoint.com/sites/Finance "Documents" --all --dry-run
+
+its sp files check-in https://example.sharepoint.com/sites/Finance "Documents" "/sites/Finance/Shared Documents/a.docx" --comment "Done" --confirm
+```
 
 #### `its sp files download`
 

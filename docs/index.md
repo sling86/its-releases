@@ -15,12 +15,12 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [entra.md](./entra.md) | Entra ID — 150 commands across 26 resources |
 | [dokploy.md](./dokploy.md) | Dokploy — 126 commands across 25 resources |
 | [bw.md](./bw.md) | Bitwarden — 72 commands across 17 resources |
-| [sp.md](./sp.md) | SharePoint — 62 commands across 12 resources |
-| [unifi.md](./unifi.md) | UniFi Network — 56 commands across 20 resources |
+| [sp.md](./sp.md) | SharePoint — 66 commands across 13 resources |
+| [unifi.md](./unifi.md) | UniFi Network — 57 commands across 20 resources |
 | [wrike.md](./wrike.md) | Wrike — 66 commands across 17 resources |
 | [az.md](./az.md) | Azure CLI — 30 commands across 14 resources |
 | [exo.md](./exo.md) | Exchange Online — 95 commands across 19 resources |
-| [intune.md](./intune.md) | Intune — 78 commands across 24 resources |
+| [intune.md](./intune.md) | Intune — 87 commands across 27 resources |
 | [protect.md](./protect.md) | UniFi Protect — 16 commands across 10 resources |
 | [pbi.md](./pbi.md) | Power BI — 30 commands across 9 resources |
 | [pa.md](./pa.md) | Power Platform — 16 commands across 5 resources |
@@ -34,7 +34,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [yodeck.md](./yodeck.md) | Yodeck — 3 commands across 2 resources |
 | [purview.md](./purview.md) | Purview — 2 commands across 2 resources |
 
-**22 providers** · **278 resources** · **1061 commands**
+**22 providers** · **282 resources** · **1075 commands**
 
 ### [Tactical RMM](./rmm.md)
 
@@ -153,7 +153,8 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [sites](./sp.md#sites) | list, get, search, root, subsites, structure, storage | `src/providers/sp/commands/sites.ts` |
 | [drives](./sp.md#drives) | list, root, folder, get, recent | `src/providers/sp/commands/drives.ts` |
 | [lists](./sp.md#lists) | list, get, columns, items, create-item, update-item, delete-item | `src/providers/sp/commands/lists.ts` |
-| [files](./sp.md#files) | download, upload, folder, delete, share, copy, move, checkout, checkin, versions, restore | `src/providers/sp/commands/files.ts` |
+| [libraries](./sp.md#libraries) | settings, set | `src/providers/sp/commands/libraries.ts` |
+| [files](./sp.md#files) | checked-out, check-in, download, upload, folder, delete, share, copy, move, checkout, checkin, versions, restore | `src/providers/sp/commands/files.ts` |
 | [search](./sp.md#search) | list | `src/providers/sp/commands/search.ts` |
 | [permissions](./sp.md#permissions) | find-group, roles, list, item, share, links, grant-app, remove, grant, revoke, inheritance, set-level, break-inheritance, restore-inheritance | `src/providers/sp/commands/permissions.ts` |
 | [groups](./sp.md#groups) | list, members, add-member, remove-member | `src/providers/sp/commands/groups.ts` |
@@ -168,7 +169,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | Resource | Actions | Source |
 |----------|---------|--------|
 | [sites](./unifi.md#sites) | list, health, sysinfo | `src/providers/unifi/commands/sites.ts` |
-| [aps](./unifi.md#aps) | list | `src/providers/unifi/commands/devices.ts` |
+| [aps](./unifi.md#aps) | list, set-radio | `src/providers/unifi/commands/devices.ts` |
 | [devices](./unifi.md#devices) | list, get, ports, restart, locate, upgrade, provision, power-cycle, set-port-profile, leds, poe | `src/providers/unifi/commands/devices.ts` |
 | [clients](./unifi.md#clients) | list, get, search, locate, inventory, set-alias, set-note, set-fixed-ip, block, unblock, reconnect, offline | `src/providers/unifi/commands/clients.ts` |
 | [guests](./unifi.md#guests) | authorise, unauthorise | `src/providers/unifi/commands/clients.ts` |
@@ -280,6 +281,9 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [enrolment](./intune.md#enrolment) | restrictions, set-restriction, create-restriction, assign-restriction | `src/providers/intune/commands/enrolment.ts` |
 | [update-rings](./intune.md#update-rings) | list, get, create, update, assign, device | `src/providers/intune/commands/update-rings.ts` |
 | [filters](./intune.md#filters) | list, get, update | `src/providers/intune/commands/filters.ts` |
+| [profiles](./intune.md#profiles) | assign | `src/providers/intune/commands/profiles.ts` |
+| [edge](./intune.md#edge) | block-urls, add-block-url, remove-block-url | `src/providers/intune/commands/edge.ts` |
+| [cloudpcs](./intune.md#cloudpcs) | list, get, policies, restart, reprovision | `src/providers/intune/commands/cloudpcs.ts` |
 | [graph](./intune.md#graph) | get, post, patch, put, delete | — |
 
 ### [UniFi Protect](./protect.md)
@@ -1005,7 +1009,12 @@ its
 │   │   ├── create-item <siteId>
 │   │   ├── update-item <siteId>
 │   │   └── delete-item <siteId>
+│   ├── libraries
+│   │   ├── settings <site> <library>
+│   │   └── set <site> <library>
 │   ├── files
+│   │   ├── checked-out <site> <library>
+│   │   ├── check-in <site> <library> [path]
 │   │   ├── download
 │   │   ├── upload <siteId>
 │   │   ├── folder <siteId>
@@ -1059,7 +1068,9 @@ its
 │   │   ├── (list)
 │   │   ├── health
 │   │   └── sysinfo
-│   ├── aps (list)
+│   ├── aps
+│   │   ├── (list)
+│   │   └── set-radio <ap>
 │   ├── devices
 │   │   ├── (list)
 │   │   ├── get <mac>
@@ -1442,6 +1453,17 @@ its
 │   │   ├── (list)
 │   │   ├── get <filter>
 │   │   └── update <filter>
+│   ├── profiles assign <profile>
+│   ├── edge
+│   │   ├── block-urls
+│   │   ├── add-block-url <url>
+│   │   └── remove-block-url <url>
+│   ├── cloudpcs
+│   │   ├── (list)
+│   │   ├── get <pc>
+│   │   ├── policies
+│   │   ├── restart <pc>
+│   │   └── reprovision <pc>
 │   └── graph
 │       ├── get <path>
 │       ├── post <path>
@@ -2031,10 +2053,12 @@ src/
 │   │   │   ├── assignments.ts
 │   │   │   ├── audit.ts
 │   │   │   ├── autopilot.ts
+│   │   │   ├── cloudpcs.ts
 │   │   │   ├── compliance.ts
 │   │   │   ├── coverage.ts
 │   │   │   ├── devices.ts
 │   │   │   ├── doctor.ts
+│   │   │   ├── edge.ts
 │   │   │   ├── enrolment.ts
 │   │   │   ├── esp.ts
 │   │   │   ├── filters.ts
@@ -2043,6 +2067,7 @@ src/
 │   │   │   ├── lookup.ts
 │   │   │   ├── manage.ts
 │   │   │   ├── policies.ts
+│   │   │   ├── profiles.ts
 │   │   │   ├── remediations.ts
 │   │   │   ├── scripts.ts
 │   │   │   ├── update-rings-device.ts
@@ -2162,6 +2187,7 @@ src/
 │   │   │   ├── files.ts
 │   │   │   ├── groups.ts
 │   │   │   ├── index.ts
+│   │   │   ├── libraries.ts
 │   │   │   ├── lists.ts
 │   │   │   ├── onenote.ts
 │   │   │   ├── pages.ts
@@ -2175,6 +2201,7 @@ src/
 │   │   ├── find-group.ts
 │   │   ├── inheritance.ts
 │   │   ├── item-grant.ts
+│   │   ├── library-settings.ts
 │   │   ├── role-level.ts
 │   │   ├── share-scope.ts
 │   │   └── types.ts
@@ -2218,6 +2245,7 @@ src/
 │   │   ├── definition.ts
 │   │   ├── port-profile-set.ts
 │   │   ├── port-vlans.ts
+│   │   ├── radio-set.ts
 │   │   └── types.ts
 │   ├── wrike/
 │   │   ├── commands/
