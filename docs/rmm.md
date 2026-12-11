@@ -29,6 +29,7 @@ Other providers: [entra](./entra.md) · [dokploy](./dokploy.md) · [bw](./bw.md)
 - [printers](#printers)
 - [dell](#dell)
 - [firewall](#firewall)
+- [bitlocker](#bitlocker)
 
 ## Setup
 
@@ -1877,6 +1878,7 @@ its rmm terminal logout
 | `its rmm printers <agent>` | Printers on an agent: driver, port, shared, status, default, and how many jobs are queued. --jobs lists the queued documents too. |
 | `its rmm printers clear-queue <agent>` | Delete queued print jobs on an agent — one printer (--printer) or --all. --restart-spooler also stops the spooler, clears its spool folder and starts it again (the fix for a job that won't delete). Without --confirm, lists what would go. |
 | `its rmm printers drivers <agent>` | Printer drivers installed on an agent. Use a Name from here as --driver for `printers add`. |
+| `its rmm printers remove-driver <agent> <driver>` | Remove an installed printer driver by exact name (Remove-PrinterDriver). Refuses, and lists them, if any printer queue still uses it. --package also deletes the driver package from the driver store (pnputil /delete-driver, no /force, so Windows refuses if it is still in use). Reads back with Get-PrinterDriver. Without --confirm, previews. Requires an online agent. |
 | `its rmm printers add <agent>` | Add a printer to an agent. --port as an IPv4 address creates a TCP/IP port of that name first (Add-PrinterPort); anything else must be an existing port name. The driver must already be installed (see `printers drivers`). Reads the printer back with Get-Printer. Without --confirm, previews. Requires an online agent; offline or overdue agents fail before any script is sent. |
 | `its rmm printers remove <agent> <name>` | Remove a printer from an agent by exact name (the port and driver stay). Reads back with Get-Printer. Without --confirm, previews. Requires an online agent; offline or overdue agents fail before any script is sent. |
 
@@ -1976,6 +1978,25 @@ Printer drivers installed on an agent. Use a Name from here as --driver for `pri
 
 ```bash
 its rmm printers drivers WKS-9
+```
+
+#### `its rmm printers remove-driver <agent> <driver>`
+
+Remove an installed printer driver by exact name (Remove-PrinterDriver). Refuses, and lists them, if any printer queue still uses it. --package also deletes the driver package from the driver store (pnputil /delete-driver, no /force, so Windows refuses if it is still in use). Reads back with Get-PrinterDriver. Without --confirm, previews. Requires an online agent.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--package` | `` | Also delete the driver package from the driver store | — |
+| `--confirm` | `` | Remove the driver | — |
+
+**Examples:**
+
+```bash
+its rmm printers remove-driver WKS-9 "HP Universal Printing PCL 6" --confirm
+
+its rmm printers remove-driver WKS-9 "HP Universal Printing PCL 6" --package --confirm
 ```
 
 #### `its rmm printers add <agent>`
@@ -2114,6 +2135,50 @@ Remove one firewall rule by exact DisplayName. Refuses wildcards, no match, and 
 
 ```bash
 its rmm firewall remove WKS-9 "Label printer" --confirm
+```
+
+---
+
+### bitlocker
+
+> Source: `src/providers/rmm/commands/bitlocker.ts`
+
+| Command | Description |
+|---------|-------------|
+| `its rmm bitlocker suspend <agent>` | Suspend BitLocker protection on C: for a number of reboots (--reboots, 1-15, default 1), e.g. before a BIOS update. Reads the status back. Never prints recovery passwords or key protectors. Without --confirm, previews. Online agent, exact hostname or agent ID. |
+| `its rmm bitlocker resume <agent>` | Resume BitLocker protection on C:. Reads the status back. Never prints recovery passwords or key protectors. Without --confirm, previews. Online agent, exact hostname or agent ID. |
+
+#### `its rmm bitlocker suspend <agent>`
+
+Suspend BitLocker protection on C: for a number of reboots (--reboots, 1-15, default 1), e.g. before a BIOS update. Reads the status back. Never prints recovery passwords or key protectors. Without --confirm, previews. Online agent, exact hostname or agent ID.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--reboots` | `` | Reboots to stay suspended for (1-15, default 1) | — |
+| `--confirm` | `` | Suspend protection | — |
+
+**Examples:**
+
+```bash
+its rmm bitlocker suspend WKS-9 --confirm
+```
+
+#### `its rmm bitlocker resume <agent>`
+
+Resume BitLocker protection on C:. Reads the status back. Never prints recovery passwords or key protectors. Without --confirm, previews. Online agent, exact hostname or agent ID.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--confirm` | `` | Resume protection | — |
+
+**Examples:**
+
+```bash
+its rmm bitlocker resume WKS-9 --confirm
 ```
 
 ---

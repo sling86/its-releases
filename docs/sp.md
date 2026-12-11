@@ -50,6 +50,7 @@ SharePoint can use dedicated credentials (`SP_CLIENT_ID`/`SP_CLIENT_SECRET`) or 
 | `src/providers/sp/definition.ts` | definition |
 | `src/providers/sp/find-group.ts` | find group |
 | `src/providers/sp/inheritance.ts` | inheritance |
+| `src/providers/sp/item-grant.ts` | item grant |
 | `src/providers/sp/share-scope.ts` | share scope |
 
 ## Resources
@@ -719,6 +720,8 @@ its sp search "quarterly report" --watch
 | `its sp permissions links <siteId>` | Every sharing link on a site's document libraries — who it's for (anyone / organisation / named people), view or edit, expiry, password. Scans every library for items with their own permissions (a link breaks inheritance), then reads only those. --max-items caps the scan, with a warning. Link URLs are credentials and stay redacted unless --include-secrets. |
 | `its sp permissions grant-app <siteId>` | Grant the it-cli app (or another app via --app) a Sites.Selected role on one site. Useful for bootstrapping the role needed by `its sp groups *`. Requires Sites.FullControl.All on the CALLING credentials — typically via a separate admin app (SP_ADMIN_CLIENT_ID/SP_ADMIN_CLIENT_SECRET) or a one-off elevation. |
 | `its sp permissions remove <siteId>` | Remove a sharing permission. Permanent — use --confirm. |
+| `its sp permissions grant <site> <item>` | Give people or groups direct access to a folder or file, with no sharing link (Graph /invite, sign-in required). Refuses external or guest addresses unless --allow-external. On an item that inherits, the first grant breaks inheritance and copies the parent's permissions onto it. Without --confirm, shows who, what role, which item and its current permissions, and changes nothing. Reads it back. |
+| `its sp permissions revoke <site> <item>` | Take away the direct grant a person or group holds on a folder or file. Only direct permissions held by that one principal are deleted; inherited permissions, sharing links and permissions shared with other people are never touched (they are listed as skipped). Without --confirm, shows what would go. Reads it back. |
 | `its sp permissions inheritance <site> <target>` | Does a list, library, folder or file have its own permissions (inheritance broken) or inherit from its parent? Give a list or library title, or a server-relative path starting with / for a folder or file. A library's root folder has no item of its own, so use the library title for the whole library. |
 | `its sp permissions break-inheritance <site> <target>` | Stop a list, library, folder or file inheriting permissions from its parent. By default the current grants are copied across first, so nobody loses access; --no-copy starts it empty (only the person running this keeps access). Items below it that already had their own permissions are left alone. Without --confirm, shows the current state only. Reads it back. |
 | `its sp permissions restore-inheritance <site> <target>` | Make a list, library, folder or file inherit from its parent again. This THROWS AWAY its own permissions, including any sharing links made on it, so people who only had access through them lose it. Without --confirm, shows the current state only. Reads it back. |
@@ -880,6 +883,50 @@ Remove a sharing permission. Permanent — use --confirm.
 its sp permissions remove example.sharepoint.com,1a2b3c4d,5e6f7a8b --drive b!xY7 --item 01Q3JEFH --permission aTowIzQuZg --confirm
 
 its sp permissions remove <site-id> --drive <drive-id> --item <item-id> --permission <permission-id> --confirm
+```
+
+#### `its sp permissions grant <site> <item>`
+
+Give people or groups direct access to a folder or file, with no sharing link (Graph /invite, sign-in required). Refuses external or guest addresses unless --allow-external. On an item that inherits, the first grant breaks inheritance and copies the parent's permissions onto it. Without --confirm, shows who, what role, which item and its current permissions, and changes nothing. Reads it back.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--to` | `` | Comma-separated UPNs or group email addresses | — |
+| `--role` | `` | read or write | — |
+| `--drive` | `` | Drive ID (default: the site's main document library) | — |
+| `--notify` | `` | Email the people (default: no email) | — |
+| `--message` | `` | Text for the email (with --notify) | — |
+| `--allow-external` | `` | Allow addresses outside the tenant (guests) | — |
+| `--confirm` | `` | Make the grant | — |
+
+**Examples:**
+
+```bash
+its sp permissions grant https://example.sharepoint.com/sites/Finance "/Payroll" --to jo@example.com --role read
+
+its sp permissions grant https://example.sharepoint.com/sites/Finance "/Payroll" --to jo@example.com,al@example.com --role write --confirm
+```
+
+#### `its sp permissions revoke <site> <item>`
+
+Take away the direct grant a person or group holds on a folder or file. Only direct permissions held by that one principal are deleted; inherited permissions, sharing links and permissions shared with other people are never touched (they are listed as skipped). Without --confirm, shows what would go. Reads it back.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--to` | `` | Comma-separated UPNs or group email addresses | — |
+| `--drive` | `` | Drive ID (default: the site's main document library) | — |
+| `--confirm` | `` | Delete the grant | — |
+
+**Examples:**
+
+```bash
+its sp permissions revoke https://example.sharepoint.com/sites/Finance "/Payroll" --to jo@example.com
+
+its sp permissions revoke https://example.sharepoint.com/sites/Finance "/Payroll" --to jo@example.com --confirm
 ```
 
 #### `its sp permissions inheritance <site> <target>`

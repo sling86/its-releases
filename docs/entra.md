@@ -70,6 +70,7 @@ Service health and message-centre commands need `ServiceHealth.Read.All` and `Se
 | `src/providers/entra/health-client.ts` | health client |
 | `src/providers/entra/health-types.ts` | health types |
 | `src/providers/entra/licence-assignments.ts` | licence assignments |
+| `src/providers/entra/named-location.ts` | named location |
 | `src/providers/entra/odata.ts` | odata |
 | `src/providers/entra/pim-admin.ts` | pim admin |
 | `src/providers/entra/pim-policy.ts` | pim policy |
@@ -1267,6 +1268,7 @@ its entra tap revoke jane.smith@example.com <method-id>
 | `its entra ca report-only [policy]` | Sign-ins that report-only CA policies WOULD have blocked or interrupted if enforced (results reportOnlyFailure / reportOnlyInterrupted). The dry run before switching a policy on. Optional [policy] narrows to one policy by id or name. |
 | `its entra ca named-locations` | List trusted/named locations referenced by CA policies |
 | `its entra ca create-named-location <name>` | Create a Conditional Access named location: an IP range list (--ip, CIDR, comma-separated) or countries (--countries, two-letter codes). Previews without --confirm. Creating one changes nothing until a policy uses it. |
+| `its entra ca update-named-location <location>` | Edit an existing IP named location: add or remove CIDR ranges (v4 and v6), rename it, or flip trusted. Graph REPLACES ipRanges on PATCH, so this reads the location, merges, and sends the full list. Refuses to remove the last range. Previews the before/after without --confirm; reads back after. Country locations are not supported (recreate them). |
 
 #### `its entra ca`
 
@@ -1500,6 +1502,26 @@ Create a Conditional Access named location: an IP range list (--ip, CIDR, comma-
 
 ```bash
 its entra ca create-named-location "Chi office" --ip 203.0.113.0/24 --trusted --confirm
+```
+
+#### `its entra ca update-named-location <location>`
+
+Edit an existing IP named location: add or remove CIDR ranges (v4 and v6), rename it, or flip trusted. Graph REPLACES ipRanges on PATCH, so this reads the location, merges, and sends the full list. Refuses to remove the last range. Previews the before/after without --confirm; reads back after. Country locations are not supported (recreate them).
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--add-range` | `` | CIDR range(s) to add, comma-separated | — |
+| `--remove-range` | `` | CIDR range(s) to remove, comma-separated | — |
+| `--name` | `` | New display name | — |
+| `--trusted` | `` | Mark trusted or not | — |
+| `--confirm` | `` | Apply the change | — |
+
+**Examples:**
+
+```bash
+its entra ca update-named-location "Chi office" --add-range 198.51.100.0/24 --confirm
 ```
 
 ---
@@ -2397,6 +2419,7 @@ its entra doctor --watch
 |---------|-------------|
 | `its entra apps register <name>` | Bootstrap a new Entra app registration end-to-end — creates the application, its service principal, and a 12-month client secret. Returns the appId, objectId, SP id, and the plaintext secret (only shown once). |
 | `its entra apps add-cert <app>` | Add a certificate credential to an app registration WITHOUT dropping the existing ones (Graph replaces the whole keyCredentials list, so this sends existing + new). Refuses a certificate whose thumbprint is already on the app. Reads back and prints the thumbprint and expiry. |
+| `its entra apps remove-cert <app> <cert>` | Remove one certificate (by keyId or SHA-1 thumbprint) from an app registration. Graph replaces the whole keyCredentials list, so this sends the existing list minus that one. Refuses when it is the app's last credential (no other certificate or client secret). Previews without --confirm; reads back after. |
 | `its entra apps add-password <app>` | Rotate / add a client secret on an existing app registration. The plaintext secretText is only returned once. |
 | `its entra apps secrets` | Credential expiry dashboard — every client secret and certificate across all app registrations, with days-left and a status of EXPIRED, expiring (within --warn-days), long-lived (>2y), or ok. |
 | `its entra apps rotate <app>` | Mint a new client secret on an app registration and store it straight into the OS keychain (--env-key), Bitwarden (--bw), and/or a mode-0600 file (--to-file, for handing straight to `dokploy env set --from-file`). Additive — existing credentials are untouched unless --prune-expired. Output carries a fingerprint, never the secret (unless --include-secrets). Fails closed: if every storage target fails (locked vault, unavailable keychain) the new credential is rolled back and nothing is printed — pass --include-secrets to accept the secret on stderr instead. |
@@ -2449,6 +2472,23 @@ Add a certificate credential to an app registration WITHOUT dropping the existin
 its entra apps add-cert its-sp-groups-reader --cert ./its-sp.pem --name its-sp-2026 --confirm
 ```
 
+#### `its entra apps remove-cert <app> <cert>`
+
+Remove one certificate (by keyId or SHA-1 thumbprint) from an app registration. Graph replaces the whole keyCredentials list, so this sends the existing list minus that one. Refuses when it is the app's last credential (no other certificate or client secret). Previews without --confirm; reads back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--confirm` | `` | Remove it | — |
+
+**Examples:**
+
+```bash
+# Other certificates are kept. Refuses to remove the app's last credential.
+its entra apps remove-cert its-sp-groups-reader 48F2F8FF9C32A8448E965CE0C3CCBFE609F1EE8A --confirm
+```
+
 #### `its entra apps add-password <app>`
 
 Rotate / add a client secret on an existing app registration. The plaintext secretText is only returned once.
@@ -2497,6 +2537,8 @@ Mint a new client secret on an app registration and store it straight into the O
 | `--bw` | `` | Upsert a "<app> - <secret name>" login item in the Bitwarden Infrastructure folder | — |
 | `--to-file` | `` | Also write the secret to this path (created 0600 / owner-only) so it can be handed to another command — pairs with `its dokploy env set <app> KEY --from-file <path>`. Delete the file once consumed. | — |
 | `--prune-expired` | `` | Also remove credentials that had already expired before this rotation (prompts per credential unless --confirm) | — |
+| `--cert` | `` | Rotate a CERTIFICATE instead of a secret: add this public certificate file (PEM/DER) next to the existing ones. Needs --confirm; previews without it. No secret is minted, so the sink flags are not used. | — |
+| `--remove-old` | `` | With --cert: a SECOND run, once the new certificate is live on whatever uses it, that removes EVERY other certificate from the app (it refuses unless the --cert one is already on it). Client secrets are untouched. | — |
 | `--confirm` | `` | Skip the interactive confirmation | — |
 
 **Examples:**

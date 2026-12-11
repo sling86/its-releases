@@ -65,6 +65,7 @@ On Windows, the certificate lives in the current user's cert store (`Cert:\Curre
 | `src/providers/exo/room-scripts.ts` | room scripts |
 | `src/providers/exo/rooms-assess.ts` | rooms assess |
 | `src/providers/exo/transport-rule-scripts.ts` | transport rule scripts |
+| `src/providers/exo/windows-timezones.ts` | windows timezones |
 
 ## Resources
 
@@ -1150,7 +1151,8 @@ its exo forwarding remove-mailbox accounts@example.com "Allow Accountancy Forwar
 | `its exo rooms events <room>` | What is booked in a room over a window. Same calendar Graph sees, shown room-first — start, end, subject, organiser and whether the room accepted. |
 | `its exo rooms set-calendar-permission <room> <user>` | Grant or change CALENDAR-only access to a mailbox. Use this rather than `mailboxes add-permission`, which grants FullAccess to the whole mailbox. Adds the entry or updates an existing one, then reads the result back. |
 | `its exo rooms create <name>` | Create a room mailbox (New-Mailbox -Room). Preview without --confirm; reads the room back after. |
-| `its exo rooms set-processing <room>` | Change a room's booking policy (Set-CalendarProcessing). Only the flags you give are changed. Preview without --confirm; reads the policy back after. Flags only switch things on — to turn AllowConflicts or auto-accept off, use Exchange PowerShell. |
+| `its exo rooms set-processing <room>` | Change a room's booking policy (Set-CalendarProcessing). Only the flags you give are changed. Preview without --confirm; reads the policy back after. --auto-accept and --allow-conflicts take on\|off (a bare flag means on); auto-accept off sets AutoUpdate. |
+| `its exo rooms set-timezone <room> <timezone>` | Set a room's working-hours time zone (Set-MailboxCalendarConfiguration -WorkingHoursTimeZone). Takes a Windows time zone name, not an IANA one. Preview without --confirm; reads it back after. |
 | `its exo rooms set-place <room>` | Change a room's place details (Set-Place) — capacity, building, floor, city. Only the flags you give are changed. Preview without --confirm; reads the place back after. |
 | `its exo rooms diagnose <room>` | Why a room declined a booking. Reads the booking policy, working hours, calendar permissions and accepted domains in one go, then names the rules that would decline. Free/busy cannot answer this — a room declines on policy, not only on conflicts. |
 
@@ -1241,13 +1243,13 @@ its exo rooms create "Chi-3-Board-Room" --email chi-3-board@example.com --capaci
 
 #### `its exo rooms set-processing <room>`
 
-Change a room's booking policy (Set-CalendarProcessing). Only the flags you give are changed. Preview without --confirm; reads the policy back after. Flags only switch things on — to turn AllowConflicts or auto-accept off, use Exchange PowerShell.
+Change a room's booking policy (Set-CalendarProcessing). Only the flags you give are changed. Preview without --confirm; reads the policy back after. --auto-accept and --allow-conflicts take on|off (a bare flag means on); auto-accept off sets AutoUpdate.
 
 **Flags:**
 
 | Flag | Alias | Description | Default |
 |------|-------|-------------|---------|
-| `--auto-accept` | `` | Set AutomateProcessing to AutoAccept | — |
+| `--auto-accept` | `` | on: AutomateProcessing AutoAccept; off: AutoUpdate | — |
 | `--allow-conflicts` | `` | Allow double-booking | — |
 | `--booking-window` | `` | How many days ahead it can be booked (0-1080) | — |
 | `--max-duration` | `` | Longest booking in minutes (1-525600) | — |
@@ -1256,7 +1258,25 @@ Change a room's booking policy (Set-CalendarProcessing). Only the flags you give
 **Examples:**
 
 ```bash
-its exo rooms set-processing Chi-2-RD-Meeting-Room@example.com --auto-accept --booking-window 90 --max-duration 240 --confirm
+its exo rooms set-processing Chi-2-RD-Meeting-Room@example.com --auto-accept on --booking-window 90 --max-duration 240 --confirm
+
+its exo rooms set-processing Chi-2-RD-Meeting-Room@example.com --allow-conflicts off --auto-accept off --confirm
+```
+
+#### `its exo rooms set-timezone <room> <timezone>`
+
+Set a room's working-hours time zone (Set-MailboxCalendarConfiguration -WorkingHoursTimeZone). Takes a Windows time zone name, not an IANA one. Preview without --confirm; reads it back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--confirm` | `` | Required to change | — |
+
+**Examples:**
+
+```bash
+its exo rooms set-timezone Chi-2-RD-Meeting-Room@example.com "GMT Standard Time" --confirm
 ```
 
 #### `its exo rooms set-place <room>`

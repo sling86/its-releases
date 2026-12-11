@@ -11,15 +11,15 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [README](../README.md) | Quick start, examples, setup |
 | [cli.md](./cli.md) | CLI reference — usage, options, output modes |
 | [global.md](./global.md) | Global commands — 25 commands that take no provider |
-| [rmm.md](./rmm.md) | Tactical RMM — 92 commands across 21 resources |
-| [entra.md](./entra.md) | Entra ID — 145 commands across 26 resources |
+| [rmm.md](./rmm.md) | Tactical RMM — 95 commands across 22 resources |
+| [entra.md](./entra.md) | Entra ID — 147 commands across 26 resources |
 | [dokploy.md](./dokploy.md) | Dokploy — 126 commands across 25 resources |
 | [bw.md](./bw.md) | Bitwarden — 72 commands across 17 resources |
-| [sp.md](./sp.md) | SharePoint — 59 commands across 12 resources |
+| [sp.md](./sp.md) | SharePoint — 61 commands across 12 resources |
 | [unifi.md](./unifi.md) | UniFi Network — 56 commands across 20 resources |
 | [wrike.md](./wrike.md) | Wrike — 66 commands across 17 resources |
 | [az.md](./az.md) | Azure CLI — 30 commands across 14 resources |
-| [exo.md](./exo.md) | Exchange Online — 89 commands across 18 resources |
+| [exo.md](./exo.md) | Exchange Online — 90 commands across 18 resources |
 | [intune.md](./intune.md) | Intune — 71 commands across 24 resources |
 | [protect.md](./protect.md) | UniFi Protect — 16 commands across 10 resources |
 | [pbi.md](./pbi.md) | Power BI — 30 commands across 9 resources |
@@ -34,7 +34,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [yodeck.md](./yodeck.md) | Yodeck — 3 commands across 2 resources |
 | [purview.md](./purview.md) | Purview — 2 commands across 2 resources |
 
-**22 providers** · **275 resources** · **1033 commands**
+**22 providers** · **276 resources** · **1041 commands**
 
 ### [Tactical RMM](./rmm.md)
 
@@ -58,9 +58,10 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [custom-fields](./rmm.md#custom-fields) | list, set | `src/providers/rmm/commands/custom-fields.ts` |
 | [accounts](./rmm.md#accounts) | roles, users, apikeys, provision | `src/providers/rmm/commands/accounts.ts` |
 | [terminal](./rmm.md#terminal) | list, login, status, logout | `src/providers/rmm/commands/terminal.ts` |
-| [printers](./rmm.md#printers) | set-default, set-driver, set-port, list, clear-queue, drivers, add, remove | `src/providers/rmm/commands/printers.ts` |
+| [printers](./rmm.md#printers) | set-default, set-driver, set-port, list, clear-queue, drivers, remove-driver, add, remove | `src/providers/rmm/commands/printers.ts` |
 | [dell](./rmm.md#dell) | updates | `src/providers/rmm/commands/printers.ts` |
 | [firewall](./rmm.md#firewall) | list, add, remove | `src/providers/rmm/commands/firewall.ts` |
+| [bitlocker](./rmm.md#bitlocker) | suspend, resume | `src/providers/rmm/commands/bitlocker.ts` |
 
 ### [Entra ID](./entra.md)
 
@@ -74,7 +75,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [roles](./entra.md#roles) | list, members, assign, remove, assignments | `src/providers/entra/commands/roles.ts` |
 | [signin](./entra.md#signin) | list, summary, explain, suspicious | `src/providers/entra/commands/signin.ts` |
 | [tap](./entra.md#tap) | create, list, revoke | `src/providers/entra/commands/tap.ts` |
-| [ca](./entra.md#ca) | list, enabled, get, patch, exclude-guests, create, delete, exclude-user, unexclude-user, why-blocked, report-only, named-locations, create-named-location | `src/providers/entra/commands/ca.ts` |
+| [ca](./entra.md#ca) | list, enabled, get, patch, exclude-guests, create, delete, exclude-user, unexclude-user, why-blocked, report-only, named-locations, create-named-location, update-named-location | `src/providers/entra/commands/ca.ts` |
 | [authmethods](./entra.md#authmethods) | user, remove, mfa-state, set-mfa-state, sspr, report, policy, get, enable, disable, patch | `src/providers/entra/commands/auth-methods.ts` |
 | [consent](./entra.md#consent) | list, add-scope, remove-scope, app-roles, app-role-grant, app-role-revoke | `src/providers/entra/commands/consent.ts` |
 | [xtenant](./entra.md#xtenant) | default, trust-mfa, trust-device, partners, partner-add, partner-set | `src/providers/entra/commands/xtenant.ts` |
@@ -87,7 +88,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [break-glass](./entra.md#break-glass) | audit | `src/providers/entra/commands/break-glass.ts` |
 | [whoami](./entra.md#whoami) | show | `src/providers/entra/commands/whoami.ts` |
 | [doctor](./entra.md#doctor) | list | `src/providers/entra/commands/doctor.ts` |
-| [apps](./entra.md#apps) | register, add-cert, add-password, secrets, rotate, plan, apply, permissions, export, audit, usage, assignments, assign, unassign | `src/providers/entra/commands/apps.ts` |
+| [apps](./entra.md#apps) | register, add-cert, remove-cert, add-password, secrets, rotate, plan, apply, permissions, export, audit, usage, assignments, assign, unassign | `src/providers/entra/commands/apps.ts` |
 | [admin-bootstrap](./entra.md#admin-bootstrap) | run | `src/providers/entra/commands/admin-bootstrap.ts` |
 | [pim](./entra.md#pim) | list, activate, deactivate, assign, unassign, eligible, settings, set | `src/providers/entra/commands/pim.ts` |
 | [sync](./entra.md#sync) | status, logs, provision | `src/providers/entra/commands/sync.ts` |
@@ -154,7 +155,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [lists](./sp.md#lists) | list, get, columns, items, create-item, update-item, delete-item | `src/providers/sp/commands/lists.ts` |
 | [files](./sp.md#files) | download, upload, folder, delete, share, copy, move, checkout, checkin, versions, restore | `src/providers/sp/commands/files.ts` |
 | [search](./sp.md#search) | list | `src/providers/sp/commands/search.ts` |
-| [permissions](./sp.md#permissions) | find-group, roles, list, item, share, links, grant-app, remove, inheritance, break-inheritance, restore-inheritance | `src/providers/sp/commands/permissions.ts` |
+| [permissions](./sp.md#permissions) | find-group, roles, list, item, share, links, grant-app, remove, grant, revoke, inheritance, break-inheritance, restore-inheritance | `src/providers/sp/commands/permissions.ts` |
 | [groups](./sp.md#groups) | list, members, add-member, remove-member | `src/providers/sp/commands/groups.ts` |
 | [recycle-bin](./sp.md#recycle-bin) | list | `src/providers/sp/commands/recycle-bin.ts` |
 | [onenote](./sp.md#onenote) | notebooks, sections, pages, page | `src/providers/sp/commands/onenote.ts` |
@@ -242,7 +243,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [autoreply](./exo.md#autoreply) | get, enable, disable | `src/providers/exo/commands/autoreply.ts` |
 | [recipients](./exo.md#recipients) | search, send-as, add-send-as, remove-send-as | `src/providers/exo/commands/recipients.ts` |
 | [forwarding](./exo.md#forwarding) | check, allow-mailbox, remove-mailbox | `src/providers/exo/commands/forwarding.ts` |
-| [rooms](./exo.md#rooms) | list, processing, calendar-permissions, events, set-calendar-permission, create, set-processing, set-place, diagnose | `src/providers/exo/commands/rooms.ts` |
+| [rooms](./exo.md#rooms) | list, processing, calendar-permissions, events, set-calendar-permission, create, set-processing, set-timezone, set-place, diagnose | `src/providers/exo/commands/rooms.ts` |
 | [app-access](./exo.md#app-access) | list, test | `src/providers/exo/commands/app-access.ts` |
 | [audit](./exo.md#audit) | search | `src/providers/exo/commands/audit.ts` |
 | [sharing-policies](./exo.md#sharing-policies) | list, get, create, add-domain, assign | `src/providers/exo/commands/sharing.ts` |
@@ -567,13 +568,17 @@ its
 │   │   ├── (list) <agent>
 │   │   ├── clear-queue <agent>
 │   │   ├── drivers <agent>
+│   │   ├── remove-driver <agent> <driver>
 │   │   ├── add <agent>
 │   │   └── remove <agent> <name>
 │   ├── dell updates <agent>
-│   └── firewall
-│       ├── (list) <agent>
-│       ├── add <agent>
-│       └── remove <agent> <name>
+│   ├── firewall
+│   │   ├── (list) <agent>
+│   │   ├── add <agent>
+│   │   └── remove <agent> <name>
+│   └── bitlocker
+│       ├── suspend <agent>
+│       └── resume <agent>
 ├── entra
 │   ├── health
 │   │   ├── overview
@@ -651,7 +656,8 @@ its
 │   │   ├── why-blocked <user>
 │   │   ├── report-only [policy]
 │   │   ├── named-locations
-│   │   └── create-named-location <name>
+│   │   ├── create-named-location <name>
+│   │   └── update-named-location <location>
 │   ├── authmethods
 │   │   ├── user <user_id>
 │   │   ├── remove <user_id>
@@ -708,6 +714,7 @@ its
 │   ├── apps
 │   │   ├── register <name>
 │   │   ├── add-cert <app>
+│   │   ├── remove-cert <app> <cert>
 │   │   ├── add-password <app>
 │   │   ├── secrets
 │   │   ├── rotate <app>
@@ -1015,6 +1022,8 @@ its
 │   │   ├── links <siteId>
 │   │   ├── grant-app <siteId>
 │   │   ├── remove <siteId>
+│   │   ├── grant <site> <item>
+│   │   ├── revoke <site> <item>
 │   │   ├── inheritance <site> <target>
 │   │   ├── break-inheritance <site> <target>
 │   │   └── restore-inheritance <site> <target>
@@ -1302,6 +1311,7 @@ its
 │   │   ├── set-calendar-permission <room> <user>
 │   │   ├── create <name>
 │   │   ├── set-processing <room>
+│   │   ├── set-timezone <room> <timezone>
 │   │   ├── set-place <room>
 │   │   └── diagnose <room>
 │   ├── app-access
@@ -1941,6 +1951,7 @@ src/
 │   │   ├── health-client.ts
 │   │   ├── health-types.ts
 │   │   ├── licence-assignments.ts
+│   │   ├── named-location.ts
 │   │   ├── odata.ts
 │   │   ├── pim-admin.ts
 │   │   ├── pim-policy.ts
@@ -1974,7 +1985,8 @@ src/
 │   │   ├── room-scripts.ts
 │   │   ├── rooms-assess.ts
 │   │   ├── transport-rule-scripts.ts
-│   │   └── types.ts
+│   │   ├── types.ts
+│   │   └── windows-timezones.ts
 │   ├── hr/
 │   │   ├── absence.ts
 │   │   ├── client.ts
@@ -2089,6 +2101,7 @@ src/
 │   │   │   ├── accounts.ts
 │   │   │   ├── agents.ts
 │   │   │   ├── alerts.ts
+│   │   │   ├── bitlocker.ts
 │   │   │   ├── checks.ts
 │   │   │   ├── custom-fields.ts
 │   │   │   ├── dashboard.ts
@@ -2133,6 +2146,7 @@ src/
 │   │   ├── definition.ts
 │   │   ├── find-group.ts
 │   │   ├── inheritance.ts
+│   │   ├── item-grant.ts
 │   │   ├── share-scope.ts
 │   │   └── types.ts
 │   ├── teams/

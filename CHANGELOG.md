@@ -15,6 +15,19 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.34.0] - 2026-12-11
+
+### Added
+
+- `its sp permissions grant <site> <item> --to <upn|group>... --role read|write`: direct access to a folder or file with no sharing link (Graph `/invite`, sign-in required, no email unless `--notify`). Outside or guest addresses are refused unless `--allow-external`. On an item that inherits, the first grant breaks inheritance. `its sp permissions revoke <site> <item> --to ...` removes only that principal's own direct grant; inherited permissions and sharing links are never touched. Both preview without `--confirm` and read back.
+- `its exo rooms set-processing --auto-accept on|off --allow-conflicts on|off`: booking settings can now be turned off (auto-accept off sets AutoUpdate). A bare `--auto-accept` still means on.
+- `its exo rooms set-timezone <room> <timezone>`: the room's working-hours time zone, as a Windows time zone name ("GMT Standard Time", not Europe/London).
+- `its rmm printers remove-driver <agent> <driver> [--package]`: removes a printer driver by exact name; refuses, naming them, while any printer still uses it. `--package` also deletes it from the driver store (no force).
+- `its rmm bitlocker suspend <agent> [--reboots 1-15]` and `its rmm bitlocker resume <agent>`: for BIOS or firmware updates. Only status is ever returned, never recovery passwords or key protectors.
+- `its entra ca update-named-location <id|name>` with `--add-range`, `--remove-range`, `--name`, `--trusted on|off`: edits an IP named location (reads, merges, sends the full list; refuses to remove the last range; country locations are not supported).
+- `its entra apps remove-cert <app> <keyId|thumbprint>`: removes one certificate; refuses to remove the app's last working credential.
+- `its entra apps rotate <app> --cert <file>`: certificate rotation in two steps. First run adds the new certificate and keeps the old ones; once it is live, re-run with `--remove-old` to drop every other certificate.
+
 ## [0.33.1] - 2026-12-11
 
 ### Fixed
