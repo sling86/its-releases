@@ -15,6 +15,7 @@ Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.m
 - [files](#files)
 - [search](#search)
 - [permissions](#permissions)
+- [links](#links)
 - [groups](#groups)
 - [recycle-bin](#recycle-bin)
 - [onenote](#onenote)
@@ -53,6 +54,7 @@ SharePoint can use dedicated credentials (`SP_CLIENT_ID`/`SP_CLIENT_SECRET`) or 
 | `src/providers/sp/inheritance.ts` | inheritance |
 | `src/providers/sp/item-grant.ts` | item grant |
 | `src/providers/sp/library-settings.ts` | library settings |
+| `src/providers/sp/link-activity.ts` | link activity |
 | `src/providers/sp/role-level.ts` | role level |
 | `src/providers/sp/share-scope.ts` | share scope |
 
@@ -1083,6 +1085,39 @@ Make a list, library, folder or file inherit from its parent again. This THROWS 
 its sp permissions restore-inheritance https://example.sharepoint.com/sites/Finance "Payroll" --dry-run
 
 its sp permissions restore-inheritance https://example.sharepoint.com/sites/Finance "Payroll" --confirm
+```
+
+---
+
+### links
+
+> Source: `src/providers/sp/commands/links.ts`
+
+| Command | Description |
+|---------|-------------|
+| `its sp links activity <siteId> [path]` | When sharing links were last used: who opened an item through a link (anyone / organisation / specific people), from where and when, read from the unified audit log (Graph beta /security/auditLog/queries). Creates an audit query, waits for it (--wait seconds, default 300), reads the records. If it times out it prints the query id: re-check with --query <id>. --with-links also scans the site for its links so unused ones show as 'not used in N days' (slow on a big site). The audit log names the item and link type, not the individual link. Needs the delegated AuditLogsQuery-SharePoint.Read.All (or AuditLogsQuery.Read.All). |
+
+#### `its sp links activity <siteId> [path]`
+
+When sharing links were last used: who opened an item through a link (anyone / organisation / specific people), from where and when, read from the unified audit log (Graph beta /security/auditLog/queries). Creates an audit query, waits for it (--wait seconds, default 300), reads the records. If it times out it prints the query id: re-check with --query <id>. --with-links also scans the site for its links so unused ones show as 'not used in N days' (slow on a big site). The audit log names the item and link type, not the individual link. Needs the delegated AuditLogsQuery-SharePoint.Read.All (or AuditLogsQuery.Read.All).
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--days` | `` | Look back this many days (1-180, default 30) | — |
+| `--wait` | `` | Seconds to wait for the audit query (default 300) | — |
+| `--query` | `` | Read an audit query already created (its id), instead of creating one | — |
+| `--with-links` | `` | Also list the site's links so unused ones show up | — |
+
+**Examples:**
+
+```bash
+its sp links activity https://example.sharepoint.com/sites/Finance
+
+its sp links activity <site> 'Shared Documents/Budgets' --days 90 --with-links
+
+its sp links activity <site> --query <query-id>
 ```
 
 ---

@@ -17,6 +17,8 @@ Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.m
 - [scan](#scan)
 - [api](#api)
 - [my](#my)
+- [gateways](#gateways)
+- [datasets](#datasets)
 
 ## Setup
 
@@ -661,6 +663,51 @@ Which refreshable datasets in a workspace are failing right now: last status and
 
 ```bash
 its pbi my refresh-status --workspace <id> --failing
+```
+
+---
+
+### gateways
+
+> Source: `src/providers/pbi/commands/gateways.ts`
+
+| Command | Description |
+|---------|-------------|
+| `its pbi gateways` | List the data gateways you can see: name, type, status, version. Delegated (`its pbi my login`). |
+| `its pbi gateways datasources <gateway>` | A gateway's data sources: type, connection (server/database or URL), credential type and whether the credentials pass Power BI's check. Never prints credentials. Delegated. |
+
+#### `its pbi gateways`
+
+List the data gateways you can see: name, type, status, version. Delegated (`its pbi my login`).
+
+```bash
+its pbi gateways
+```
+
+#### `its pbi gateways datasources <gateway>`
+
+A gateway's data sources: type, connection (server/database or URL), credential type and whether the credentials pass Power BI's check. Never prints credentials. Delegated.
+
+```bash
+its pbi gateways datasources <gateway>
+```
+
+---
+
+### datasets
+
+> Source: `src/providers/pbi/commands/gateways.ts`
+
+| Command | Description |
+|---------|-------------|
+| `its pbi datasets datasources <workspace> <dataset>` | Which gateway / connection each of a dataset's data sources uses, and whether its credentials pass (the usual 'refresh failed: credentials' check). Never prints credentials. Delegated. |
+
+#### `its pbi datasets datasources <workspace> <dataset>`
+
+Which gateway / connection each of a dataset's data sources uses, and whether its credentials pass (the usual 'refresh failed: credentials' check). Never prints credentials. Delegated.
+
+```bash
+its pbi datasets datasources <workspace> <dataset>
 ```
 
 ---

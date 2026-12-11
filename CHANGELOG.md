@@ -15,6 +15,22 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.38.0] - 2026-12-11
+
+### Added
+
+- `its entra authmethods migration [set]`: read or change the authentication-methods migration state (pre-migration, migration-in-progress, migration-complete). Preview without `--confirm`.
+- `its entra authmethods campaign [set]`: read or change the registration campaign (the sign-in nudge to set up a method): state, method, snooze, included and excluded groups.
+- `its entra sspr`: self-service password reset settings, read-only.
+- `its bc jobqueue list` (filter by `--status`) and `its bc jobqueue restart`: list job queue entries and restart failed ones. Restart needs `--env` and `--confirm` and previews otherwise.
+- `its pbi gateways`, `its pbi gateways datasources`, `its pbi datasets datasources`: read-only, never print credentials.
+- `its sp links activity`: when sharing links were last used (who, from where, when), from the unified audit log. `--with-links` also shows links nobody used. Needs the delegated `AuditLogsQuery-SharePoint.Read.All` (now on its-cli-admin) and a Purview audit role.
+
+### Fixed
+
+- `its entra authmethods campaign set --include-group` kept the campaign's method instead of quietly switching it to Microsoft Authenticator.
+- `its bc jobqueue restart` no longer counts an unchanged Finished entry as restarted.
+
 ## [0.37.0] - 2026-12-11
 
 ### Added

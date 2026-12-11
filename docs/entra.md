@@ -18,6 +18,7 @@ Other providers: [rmm](./rmm.md) · [dokploy](./dokploy.md) · [bw](./bw.md) · 
 - [tap](#tap)
 - [ca](#ca)
 - [authmethods](#authmethods)
+- [sspr](#sspr)
 - [consent](#consent)
 - [xtenant](#xtenant)
 - [audit](#audit)
@@ -66,6 +67,7 @@ Service health and message-centre commands need `ServiceHealth.Read.All` and `Se
 | `src/providers/entra/apps-usage.ts` | apps usage |
 | `src/providers/entra/auth-methods-report.ts` | auth methods report |
 | `src/providers/entra/auth-methods.ts` | auth methods |
+| `src/providers/entra/auth-policy.ts` | auth policy |
 | `src/providers/entra/definition.ts` | definition |
 | `src/providers/entra/health-client.ts` | health client |
 | `src/providers/entra/health-types.ts` | health types |
@@ -1545,6 +1547,8 @@ its entra ca update-named-location "Chi office" --add-range 198.51.100.0/24 --co
 | `its entra authmethods enable <method>` | Enable a method tenant-wide (sets state=enabled on the method configuration). Pass --target <groupId> or --target all-users to scope. |
 | `its entra authmethods disable <method>` | Disable a method tenant-wide (state=disabled). Switch to inactive state. Idempotent. |
 | `its entra authmethods patch <method>` | Patch a method configuration with a custom body (inline or @path/to/file.json) |
+| `its entra authmethods migration` | Show the authentication methods policy migration state (legacy MFA/SSPR method settings → the authentication methods policy), or change it with `migration set pre-migration\|migration-in-progress\|migration-complete`. SETTING migration-complete turns OFF the legacy MFA and SSPR method settings TENANT-WIDE. Without --confirm a change only previews, then it reads back. Needs Policy.ReadWrite.AuthenticationMethod. |
+| `its entra authmethods campaign` | Show the registration campaign (nudges users to set up Microsoft Authenticator), or change it with `campaign set --state enabled\|disabled [--snooze-days 0-14] [--include-group <ids\|all_users>]`. Only the fields you give change; the rest is kept. Without --confirm it previews, then reads back. Needs Policy.ReadWrite.AuthenticationMethod. |
 
 #### `its entra authmethods require-reregister <user_id>`
 
@@ -1735,6 +1739,69 @@ Patch a method configuration with a custom body (inline or @path/to/file.json).
 its entra authmethods patch fido2 --body @./fido2.json --confirm
 
 its entra authmethods patch TemporaryAccessPass @./tap-policy.json
+```
+
+#### `its entra authmethods migration`
+
+Show the authentication methods policy migration state (legacy MFA/SSPR method settings → the authentication methods policy), or change it with `migration set pre-migration|migration-in-progress|migration-complete`. SETTING migration-complete turns OFF the legacy MFA and SSPR method settings TENANT-WIDE. Without --confirm a change only previews, then it reads back. Needs Policy.ReadWrite.AuthenticationMethod.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--dry-run` | `` | Print the PATCH body without sending | — |
+| `--confirm` | `` | Apply this TENANT-WIDE change | — |
+
+**Examples:**
+
+```bash
+its entra authmethods migration
+
+its entra authmethods migration set migration-complete
+
+its entra authmethods migration set migration-in-progress --confirm
+```
+
+#### `its entra authmethods campaign`
+
+Show the registration campaign (nudges users to set up Microsoft Authenticator), or change it with `campaign set --state enabled|disabled [--snooze-days 0-14] [--include-group <ids|all_users>]`. Only the fields you give change; the rest is kept. Without --confirm it previews, then reads back. Needs Policy.ReadWrite.AuthenticationMethod.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--state` | `` | Campaign state | — |
+| `--snooze-days` | `` | Days a user may snooze the nudge (0-14) | — |
+| `--include-group` | `` | Comma-separated group object ids, or all_users, to target (replaces the current targets) | — |
+| `--dry-run` | `` | Print the PATCH body without sending | — |
+| `--confirm` | `` | Apply this TENANT-WIDE change | — |
+
+**Examples:**
+
+```bash
+its entra authmethods campaign
+
+its entra authmethods campaign set --state enabled --snooze-days 3 --confirm
+```
+
+---
+
+### sspr
+
+> Source: `src/providers/entra/commands/auth-policy.ts`
+
+| Command | Description |
+|---------|-------------|
+| `its entra sspr` | Show who self-service password reset applies to and which methods are on. Read-only: Graph exposes allowedToUseSSPR (authorizationPolicy) and the method configurations, but has no write for SSPR scope (that is in the portal / legacy SSPR settings). Needs Policy.Read.All. |
+
+#### `its entra sspr`
+
+Show who self-service password reset applies to and which methods are on. Read-only: Graph exposes allowedToUseSSPR (authorizationPolicy) and the method configurations, but has no write for SSPR scope (that is in the portal / legacy SSPR settings). Needs Policy.Read.All.
+
+**Examples:**
+
+```bash
+its entra sspr
 ```
 
 ---

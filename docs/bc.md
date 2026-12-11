@@ -49,6 +49,7 @@ In addition to the Entra app permissions, Business Central requires the app regi
 | `src/providers/bc/types.ts` | TypeScript interfaces |
 | `src/providers/bc/commands.ts` | Command definitions |
 | `src/providers/bc/definition.ts` | definition |
+| `src/providers/bc/jobqueue.ts` | jobqueue |
 | `src/providers/bc/read-commands.ts` | read commands |
 | `src/providers/bc/reads.ts` | reads |
 | `src/providers/bc/write-guards.ts` | write guards |
@@ -837,6 +838,7 @@ its bc warehouse reservations
 |---------|-------------|
 | `its bc jobqueue` | Job queue entries, most recently changed first. Reads standard v2.0 (jobQueueEntries). |
 | `its bc jobqueue errors` | Failed job queue runs with the error text, newest first. Default window is the last 24 hours. Reads standard v2.0 (jobQueueLogEntries, status Error). |
+| `its bc jobqueue restart <id>` | Restart a job queue entry (set it back to Ready) with the standard API's bound `restart` action. Needs --env and --confirm; previews without --confirm. Takes the `id` column from `jobqueue list`. |
 
 #### `its bc jobqueue`
 
@@ -870,6 +872,24 @@ Failed job queue runs with the error text, newest first. Default window is the l
 
 ```bash
 its bc jobqueue errors
+```
+
+#### `its bc jobqueue restart <id>`
+
+Restart a job queue entry (set it back to Ready) with the standard API's bound `restart` action. Needs --env and --confirm; previews without --confirm. Takes the `id` column from `jobqueue list`.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--company` | `` | Company name or id, exact (REQUIRED when the environment has more than one company) | — |
+| `--env` | `` | BC environment name — REQUIRED for writes, never defaulted | — |
+| `--confirm` | `` | Apply the change | — |
+
+**Examples:**
+
+```bash
+its bc jobqueue restart <id> --env Support --company "Contract Candles & Diffusers" --confirm
 ```
 
 ---

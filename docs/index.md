@@ -12,21 +12,21 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [cli.md](./cli.md) | CLI reference — usage, options, output modes |
 | [global.md](./global.md) | Global commands — 25 commands that take no provider |
 | [rmm.md](./rmm.md) | Tactical RMM — 95 commands across 22 resources |
-| [entra.md](./entra.md) | Entra ID — 150 commands across 26 resources |
+| [entra.md](./entra.md) | Entra ID — 153 commands across 27 resources |
 | [dokploy.md](./dokploy.md) | Dokploy — 126 commands across 25 resources |
 | [bw.md](./bw.md) | Bitwarden — 72 commands across 17 resources |
-| [sp.md](./sp.md) | SharePoint — 66 commands across 13 resources |
+| [sp.md](./sp.md) | SharePoint — 67 commands across 14 resources |
 | [unifi.md](./unifi.md) | UniFi Network — 57 commands across 20 resources |
 | [wrike.md](./wrike.md) | Wrike — 66 commands across 17 resources |
 | [az.md](./az.md) | Azure CLI — 30 commands across 14 resources |
 | [exo.md](./exo.md) | Exchange Online — 95 commands across 19 resources |
 | [intune.md](./intune.md) | Intune — 87 commands across 27 resources |
 | [protect.md](./protect.md) | UniFi Protect — 16 commands across 10 resources |
-| [pbi.md](./pbi.md) | Power BI — 30 commands across 9 resources |
+| [pbi.md](./pbi.md) | Power BI — 33 commands across 11 resources |
 | [pa.md](./pa.md) | Power Platform — 16 commands across 5 resources |
 | [hr.md](./hr.md) | PeopleHR — 22 commands across 11 resources |
 | [attendance.md](./attendance.md) | Factory attendance — 5 commands across 5 resources |
-| [bc.md](./bc.md) | Business Central — 40 commands across 11 resources |
+| [bc.md](./bc.md) | Business Central — 41 commands across 11 resources |
 | [ctxc.md](./ctxc.md) | ctxc memories — 5 commands across 1 resources |
 | [docs.md](./docs.md) | Docs UI — 5 commands across 5 resources |
 | [outlook.md](./outlook.md) | Outlook — 53 commands across 12 resources |
@@ -34,7 +34,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [yodeck.md](./yodeck.md) | Yodeck — 3 commands across 2 resources |
 | [purview.md](./purview.md) | Purview — 2 commands across 2 resources |
 
-**22 providers** · **282 resources** · **1075 commands**
+**22 providers** · **286 resources** · **1083 commands**
 
 ### [Tactical RMM](./rmm.md)
 
@@ -76,7 +76,8 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [signin](./entra.md#signin) | list, summary, explain, suspicious | `src/providers/entra/commands/signin.ts` |
 | [tap](./entra.md#tap) | create, list, revoke | `src/providers/entra/commands/tap.ts` |
 | [ca](./entra.md#ca) | list, enabled, get, patch, exclude-guests, create, delete, exclude-user, unexclude-user, why-blocked, report-only, named-locations, create-named-location, update-named-location | `src/providers/entra/commands/ca.ts` |
-| [authmethods](./entra.md#authmethods) | require-reregister, user, remove, mfa-state, set-mfa-state, sspr, report, policy, get, enable, disable, patch | `src/providers/entra/commands/auth-methods.ts` |
+| [authmethods](./entra.md#authmethods) | require-reregister, user, remove, mfa-state, set-mfa-state, sspr, report, policy, get, enable, disable, patch, migration, campaign | `src/providers/entra/commands/auth-methods.ts` |
+| [sspr](./entra.md#sspr) | list | `src/providers/entra/commands/auth-policy.ts` |
 | [consent](./entra.md#consent) | list, add-scope, remove-scope, app-roles, app-role-grant, app-role-revoke | `src/providers/entra/commands/consent.ts` |
 | [xtenant](./entra.md#xtenant) | default, trust-mfa, trust-device, partners, partner-add, partner-set | `src/providers/entra/commands/xtenant.ts` |
 | [audit](./entra.md#audit) | list | `src/providers/entra/commands/audit.ts` |
@@ -157,6 +158,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [files](./sp.md#files) | checked-out, check-in, download, upload, folder, delete, share, copy, move, checkout, checkin, versions, restore | `src/providers/sp/commands/files.ts` |
 | [search](./sp.md#search) | list | `src/providers/sp/commands/search.ts` |
 | [permissions](./sp.md#permissions) | find-group, roles, list, item, share, links, grant-app, remove, grant, revoke, inheritance, set-level, break-inheritance, restore-inheritance | `src/providers/sp/commands/permissions.ts` |
+| [links](./sp.md#links) | activity | `src/providers/sp/commands/links.ts` |
 | [groups](./sp.md#groups) | list, members, add-member, remove-member | `src/providers/sp/commands/groups.ts` |
 | [recycle-bin](./sp.md#recycle-bin) | list | `src/providers/sp/commands/recycle-bin.ts` |
 | [onenote](./sp.md#onenote) | notebooks, sections, pages, page | `src/providers/sp/commands/onenote.ts` |
@@ -314,6 +316,8 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [scan](./pbi.md#scan) | workspaces, run | `src/providers/pbi/commands/scan.ts` |
 | [api](./pbi.md#api) | get | `src/providers/pbi/commands/scan.ts` |
 | [my](./pbi.md#my) | login, logout, whoami, workspaces, reports, datasets, add-workspace-user, update-workspace-user, remove-workspace-user, refresh, refresh-schedule, refreshes, datasources, refresh-status | `src/providers/pbi/commands/my.ts` |
+| [gateways](./pbi.md#gateways) | list, datasources | `src/providers/pbi/commands/gateways.ts` |
+| [datasets](./pbi.md#datasets) | datasources | `src/providers/pbi/commands/gateways.ts` |
 
 ### [Power Platform](./pa.md)
 
@@ -365,7 +369,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [apps](./bc.md#apps) | list, updates, upload, scheduled, operations, install, uninstall, update | `src/providers/bc/commands.ts` |
 | [health](./bc.md#health) | get | `src/providers/bc/commands.ts` |
 | [warehouse](./bc.md#warehouse) | bins, bin-contents, picks, entries, reservations | `src/providers/bc/commands.ts` |
-| [jobqueue](./bc.md#jobqueue) | list, errors | `src/providers/bc/commands.ts` |
+| [jobqueue](./bc.md#jobqueue) | list, errors, restart | `src/providers/bc/commands.ts` |
 
 ### [ctxc memories](./ctxc.md)
 
@@ -676,7 +680,10 @@ its
 │   │   ├── get <method>
 │   │   ├── enable <method>
 │   │   ├── disable <method>
-│   │   └── patch <method>
+│   │   ├── patch <method>
+│   │   ├── migration
+│   │   └── campaign
+│   ├── sspr (list)
 │   ├── consent
 │   │   ├── (list) <client_app_id>
 │   │   ├── add-scope <client_app_id> <scopes>
@@ -1042,6 +1049,7 @@ its
 │   │   ├── set-level <site>
 │   │   ├── break-inheritance <site> <target>
 │   │   └── restore-inheritance <site> <target>
+│   ├── links activity <siteId> [path]
 │   ├── groups
 │   │   ├── (list) <site>
 │   │   ├── members <site> <group>
@@ -1511,21 +1519,25 @@ its
 │   │   ├── workspaces
 │   │   └── run
 │   ├── api get <path>
-│   └── my
-│       ├── login
-│       ├── logout
-│       ├── whoami
-│       ├── workspaces
-│       ├── reports
-│       ├── datasets
-│       ├── add-workspace-user <workspace_id>
-│       ├── update-workspace-user <workspace_id>
-│       ├── remove-workspace-user <workspace_id>
-│       ├── refresh <dataset_id>
-│       ├── refresh-schedule <dataset_id>
-│       ├── refreshes <dataset_id>
-│       ├── datasources <dataset_id>
-│       └── refresh-status
+│   ├── my
+│   │   ├── login
+│   │   ├── logout
+│   │   ├── whoami
+│   │   ├── workspaces
+│   │   ├── reports
+│   │   ├── datasets
+│   │   ├── add-workspace-user <workspace_id>
+│   │   ├── update-workspace-user <workspace_id>
+│   │   ├── remove-workspace-user <workspace_id>
+│   │   ├── refresh <dataset_id>
+│   │   ├── refresh-schedule <dataset_id>
+│   │   ├── refreshes <dataset_id>
+│   │   ├── datasources <dataset_id>
+│   │   └── refresh-status
+│   ├── gateways
+│   │   ├── (list)
+│   │   └── datasources <gateway>
+│   └── datasets datasources <workspace> <dataset>
 ├── pa
 │   ├── environments
 │   │   ├── (list)
@@ -1631,7 +1643,8 @@ its
 │   │   └── reservations
 │   └── jobqueue
 │       ├── (list)
-│       └── errors
+│       ├── errors
+│       └── restart <id>
 ├── ctxc
 │   └── memories
 │       ├── search <query>
@@ -1889,6 +1902,7 @@ src/
 │   │   ├── client.ts
 │   │   ├── commands.ts
 │   │   ├── definition.ts
+│   │   ├── jobqueue.ts
 │   │   ├── read-commands.ts
 │   │   ├── reads.ts
 │   │   ├── types.ts
@@ -1965,6 +1979,7 @@ src/
 │   │   │   ├── apps.ts
 │   │   │   ├── audit.ts
 │   │   │   ├── auth-methods.ts
+│   │   │   ├── auth-policy.ts
 │   │   │   ├── break-glass.ts
 │   │   │   ├── ca.ts
 │   │   │   ├── consent.ts
@@ -1991,6 +2006,7 @@ src/
 │   │   ├── apps-usage.ts
 │   │   ├── auth-methods-report.ts
 │   │   ├── auth-methods.ts
+│   │   ├── auth-policy.ts
 │   │   ├── client.ts
 │   │   ├── definition.ts
 │   │   ├── health-client.ts
@@ -2114,6 +2130,7 @@ src/
 │   │   │   ├── access.ts
 │   │   │   ├── activity.ts
 │   │   │   ├── apps.ts
+│   │   │   ├── gateways.ts
 │   │   │   ├── index.ts
 │   │   │   ├── licences.ts
 │   │   │   ├── my-read.ts
@@ -2188,6 +2205,7 @@ src/
 │   │   │   ├── groups.ts
 │   │   │   ├── index.ts
 │   │   │   ├── libraries.ts
+│   │   │   ├── links.ts
 │   │   │   ├── lists.ts
 │   │   │   ├── onenote.ts
 │   │   │   ├── pages.ts
@@ -2202,6 +2220,7 @@ src/
 │   │   ├── inheritance.ts
 │   │   ├── item-grant.ts
 │   │   ├── library-settings.ts
+│   │   ├── link-activity.ts
 │   │   ├── role-level.ts
 │   │   ├── share-scope.ts
 │   │   └── types.ts

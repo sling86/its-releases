@@ -87,6 +87,7 @@ scopes stay on both.
 | --- | --- | --- |
 | `sp lists create-item\|update-item\|delete-item`, `sp files upload\|delete\|move\|checkout\|checkin\|restore\|share` | `/sites/{id}/lists/{id}/items`, `/sites/{id}/drives/{id}/items/{id}/...` | `Sites.ReadWrite.All`, `Files.ReadWrite.All` |
 | `sp permissions share\|links\|grant-app\|remove\|break-inheritance\|restore-inheritance` | `/sites/{id}/permissions`, `.../items/{id}/permissions` | `Sites.FullControl.All` |
+| `sp links activity` | `POST /security/auditLog/queries` (beta), `GET .../queries/{id}`, `.../records` | `AuditLogsQuery-SharePoint.Read.All` (SharePoint records only; the wider `AuditLogsQuery.Read.All` also works). It creates a query object but changes nothing in SharePoint. The person also needs a Purview role that allows audit search. |
 | `sp` calls that need a token for the SharePoint host itself | `https://<tenant>.sharepoint.com` | SharePoint resource: `AllSites.Manage`, `AllSites.FullControl` (kept as on `its-cli`) |
 | `outlook mail move\|copy\|read\|flag\|categorise\|delete\|draft\|send`, `outlook drafts ...`, `outlook folders ...`, `outlook attachments ...` | `/me/messages`, `/me/mailFolders`, `/me/sendMail` | `Mail.ReadWrite`, `Mail.Send` |
 | the same on a shared mailbox (`OUTLOOK_DEFAULT_USER`) | `/users/{mailbox}/...` | `Mail.ReadWrite.Shared`, `Mail.Send.Shared` |
