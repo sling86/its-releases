@@ -364,9 +364,50 @@ its teams meetings transcript <joinUrl> --format vtt --to-file meeting.vtt
 
 | Command | Description |
 |---------|-------------|
+| `its teams teams archive <team>` | Archive a team (by id or exact name): it goes read-only for members, nothing is deleted, and `unarchive` reverses it. --read-only-sharepoint also makes its SharePoint site read-only. Graph does this in the background, so this waits (up to --timeout) and reads `isArchived` back. Without --confirm it only previews. Needs delegated TeamSettings.ReadWrite.All. |
+| `its teams teams unarchive <team>` | Unarchive a team (by id or exact name) so members can post again. Waits (up to --timeout) and reads `isArchived` back. Without --confirm it only previews. Needs delegated TeamSettings.ReadWrite.All. |
 | `its teams teams` | Teams you are a member of. Needs delegated Team.ReadBasic.All. |
 | `its teams teams create <name>` | Create a team (the standard template). Graph does this in the background, so this waits for it to finish (up to --timeout) and reads the team back. Without --confirm it only shows what it would create. You become the owner unless --owner says otherwise. Needs delegated Team.Create. |
 | `its teams teams delete <teamId>` | Delete a team by its id (this deletes the Microsoft 365 group behind it: chats, files and the mailbox go with it). Without --confirm it only shows which team it would delete. Reads back to check it is gone. Entra keeps a deleted group for 30 days, so it can be restored in that time. Needs delegated Group.ReadWrite.All. |
+
+#### `its teams teams archive <team>`
+
+Archive a team (by id or exact name): it goes read-only for members, nothing is deleted, and `unarchive` reverses it. --read-only-sharepoint also makes its SharePoint site read-only. Graph does this in the background, so this waits (up to --timeout) and reads `isArchived` back. Without --confirm it only previews. Needs delegated TeamSettings.ReadWrite.All.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--read-only-sharepoint` | `` | Also make the team's SharePoint site read-only for members | — |
+| `--timeout` | `` | Seconds to wait for it to land (default 60) | — |
+| `--confirm` | `` | Archive it | — |
+
+**Examples:**
+
+```bash
+its teams teams archive "Store Ops"
+
+its teams teams archive "Store Ops" --read-only-sharepoint --confirm
+```
+
+#### `its teams teams unarchive <team>`
+
+Unarchive a team (by id or exact name) so members can post again. Waits (up to --timeout) and reads `isArchived` back. Without --confirm it only previews. Needs delegated TeamSettings.ReadWrite.All.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--timeout` | `` | Seconds to wait for it to land (default 60) | — |
+| `--confirm` | `` | Unarchive it | — |
+
+**Examples:**
+
+```bash
+its teams teams unarchive "Store Ops"
+
+its teams teams unarchive "Store Ops" --confirm
+```
 
 #### `its teams teams`
 

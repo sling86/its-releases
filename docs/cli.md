@@ -43,14 +43,14 @@ its <provider> <resource> [action] [args] [--flags]
 | Provider | Alias | Commands | Docs |
 |----------|-------|----------|------|
 | Tactical RMM | `rmm` | 95 commands, 22 resources | [rmm.md](./rmm.md) |
-| Entra ID | `entra` | 147 commands, 26 resources | [entra.md](./entra.md) |
+| Entra ID | `entra` | 150 commands, 26 resources | [entra.md](./entra.md) |
 | Dokploy | `dokploy` | 126 commands, 25 resources | [dokploy.md](./dokploy.md) |
 | Bitwarden | `bw` | 72 commands, 17 resources | [bw.md](./bw.md) |
-| SharePoint | `sp` | 61 commands, 12 resources | [sp.md](./sp.md) |
+| SharePoint | `sp` | 62 commands, 12 resources | [sp.md](./sp.md) |
 | UniFi Network | `unifi` | 56 commands, 20 resources | [unifi.md](./unifi.md) |
 | Wrike | `wrike` | 66 commands, 17 resources | [wrike.md](./wrike.md) |
 | Azure CLI | `az` | 30 commands, 14 resources | [az.md](./az.md) |
-| Exchange Online | `exo` | 90 commands, 18 resources | [exo.md](./exo.md) |
+| Exchange Online | `exo` | 95 commands, 19 resources | [exo.md](./exo.md) |
 | Intune | `intune` | 71 commands, 24 resources | [intune.md](./intune.md) |
 | UniFi Protect | `protect` | 16 commands, 10 resources | [protect.md](./protect.md) |
 | Power BI | `pbi` | 30 commands, 9 resources | [pbi.md](./pbi.md) |
@@ -61,7 +61,7 @@ its <provider> <resource> [action] [args] [--flags]
 | ctxc memories | `ctxc` | 5 commands, 1 resources | [ctxc.md](./ctxc.md) |
 | Docs UI | `docs` | 5 commands, 5 resources | [docs.md](./docs.md) |
 | Outlook | `outlook` | 53 commands, 12 resources | [outlook.md](./outlook.md) |
-| Teams | `teams` | 30 commands, 8 resources | [teams.md](./teams.md) |
+| Teams | `teams` | 32 commands, 8 resources | [teams.md](./teams.md) |
 | Yodeck | `yodeck` | 3 commands, 2 resources | [yodeck.md](./yodeck.md) |
 | Purview | `purview` | 2 commands, 2 resources | [purview.md](./purview.md) |
 

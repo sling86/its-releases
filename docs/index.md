@@ -12,14 +12,14 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [cli.md](./cli.md) | CLI reference — usage, options, output modes |
 | [global.md](./global.md) | Global commands — 25 commands that take no provider |
 | [rmm.md](./rmm.md) | Tactical RMM — 95 commands across 22 resources |
-| [entra.md](./entra.md) | Entra ID — 147 commands across 26 resources |
+| [entra.md](./entra.md) | Entra ID — 150 commands across 26 resources |
 | [dokploy.md](./dokploy.md) | Dokploy — 126 commands across 25 resources |
 | [bw.md](./bw.md) | Bitwarden — 72 commands across 17 resources |
-| [sp.md](./sp.md) | SharePoint — 61 commands across 12 resources |
+| [sp.md](./sp.md) | SharePoint — 62 commands across 12 resources |
 | [unifi.md](./unifi.md) | UniFi Network — 56 commands across 20 resources |
 | [wrike.md](./wrike.md) | Wrike — 66 commands across 17 resources |
 | [az.md](./az.md) | Azure CLI — 30 commands across 14 resources |
-| [exo.md](./exo.md) | Exchange Online — 90 commands across 18 resources |
+| [exo.md](./exo.md) | Exchange Online — 95 commands across 19 resources |
 | [intune.md](./intune.md) | Intune — 71 commands across 24 resources |
 | [protect.md](./protect.md) | UniFi Protect — 16 commands across 10 resources |
 | [pbi.md](./pbi.md) | Power BI — 30 commands across 9 resources |
@@ -30,11 +30,11 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [ctxc.md](./ctxc.md) | ctxc memories — 5 commands across 1 resources |
 | [docs.md](./docs.md) | Docs UI — 5 commands across 5 resources |
 | [outlook.md](./outlook.md) | Outlook — 53 commands across 12 resources |
-| [teams.md](./teams.md) | Teams — 30 commands across 8 resources |
+| [teams.md](./teams.md) | Teams — 32 commands across 8 resources |
 | [yodeck.md](./yodeck.md) | Yodeck — 3 commands across 2 resources |
 | [purview.md](./purview.md) | Purview — 2 commands across 2 resources |
 
-**22 providers** · **276 resources** · **1041 commands**
+**22 providers** · **277 resources** · **1052 commands**
 
 ### [Tactical RMM](./rmm.md)
 
@@ -76,13 +76,13 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [signin](./entra.md#signin) | list, summary, explain, suspicious | `src/providers/entra/commands/signin.ts` |
 | [tap](./entra.md#tap) | create, list, revoke | `src/providers/entra/commands/tap.ts` |
 | [ca](./entra.md#ca) | list, enabled, get, patch, exclude-guests, create, delete, exclude-user, unexclude-user, why-blocked, report-only, named-locations, create-named-location, update-named-location | `src/providers/entra/commands/ca.ts` |
-| [authmethods](./entra.md#authmethods) | user, remove, mfa-state, set-mfa-state, sspr, report, policy, get, enable, disable, patch | `src/providers/entra/commands/auth-methods.ts` |
+| [authmethods](./entra.md#authmethods) | require-reregister, user, remove, mfa-state, set-mfa-state, sspr, report, policy, get, enable, disable, patch | `src/providers/entra/commands/auth-methods.ts` |
 | [consent](./entra.md#consent) | list, add-scope, remove-scope, app-roles, app-role-grant, app-role-revoke | `src/providers/entra/commands/consent.ts` |
 | [xtenant](./entra.md#xtenant) | default, trust-mfa, trust-device, partners, partner-add, partner-set | `src/providers/entra/commands/xtenant.ts` |
 | [audit](./entra.md#audit) | list | `src/providers/entra/commands/audit.ts` |
 | [security](./entra.md#security) | risky, mfa, admin-mfa | `src/providers/entra/commands/security.ts` |
 | [directory](./entra.md#directory) | org, domains, deleted, tree, summary, app-usage | `src/providers/entra/commands/directory.ts` |
-| [devices](./entra.md#devices) | list, search, get, delete | `src/providers/entra/commands/devices.ts` |
+| [devices](./entra.md#devices) | join-policy, join-policy-set, list, search, get, delete | `src/providers/entra/commands/devices.ts` |
 | [onboarding](./entra.md#onboarding) | summary, copy-groups, convert-mailbox | `src/providers/entra/commands/onboarding.ts` |
 | [offboarding](./entra.md#offboarding) | summary, run | `src/providers/entra/commands/onboarding.ts` |
 | [break-glass](./entra.md#break-glass) | audit | `src/providers/entra/commands/break-glass.ts` |
@@ -155,7 +155,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [lists](./sp.md#lists) | list, get, columns, items, create-item, update-item, delete-item | `src/providers/sp/commands/lists.ts` |
 | [files](./sp.md#files) | download, upload, folder, delete, share, copy, move, checkout, checkin, versions, restore | `src/providers/sp/commands/files.ts` |
 | [search](./sp.md#search) | list | `src/providers/sp/commands/search.ts` |
-| [permissions](./sp.md#permissions) | find-group, roles, list, item, share, links, grant-app, remove, grant, revoke, inheritance, break-inheritance, restore-inheritance | `src/providers/sp/commands/permissions.ts` |
+| [permissions](./sp.md#permissions) | find-group, roles, list, item, share, links, grant-app, remove, grant, revoke, inheritance, set-level, break-inheritance, restore-inheritance | `src/providers/sp/commands/permissions.ts` |
 | [groups](./sp.md#groups) | list, members, add-member, remove-member | `src/providers/sp/commands/groups.ts` |
 | [recycle-bin](./sp.md#recycle-bin) | list | `src/providers/sp/commands/recycle-bin.ts` |
 | [onenote](./sp.md#onenote) | notebooks, sections, pages, page | `src/providers/sp/commands/onenote.ts` |
@@ -234,9 +234,10 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | Resource | Actions | Source |
 |----------|---------|--------|
 | [groups](./exo.md#groups) | list, get, members, create, delete, add-member, remove-member | `src/providers/exo/commands/groups.ts` |
-| [mailboxes](./exo.md#mailboxes) | list, get, stats, message-config, create, permissions, add-permission, remove-permission, forwarding, inbox-rules, remove-inbox-rule, user-access, add-alias, remove-alias, set-primary, set-forwarding, clear-forwarding, set-type, set-visibility, delete, archive, retention-policy, set-retention-policy | `src/providers/exo/commands/mailboxes.ts` |
-| [rules](./exo.md#rules) | list, get, audit, create, disable, enable | `src/providers/exo/commands/rules.ts` |
-| [transport-rules](./exo.md#transport-rules) | list, get, create, disable, enable | `src/providers/exo/commands/rules.ts` |
+| [mailboxes](./exo.md#mailboxes) | set-inbox-rule, list, get, stats, message-config, create, permissions, add-permission, remove-permission, forwarding, inbox-rules, remove-inbox-rule, user-access, add-alias, remove-alias, set-primary, set-forwarding, clear-forwarding, set-type, set-visibility, delete, archive, retention-policy, set-retention-policy | `src/providers/exo/commands/mailboxes.ts` |
+| [inbox-rules](./exo.md#inbox-rules) | set | — |
+| [rules](./exo.md#rules) | list, get, audit, create, set-exceptions, disable, enable | `src/providers/exo/commands/rules.ts` |
+| [transport-rules](./exo.md#transport-rules) | list, get, create, set-exceptions, disable, enable | `src/providers/exo/commands/rules.ts` |
 | [domains](./exo.md#domains) | list | `src/providers/exo/commands/domains.ts` |
 | [dkim](./exo.md#dkim) | list, get, rotate, enable, disable | `src/providers/exo/commands/dkim.ts` |
 | [trace](./exo.md#trace) | list, detail, historical, historical-status | `src/providers/exo/commands/trace.ts` |
@@ -249,7 +250,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [sharing-policies](./exo.md#sharing-policies) | list, get, create, add-domain, assign | `src/providers/exo/commands/sharing.ts` |
 | [quarantine](./exo.md#quarantine) | list, get, release | `src/providers/exo/commands/protection.ts` |
 | [allowblock](./exo.md#allowblock) | list, add, remove | `src/providers/exo/commands/protection.ts` |
-| [outbound-spam](./exo.md#outbound-spam) | list, get, update | `src/providers/exo/commands/protection.ts` |
+| [outbound-spam](./exo.md#outbound-spam) | list, get, create, update | `src/providers/exo/commands/protection.ts` |
 | [remote-domains](./exo.md#remote-domains) | list, set | `src/providers/exo/commands/protection.ts` |
 
 ### [Intune](./intune.md)
@@ -402,7 +403,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [chats](./teams.md#chats) | list, messages, images, send, delete-message, edit-message, react, unreact, create | `src/providers/teams/commands/chats.ts` |
 | [presence](./teams.md#presence) | get | `src/providers/teams/commands/chats.ts` |
 | [meetings](./teams.md#meetings) | list, transcripts, transcript | `src/providers/teams/commands/meetings.ts` |
-| [teams](./teams.md#teams) | list, create, delete | `src/providers/teams/commands/teams.ts` |
+| [teams](./teams.md#teams) | archive, unarchive, list, create, delete | `src/providers/teams/commands/teams.ts` |
 | [channels](./teams.md#channels) | list, messages, replies, send, edit-message | `src/providers/teams/commands/channels.ts` |
 | [files](./teams.md#files) | list, download | `src/providers/teams/commands/files.ts` |
 | [policies](./teams.md#policies) | meeting | `src/providers/teams/commands/policies.ts` |
@@ -659,6 +660,7 @@ its
 │   │   ├── create-named-location <name>
 │   │   └── update-named-location <location>
 │   ├── authmethods
+│   │   ├── require-reregister <user_id>
 │   │   ├── user <user_id>
 │   │   ├── remove <user_id>
 │   │   ├── mfa-state <user_id>
@@ -697,6 +699,8 @@ its
 │   │   ├── summary
 │   │   └── app-usage
 │   ├── devices
+│   │   ├── join-policy
+│   │   ├── join-policy-set
 │   │   ├── (list)
 │   │   ├── search <query>
 │   │   ├── get <device>
@@ -1025,6 +1029,7 @@ its
 │   │   ├── grant <site> <item>
 │   │   ├── revoke <site> <item>
 │   │   ├── inheritance <site> <target>
+│   │   ├── set-level <site>
 │   │   ├── break-inheritance <site> <target>
 │   │   └── restore-inheritance <site> <target>
 │   ├── groups
@@ -1242,6 +1247,7 @@ its
 │   │   ├── add-member <group> <member>
 │   │   └── remove-member <group> <member>
 │   ├── mailboxes
+│   │   ├── set-inbox-rule <mailbox> <rule>
 │   │   ├── (list)
 │   │   ├── get <mailbox>
 │   │   ├── stats <mailbox>
@@ -1265,17 +1271,20 @@ its
 │   │   ├── archive <mailbox-or-enable> [mailbox]
 │   │   ├── retention-policy <mailbox>
 │   │   └── set-retention-policy <mailbox> <policy>
+│   ├── inbox-rules set <mailbox> <rule>
 │   ├── rules
 │   │   ├── (list)
 │   │   ├── get <name>
 │   │   ├── audit
 │   │   ├── create <name>
+│   │   ├── set-exceptions <rule>
 │   │   ├── disable <name>
 │   │   └── enable <name>
 │   ├── transport-rules
 │   │   ├── (list)
 │   │   ├── get <name>
 │   │   ├── create <name>
+│   │   ├── set-exceptions <rule>
 │   │   ├── disable <name>
 │   │   └── enable <name>
 │   ├── domains (list)
@@ -1335,6 +1344,7 @@ its
 │   ├── outbound-spam
 │   │   ├── (list)
 │   │   ├── get <policy>
+│   │   ├── create <name>
 │   │   └── update <policy>
 │   └── remote-domains
 │       ├── (list)
@@ -1684,6 +1694,8 @@ its
 │   │   ├── transcripts <meeting>
 │   │   └── transcript <meeting>
 │   ├── teams
+│   │   ├── archive <team>
+│   │   ├── unarchive <team>
 │   │   ├── (list)
 │   │   ├── create <name>
 │   │   └── delete <teamId>
@@ -1956,6 +1968,7 @@ src/
 │   │   ├── pim-admin.ts
 │   │   ├── pim-policy.ts
 │   │   ├── pim.ts
+│   │   ├── reregister.ts
 │   │   ├── resolve.ts
 │   │   ├── sku-names.ts
 │   │   ├── sync-health.ts
@@ -1980,6 +1993,7 @@ src/
 │   │   ├── audit-log.ts
 │   │   ├── client.ts
 │   │   ├── definition.ts
+│   │   ├── inbox-rule-scripts.ts
 │   │   ├── protection.ts
 │   │   ├── resolve.ts
 │   │   ├── room-scripts.ts
@@ -2147,6 +2161,7 @@ src/
 │   │   ├── find-group.ts
 │   │   ├── inheritance.ts
 │   │   ├── item-grant.ts
+│   │   ├── role-level.ts
 │   │   ├── share-scope.ts
 │   │   └── types.ts
 │   ├── teams/

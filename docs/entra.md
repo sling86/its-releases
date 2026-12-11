@@ -75,6 +75,7 @@ Service health and message-centre commands need `ServiceHealth.Read.All` and `Se
 | `src/providers/entra/pim-admin.ts` | pim admin |
 | `src/providers/entra/pim-policy.ts` | pim policy |
 | `src/providers/entra/pim.ts` | pim |
+| `src/providers/entra/reregister.ts` | reregister |
 | `src/providers/entra/resolve.ts` | resolve |
 | `src/providers/entra/sku-names.ts` | sku names |
 | `src/providers/entra/sync-health.ts` | sync health |
@@ -1532,6 +1533,7 @@ its entra ca update-named-location "Chi office" --add-range 198.51.100.0/24 --co
 
 | Command | Description |
 |---------|-------------|
+| `its entra authmethods require-reregister <user_id>` | Make a user register MFA again: deletes ALL their authentication methods except the password (Authenticator, phone, FIDO2, TAP, email, OATH, Windows Hello), then revokes their sign-in sessions. Without --confirm it lists every method that would go. Refuses a break-glass account (ENTRA_BG01_UPN / ENTRA_BG02_UPN must be set) and the account you are signed in as. Reads the methods back afterwards. Falls back to the app for the deletes like `authmethods remove`. |
 | `its entra authmethods user <user_id>` | List one user's registered authentication methods (Authenticator, FIDO2, phone, OATH, email, Windows Hello, TAP, password) with the ids `authmethods remove` takes. Always reads live. |
 | `its entra authmethods remove <user_id>` | Remove one of a user's authentication methods by id (from `authmethods user`). Shows what it would delete unless --confirm is given, then reads the list back. Needs UserAuthenticationMethod.ReadWrite.All: if the signed-in token lacks it (usual — admins get .Read.All) it retries once as the app, which holds it as an app role, and says so in `ranAs`. |
 | `its entra authmethods mfa-state <user_id>` | One user's legacy per-user MFA state (disabled, enabled or enforced) from beta /authentication/requirements, next to whether they have an MFA method registered. This is the old per-user MFA setting, not Conditional Access. Read-only; always live. |
@@ -1543,6 +1545,24 @@ its entra ca update-named-location "Chi office" --add-range 198.51.100.0/24 --co
 | `its entra authmethods enable <method>` | Enable a method tenant-wide (sets state=enabled on the method configuration). Pass --target <groupId> or --target all-users to scope. |
 | `its entra authmethods disable <method>` | Disable a method tenant-wide (state=disabled). Switch to inactive state. Idempotent. |
 | `its entra authmethods patch <method>` | Patch a method configuration with a custom body (inline or @path/to/file.json) |
+
+#### `its entra authmethods require-reregister <user_id>`
+
+Make a user register MFA again: deletes ALL their authentication methods except the password (Authenticator, phone, FIDO2, TAP, email, OATH, Windows Hello), then revokes their sign-in sessions. Without --confirm it lists every method that would go. Refuses a break-glass account (ENTRA_BG01_UPN / ENTRA_BG02_UPN must be set) and the account you are signed in as. Reads the methods back afterwards. Falls back to the app for the deletes like `authmethods remove`.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--confirm` | `` | Actually delete (without it, only a preview) | — |
+
+**Examples:**
+
+```bash
+its entra authmethods require-reregister jane.smith@example.com
+
+its entra authmethods require-reregister jane.smith@example.com --confirm
+```
 
 #### `its entra authmethods user <user_id>`
 
@@ -2154,10 +2174,43 @@ its entra directory app-usage
 
 | Command | Description |
 |---------|-------------|
+| `its entra devices join-policy` | Show who may Entra-join devices (tenant-wide device registration policy, beta). To change it use `devices join-policy-set`. Needs Policy.Read.All. |
+| `its entra devices join-policy-set` | Change who may Entra-join devices. TENANT-WIDE: it applies to every user in the tenant straight away. Reads the policy, swaps only azureADJoin.allowedToJoin, PUTs it back (beta) and reads it back. Without --confirm it only previews. Needs Policy.ReadWrite.DeviceConfiguration. |
 | `its entra devices` | List Entra-registered and Entra-joined devices. Wider than `its intune devices`, which only sees Intune-managed ones — filter with --filter isManaged=false to find registered-but-unenrolled devices. Needs Device.Read.All. |
 | `its entra devices search <query>` | Search Entra devices by display name. Paginates matching results instead of searching only the first list page. |
 | `its entra devices get <device>` | Get one device by directory object id, deviceId, or exact display name. Needs Device.Read.All. |
 | `its entra devices delete <device>` | Delete an Entra device RECORD (not the PC, not its Intune record). Previews without --confirm. Refuses Intune-managed devices unless --force: deleting their Entra record breaks sign-in trust and compliance until the PC re-registers. Checks the record is gone afterwards. |
+
+#### `its entra devices join-policy`
+
+Show who may Entra-join devices (tenant-wide device registration policy, beta). To change it use `devices join-policy-set`. Needs Policy.Read.All.
+
+**Examples:**
+
+```bash
+its entra devices join-policy
+```
+
+#### `its entra devices join-policy-set`
+
+Change who may Entra-join devices. TENANT-WIDE: it applies to every user in the tenant straight away. Reads the policy, swaps only azureADJoin.allowedToJoin, PUTs it back (beta) and reads it back. Without --confirm it only previews. Needs Policy.ReadWrite.DeviceConfiguration.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--azure-ad-join` | `` | Who may join devices | — |
+| `--users` | `` | With selected: comma-separated user object ids | — |
+| `--groups` | `` | With selected: comma-separated group object ids | — |
+| `--confirm` | `` | Apply this TENANT-WIDE change | — |
+
+**Examples:**
+
+```bash
+its entra devices join-policy-set --azure-ad-join none
+
+its entra devices join-policy-set --azure-ad-join selected --groups 8f1c2d3e-... --confirm
+```
 
 #### `its entra devices`
 

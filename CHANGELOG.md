@@ -15,6 +15,22 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.35.0] - 2026-12-11
+
+### Added
+
+- `its sp permissions set-level <site> --principal <group|upn> --level <name> [--list] [--item]`: change the level a group or person already holds (e.g. Visitors Read to Edit) on a site, list, folder, file or item. Adds the new level before removing the old one; never touches Limited Access; refuses on an inheriting object unless `--break-inheritance`.
+- `its entra authmethods require-reregister <upn>`: deletes every sign-in method except the password and revokes sessions, so the user must register MFA again. Previews every method first; refuses break-glass accounts (both `ENTRA_BG01_UPN` and `ENTRA_BG02_UPN` must be set, or it refuses everyone) and the signed-in account.
+- `its entra devices join-policy` shows who may Entra-join devices; `its entra devices join-policy-set --azure-ad-join all|none|selected [--users] [--groups]` changes it. Tenant-wide: the preview says so and `--confirm` is required.
+- `its teams teams archive|unarchive <team>`.
+- `its exo mailboxes set-inbox-rule <mailbox> <rule>` with `--enabled`, `--name`, `--move-to`, `--forward-to` (outside addresses need `--allow-external`), `--stop-processing`. Exchange deletes the mailbox's Outlook-only (client-side) rules on any inbox rule change, so `--confirm` also needs `--accept-client-rule-loss`.
+- `its exo outbound-spam create <name> [--auto-forwarding] [--from ...] [--priority]`: policy plus its rule; refuses an existing name.
+- `its exo transport-rules set-exceptions <rule> --add-domain|--remove-domain`: merges ExceptIfRecipientDomainIs; refuses to empty it unless `--allow-empty`.
+
+### Fixed
+
+- Bad input and guard refusals in the 0.34.0/0.35.0 commands (sp grant/revoke/set-level, entra named-location, require-reregister, join-policy, teams archive) print one clean line instead of "Unexpected error" and a stack trace.
+
 ## [0.34.0] - 2026-12-11
 
 ### Added

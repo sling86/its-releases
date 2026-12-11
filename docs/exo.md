@@ -10,6 +10,7 @@ Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.m
 - [Setup](#setup)
 - [groups](#groups)
 - [mailboxes](#mailboxes)
+- [inbox-rules](#inbox-rules)
 - [rules](#rules)
 - [transport-rules](#transport-rules)
 - [domains](#domains)
@@ -60,6 +61,7 @@ On Windows, the certificate lives in the current user's cert store (`Cert:\Curre
 | `src/providers/exo/commands/` | Command definitions (split by resource) |
 | `src/providers/exo/audit-log.ts` | audit log |
 | `src/providers/exo/definition.ts` | definition |
+| `src/providers/exo/inbox-rule-scripts.ts` | inbox rule scripts |
 | `src/providers/exo/protection.ts` | protection |
 | `src/providers/exo/resolve.ts` | resolve |
 | `src/providers/exo/room-scripts.ts` | room scripts |
@@ -205,6 +207,7 @@ its exo groups remove-member "All Staff" jane.smith@example.com
 
 | Command | Description |
 |---------|-------------|
+| `its exo mailboxes set-inbox-rule <mailbox> <rule>` | Change one inbox rule (Set-InboxRule, Enable-/Disable-InboxRule). Only the flags you give change. Refuses an ambiguous rule name. Microsoft documents that changing an inbox rule removes the mailbox's client-side Outlook rules (not listed or backed up here). --forward-to REPLACES the rule's current forward list. Forwarding outside the organisation is warned about in the preview and needs --allow-external. Preview without --confirm; reads the rule back after. |
 | `its exo mailboxes` | List mailboxes (optionally filtered by type). Surfaces the most common fields; pass --json for raw shape. |
 | `its exo mailboxes get <mailbox>` | Get mailbox details (accepts partial name, alias, or email) |
 | `its exo mailboxes stats <mailbox>` | Get mailbox size and item statistics. Aggregated statistics — counts, totals, percentiles. |
@@ -228,6 +231,31 @@ its exo groups remove-member "All Staff" jane.smith@example.com
 | `its exo mailboxes archive <mailbox-or-enable> [mailbox]` | Read archive status, quota, size and retention policy. Use archive enable <mailbox> to enable it; --auto-expanding also enables auto-expansion (cannot be turned off). Writes preview without --confirm and read back afterwards. |
 | `its exo mailboxes retention-policy <mailbox>` | Show the mailbox's assigned MRM retention policy (also shown by mailboxes archive). |
 | `its exo mailboxes set-retention-policy <mailbox> <policy>` | Assign an existing MRM retention policy. Previews without --confirm; reads back after the write. |
+
+#### `its exo mailboxes set-inbox-rule <mailbox> <rule>`
+
+Change one inbox rule (Set-InboxRule, Enable-/Disable-InboxRule). Only the flags you give change. Refuses an ambiguous rule name. Microsoft documents that changing an inbox rule removes the mailbox's client-side Outlook rules (not listed or backed up here). --forward-to REPLACES the rule's current forward list. Forwarding outside the organisation is warned about in the preview and needs --allow-external. Preview without --confirm; reads the rule back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--enabled` | `` | Turn the rule on or off | — |
+| `--name` | `` | Rename the rule | — |
+| `--move-to` | `` | Move matching mail to this folder (a name in this mailbox, or a full id like user@x.com:\Archive) | — |
+| `--forward-to` | `` | Forward matching mail to this address (replaces the current forward list) | — |
+| `--stop-processing` | `` | Stop processing later rules when this one matches | — |
+| `--allow-external` | `` | Allow --forward-to an address outside the organisation | — |
+| `--accept-client-rule-loss` | `` | Required with --confirm: accept that Exchange deletes this mailbox's Outlook-only (client-side) rules | — |
+| `--confirm` | `` | Required to change | — |
+
+**Examples:**
+
+```bash
+its exo mailboxes set-inbox-rule accounts@example.com "Forward invoices" --enabled off --confirm
+
+its exo mailboxes set-inbox-rule accounts@example.com "Invoices" --move-to Archive
+```
 
 #### `its exo mailboxes`
 
@@ -568,6 +596,39 @@ its exo mailboxes set-retention-policy jo@example.com "Default MRM Policy" --con
 
 ---
 
+### inbox-rules
+
+| Command | Description |
+|---------|-------------|
+| `its exo inbox-rules set <mailbox> <rule>` | Change one inbox rule (Set-InboxRule, Enable-/Disable-InboxRule). Only the flags you give change. Refuses an ambiguous rule name. Microsoft documents that changing an inbox rule removes the mailbox's client-side Outlook rules (not listed or backed up here). --forward-to REPLACES the rule's current forward list. Forwarding outside the organisation is warned about in the preview and needs --allow-external. Preview without --confirm; reads the rule back after. |
+
+#### `its exo inbox-rules set <mailbox> <rule>`
+
+Change one inbox rule (Set-InboxRule, Enable-/Disable-InboxRule). Only the flags you give change. Refuses an ambiguous rule name. Microsoft documents that changing an inbox rule removes the mailbox's client-side Outlook rules (not listed or backed up here). --forward-to REPLACES the rule's current forward list. Forwarding outside the organisation is warned about in the preview and needs --allow-external. Preview without --confirm; reads the rule back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--enabled` | `` | Turn the rule on or off | — |
+| `--name` | `` | Rename the rule | — |
+| `--move-to` | `` | Move matching mail to this folder (a name in this mailbox, or a full id like user@x.com:\Archive) | — |
+| `--forward-to` | `` | Forward matching mail to this address (replaces the current forward list) | — |
+| `--stop-processing` | `` | Stop processing later rules when this one matches | — |
+| `--allow-external` | `` | Allow --forward-to an address outside the organisation | — |
+| `--accept-client-rule-loss` | `` | Required with --confirm: accept that Exchange deletes this mailbox's Outlook-only (client-side) rules | — |
+| `--confirm` | `` | Required to change | — |
+
+**Examples:**
+
+```bash
+its exo inbox-rules set accounts@example.com "Forward invoices" --enabled off --confirm
+
+its exo inbox-rules set accounts@example.com "Invoices" --move-to Archive
+```
+
+---
+
 ### rules
 
 > Source: `src/providers/exo/commands/rules.ts`
@@ -578,6 +639,7 @@ its exo mailboxes set-retention-policy jo@example.com "Default MRM Policy" --con
 | `its exo rules get <name>` | Get one transport rule's full condition/action shape (Get-TransportRule). Flags mail-exfiltration verbs (RedirectMessageTo, BlindCopyTo) if present. |
 | `its exo rules audit` | Audit every transport rule for mail-exfiltration verbs (RedirectMessageTo, BlindCopyTo, AddToRecipients, CopyTo). A silent redirect/blind-copy to an external address is a classic data-exfiltration tripwire — review every flagged rule. |
 | `its exo rules create <name>` | Create a transport rule (New-TransportRule). Needs at least one condition and one action. Created DISABLED and in Audit mode unless you pass --enable / --mode. Preview without --confirm shows the exact cmdlet; reads the rule back after. |
+| `its exo rules set-exceptions <rule>` | Add or remove recipient domains in a transport rule's exceptions (ExceptIfRecipientDomainIs). Reads the current list, merges, sends the full list. Refuses to empty it unless --allow-empty. Preview without --confirm; reads the rule back after. |
 | `its exo rules disable <name>` | Disable a transport rule (Disable-TransportRule) — remediate a flagged mail-exfiltration rule. Reversible with `rules enable`. Changes org mail flow — use --confirm. |
 | `its exo rules enable <name>` | Enable a transport rule (Enable-TransportRule). Reversible with `rules disable`. Changes org mail flow — use --confirm. |
 
@@ -645,6 +707,25 @@ its exo rules create "Tag external" --from-scope NotInOrganization --prepend-sub
 its exo rules create "Block spoof" --from-domain example.com --from-scope NotInOrganization --reject "Spoofed sender" --dry-run
 ```
 
+#### `its exo rules set-exceptions <rule>`
+
+Add or remove recipient domains in a transport rule's exceptions (ExceptIfRecipientDomainIs). Reads the current list, merges, sends the full list. Refuses to empty it unless --allow-empty. Preview without --confirm; reads the rule back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--add-domain` | `` | Domain(s) to add, comma-separated | — |
+| `--remove-domain` | `` | Domain(s) to remove, comma-separated | — |
+| `--allow-empty` | `` | Allow the result to be an empty list | — |
+| `--confirm` | `` | Required to change | — |
+
+**Examples:**
+
+```bash
+its exo transport-rules set-exceptions "Block external forward" --add-domain partner.com --confirm
+```
+
 #### `its exo rules disable <name>`
 
 Disable a transport rule (Disable-TransportRule) — remediate a flagged mail-exfiltration rule. Reversible with `rules enable`. Changes org mail flow — use --confirm.
@@ -688,6 +769,7 @@ its exo rules enable "Block external forward" --confirm
 | `its exo transport-rules` | List mail flow (transport) rules. Surfaces the most common fields; pass --json for raw shape. |
 | `its exo transport-rules get <name>` | Get one transport rule's full condition/action shape (Get-TransportRule). Flags mail-exfiltration verbs (RedirectMessageTo, BlindCopyTo) if present. |
 | `its exo transport-rules create <name>` | Create a transport rule (New-TransportRule). Needs at least one condition and one action. Created DISABLED and in Audit mode unless you pass --enable / --mode. Preview without --confirm shows the exact cmdlet; reads the rule back after. |
+| `its exo transport-rules set-exceptions <rule>` | Add or remove recipient domains in a transport rule's exceptions (ExceptIfRecipientDomainIs). Reads the current list, merges, sends the full list. Refuses to empty it unless --allow-empty. Preview without --confirm; reads the rule back after. |
 | `its exo transport-rules disable <name>` | Disable a transport rule (Disable-TransportRule) — remediate a flagged mail-exfiltration rule. Reversible with `rules enable`. Changes org mail flow — use --confirm. |
 | `its exo transport-rules enable <name>` | Enable a transport rule (Enable-TransportRule). Reversible with `rules disable`. Changes org mail flow — use --confirm. |
 
@@ -740,6 +822,25 @@ Create a transport rule (New-TransportRule). Needs at least one condition and on
 its exo transport-rules create "Tag external" --from-scope NotInOrganization --prepend-subject "[EXTERNAL] " --confirm
 
 its exo transport-rules create "Block spoof" --from-domain example.com --from-scope NotInOrganization --reject "Spoofed sender" --dry-run
+```
+
+#### `its exo transport-rules set-exceptions <rule>`
+
+Add or remove recipient domains in a transport rule's exceptions (ExceptIfRecipientDomainIs). Reads the current list, merges, sends the full list. Refuses to empty it unless --allow-empty. Preview without --confirm; reads the rule back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--add-domain` | `` | Domain(s) to add, comma-separated | — |
+| `--remove-domain` | `` | Domain(s) to remove, comma-separated | — |
+| `--allow-empty` | `` | Allow the result to be an empty list | — |
+| `--confirm` | `` | Required to change | — |
+
+**Examples:**
+
+```bash
+its exo transport-rules set-exceptions "Block external forward" --add-domain partner.com --confirm
 ```
 
 #### `its exo transport-rules disable <name>`
@@ -1600,6 +1701,7 @@ its exo allowblock remove <id> --type Sender --confirm
 |---------|-------------|
 | `its exo outbound-spam` | Outbound spam policies with their sending limits, action and auto-forwarding mode (read-only). |
 | `its exo outbound-spam get <policy>` | One outbound spam policy in full (read-only). |
+| `its exo outbound-spam create <name>` | Create an outbound spam policy (New-HostedOutboundSpamFilterPolicy) and, with --from, the rule that applies it (New-HostedOutboundSpamFilterRule, same name). Without --from the policy applies to nobody. Refuses a name that already exists. Preview without --confirm; reads both back after. |
 | `its exo outbound-spam update <policy>` | Change an outbound spam policy (Set-HostedOutboundSpamFilterPolicy). Only the flags you give are changed. Preview without --confirm; reads the policy back after. |
 
 #### `its exo outbound-spam`
@@ -1620,6 +1722,25 @@ One outbound spam policy in full (read-only).
 
 ```bash
 its exo outbound-spam get Default
+```
+
+#### `its exo outbound-spam create <name>`
+
+Create an outbound spam policy (New-HostedOutboundSpamFilterPolicy) and, with --from, the rule that applies it (New-HostedOutboundSpamFilterRule, same name). Without --from the policy applies to nobody. Refuses a name that already exists. Preview without --confirm; reads both back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--auto-forwarding` | `` | External auto-forwarding: On\|Off\|Automatic | — |
+| `--from` | `` | Sender mailbox address(es) the policy applies to, comma-separated | — |
+| `--priority` | `` | Rule order (0-9999, lower runs first); needs --from | — |
+| `--confirm` | `` | Required to create | — |
+
+**Examples:**
+
+```bash
+its exo outbound-spam create "No forwarding" --auto-forwarding Off --from a@example.com,b@example.com --confirm
 ```
 
 #### `its exo outbound-spam update <policy>`

@@ -51,6 +51,7 @@ SharePoint can use dedicated credentials (`SP_CLIENT_ID`/`SP_CLIENT_SECRET`) or 
 | `src/providers/sp/find-group.ts` | find group |
 | `src/providers/sp/inheritance.ts` | inheritance |
 | `src/providers/sp/item-grant.ts` | item grant |
+| `src/providers/sp/role-level.ts` | role level |
 | `src/providers/sp/share-scope.ts` | share scope |
 
 ## Resources
@@ -723,6 +724,7 @@ its sp search "quarterly report" --watch
 | `its sp permissions grant <site> <item>` | Give people or groups direct access to a folder or file, with no sharing link (Graph /invite, sign-in required). Refuses external or guest addresses unless --allow-external. On an item that inherits, the first grant breaks inheritance and copies the parent's permissions onto it. Without --confirm, shows who, what role, which item and its current permissions, and changes nothing. Reads it back. |
 | `its sp permissions revoke <site> <item>` | Take away the direct grant a person or group holds on a folder or file. Only direct permissions held by that one principal are deleted; inherited permissions, sharing links and permissions shared with other people are never touched (they are listed as skipped). Without --confirm, shows what would go. Reads it back. |
 | `its sp permissions inheritance <site> <target>` | Does a list, library, folder or file have its own permissions (inheritance broken) or inherit from its parent? Give a list or library title, or a server-relative path starting with / for a folder or file. A library's root folder has no item of its own, so use the library title for the whole library. |
+| `its sp permissions set-level <site>` | Change the permission level a group or person already holds on a site, list, library, folder, file or list item (e.g. Visitors from Read to Edit). Adds the new level first, then removes the old one, so access is never dropped. Limited Access is left alone. Refuses on something that inherits its permissions unless --break-inheritance (which copies the current grants first). Without --confirm, shows current level -> new level and changes nothing. Reads it back. |
 | `its sp permissions break-inheritance <site> <target>` | Stop a list, library, folder or file inheriting permissions from its parent. By default the current grants are copied across first, so nobody loses access; --no-copy starts it empty (only the person running this keeps access). Items below it that already had their own permissions are left alone. Without --confirm, shows the current state only. Reads it back. |
 | `its sp permissions restore-inheritance <site> <target>` | Make a list, library, folder or file inherit from its parent again. This THROWS AWAY its own permissions, including any sharing links made on it, so people who only had access through them lose it. Without --confirm, shows the current state only. Reads it back. |
 
@@ -939,6 +941,31 @@ Does a list, library, folder or file have its own permissions (inheritance broke
 its sp permissions inheritance https://example.sharepoint.com/sites/Finance "Documents"
 
 its sp permissions inheritance https://example.sharepoint.com/sites/Finance "/sites/Finance/Shared Documents/Payroll"
+```
+
+#### `its sp permissions set-level <site>`
+
+Change the permission level a group or person already holds on a site, list, library, folder, file or list item (e.g. Visitors from Read to Edit). Adds the new level first, then removes the old one, so access is never dropped. Limited Access is left alone. Refuses on something that inherits its permissions unless --break-inheritance (which copies the current grants first). Without --confirm, shows current level -> new level and changes nothing. Reads it back.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--principal` | `` | Group name, user email/UPN or login name that already holds access | — |
+| `--level` | `` | Permission level: Read, Contribute, Edit, Full Control or a custom level name | — |
+| `--list` | `` | List or library title (default: the site itself) | — |
+| `--item` | `` | Server-relative path (starts with /) of a folder or file, or a list item id with --list | — |
+| `--break-inheritance` | `` | Allow breaking inheritance (copying current grants) when the object inherits | — |
+| `--confirm` | `` | Change the level | — |
+
+**Examples:**
+
+```bash
+its sp permissions set-level https://example.sharepoint.com/sites/Finance --principal "Finance Visitors" --level Edit
+
+its sp permissions set-level https://example.sharepoint.com/sites/Finance --list Documents --principal jo@example.com --level Contribute --confirm
+
+its sp permissions set-level https://example.sharepoint.com/sites/Finance --item "/sites/Finance/Shared Documents/Payroll" --principal "Finance Visitors" --level Read --break-inheritance --confirm
 ```
 
 #### `its sp permissions break-inheritance <site> <target>`
