@@ -160,6 +160,12 @@ its exo groups delete "Old DL" --confirm
 
 Add a member to a distribution group. Idempotent — already-a-member is a no-op.
 
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--bypass-manager-check` | `` | Pass -BypassSecurityGroupManagerCheck. Needed for security groups with no manager (e.g. app access policy scope groups), else Exchange says only a manager can change them. Needs the Exchange admin role | — |
+
 **Examples:**
 
 ```bash
@@ -180,6 +186,7 @@ Remove a member from a distribution group. Reverse of add-member. --confirm requ
 | Flag | Alias | Description | Default |
 |------|-------|-------------|---------|
 | `--confirm` | `` | Required to remove the member | — |
+| `--bypass-manager-check` | `` | Pass -BypassSecurityGroupManagerCheck. Needed for security groups with no manager (e.g. app access policy scope groups), else Exchange says only a manager can change them. Needs the Exchange admin role | — |
 
 **Examples:**
 

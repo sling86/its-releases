@@ -15,6 +15,7 @@ Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.m
 - [channels](#channels)
 - [files](#files)
 - [policies](#policies)
+- [app-access](#app-access)
 
 ## Setup
 
@@ -49,6 +50,7 @@ its teams setup --reset   # Re-run setup (overwrite config)
 | `src/providers/teams/chat-create.ts` | chat create |
 | `src/providers/teams/definition.ts` | definition |
 | `src/providers/teams/format.ts` | format |
+| `src/providers/teams/pacing.ts` | pacing |
 | `src/providers/teams/policies.ts` | policies |
 | `src/providers/teams/transcripts.ts` | transcripts |
 
@@ -63,7 +65,7 @@ its teams setup --reset   # Re-run setup (overwrite config)
 | `its teams chats` | Your Teams chats (1:1, group, meeting), newest message first. Delegated — run `its auth login` first. |
 | `its teams chats messages [chat_id]` | Read messages in one of your chats, newest first. Pass a chat ID from `its teams chats`, or --all-chats with --since to search every chat active in that window. |
 | `its teams chats images <chat_id>` | Download pasted and attached images from a chat using delegated Graph auth. Pages to the time boundary, checks image signatures and never overwrites an existing file. |
-| `its teams chats send <chat_id>` | Send a message to one of your chats, as you. Pass a chat ID from `its teams chats`. Delegated-only, and needs the ChatMessage.Send scope — after granting it, run `its auth login` again or the cached token still won't carry it. |
+| `its teams chats send <chat_id>` | Send a message to one of your chats, as you. Pass a chat ID from `its teams chats`. Several --message flags go out one by one with a human-like pause (no "typing…" indicator: Graph only offers that to bots). Delegated-only, and needs the ChatMessage.Send scope — after granting it, run `its auth login` again or the cached token still won't carry it. |
 | `its teams chats delete-message <chat_id> <message_id>` | Delete one of YOUR messages in a chat (Teams shows 'This message has been deleted'). Without --confirm, shows the message it would delete. A file the message shared stays in your OneDrive — delete that separately to remove access. Needs delegated Chat.ReadWrite. |
 | `its teams chats edit-message <chat_id> <message_id>` | Edit one of YOUR messages (Teams then shows it as edited). Shows before and after without --confirm, then reads it back to check. Takes the same --html / --markdown / --mention / --importance as send; a file, card or image already on the message is left alone. Needs delegated Chat.ReadWrite. |
 | `its teams chats react <chat_id> <message_id>` | React to a message with an emoji, as you (default 👍). Also takes like, heart, laugh, surprised, sad, angry. Teams keeps ONE reaction per person per message, so a new one replaces yours. Needs Chat.ReadWrite. |
@@ -136,13 +138,15 @@ its teams chats images 19:abc...@thread.v2 --since -1d --output ./teams-images -
 
 #### `its teams chats send <chat_id>`
 
-Send a message to one of your chats, as you. Pass a chat ID from `its teams chats`. Delegated-only, and needs the ChatMessage.Send scope — after granting it, run `its auth login` again or the cached token still won't carry it.
+Send a message to one of your chats, as you. Pass a chat ID from `its teams chats`. Several --message flags go out one by one with a human-like pause (no "typing…" indicator: Graph only offers that to bots). Delegated-only, and needs the ChatMessage.Send scope — after granting it, run `its auth login` again or the cached token still won't carry it.
 
 **Flags:**
 
 | Flag | Alias | Description | Default |
 |------|-------|-------------|---------|
-| `--message` | `` | Message text | — |
+| `--message` | `` | Message text. Give it more than once to send several messages in order, paced like a person typing (see --delay). --mention, --reply-to, --card, --image and --subject apply to the first only | — |
+| `--delay` | `` | Seconds to wait between several --message sends (default: a typing time worked out from the next message's length, 2-20 s) | — |
+| `--no-delay` | `` | Send several --message messages back to back | — |
 | `--message-file` | `` | Read the message from a UTF-8 file (use for long bodies — Windows command-line cap) | — |
 | `--html` | `` | Treat the message as HTML, sent as-is. Without it, a multi-line message is converted for you: blank lines make paragraphs, '- ' lines make a bulleted list | — |
 | `--mention` | `` | @mention chat members, comma-separated: email, full name or first name. Replaces '@Name' in the message, or goes at the start | — |
@@ -164,6 +168,8 @@ its teams chats send 19:abc...@thread.v2 --card card.json --message 'Approval ne
 its teams chats send self --file evidence.pdf --message "for the file" --confirm
 
 its teams chats send 19:abc...@thread.v2 --message "on my way" --confirm
+
+its teams chats send 19:abc...@thread.v2 --message "morning" --message "got a sec?" --confirm
 
 its teams chats send 19:abc...@thread.v2 --mention enrique --message-file update.txt --confirm
 
@@ -574,6 +580,118 @@ its teams policies meeting --ai
 
 # Which policy a user is on, and why
 its teams policies meeting --user jo@example.com --ai
+```
+
+---
+
+### app-access
+
+> Source: `src/providers/teams/commands/policies.ts`
+
+| Command | Description |
+|---------|-------------|
+| `its teams app-access` | Teams application access policies and the app ids each one allows. App-only Graph calls to /users/{id}/onlineMeetings and transcripts need this policy as well as the app roles. Needs the Teams admin certificate app. Read-only. |
+| `its teams app-access create <name>` | Create an application access policy for one or more app ids. It does nothing until you grant it. Refuses if the name exists. Microsoft says a new or changed policy can take up to 30 minutes to apply, so a Graph call may 403 until then. |
+| `its teams app-access add-app <name>` | Add one app id to an existing policy, keeping the ones it has. Anyone already granted the policy gets the new app too. Microsoft says a new or changed policy can take up to 30 minutes to apply, so a Graph call may 403 until then. |
+| `its teams app-access grant <name>` | Grant a policy to users, or tenant-wide with --global. Microsoft says a new or changed policy can take up to 30 minutes to apply, so a Graph call may 403 until then. |
+| `its teams app-access revoke` | Remove a user's (or the global) application access policy assignment. Grant with a null policy; the policy itself stays. |
+| `its teams app-access test <upn>` | Is this app covered for this user? Reads the user's application access policy and the policies' app ids. A user policy overrides the global one. Microsoft says a new or changed policy can take up to 30 minutes to apply, so a Graph call may 403 until then. Read-only. |
+
+#### `its teams app-access`
+
+Teams application access policies and the app ids each one allows. App-only Graph calls to /users/{id}/onlineMeetings and transcripts need this policy as well as the app roles. Needs the Teams admin certificate app. Read-only.
+
+**Examples:**
+
+```bash
+its teams app-access list --ai
+```
+
+#### `its teams app-access create <name>`
+
+Create an application access policy for one or more app ids. It does nothing until you grant it. Refuses if the name exists. Microsoft says a new or changed policy can take up to 30 minutes to apply, so a Graph call may 403 until then.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--app-ids` | `` | Comma list of app (client) id GUIDs | — |
+| `--description` | `` | Free text | — |
+| `--confirm` | `` | Required to make the change; without it you get a preview | — |
+
+**Examples:**
+
+```bash
+its teams app-access create meetings-reader --app-ids 00000000-0000-0000-0000-000000000000 --description "Transcript reader" --confirm
+```
+
+#### `its teams app-access add-app <name>`
+
+Add one app id to an existing policy, keeping the ones it has. Anyone already granted the policy gets the new app too. Microsoft says a new or changed policy can take up to 30 minutes to apply, so a Graph call may 403 until then.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--app-id` | `` | App (client) id GUID | — |
+| `--confirm` | `` | Required to make the change; without it you get a preview | — |
+
+**Examples:**
+
+```bash
+its teams app-access add-app meetings-reader --app-id 00000000-0000-0000-0000-000000000000 --confirm
+```
+
+#### `its teams app-access grant <name>`
+
+Grant a policy to users, or tenant-wide with --global. Microsoft says a new or changed policy can take up to 30 minutes to apply, so a Graph call may 403 until then.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--user` | `` | Comma list of UPNs | — |
+| `--global` | `` | Tenant-wide: every user without their own policy | — |
+| `--confirm` | `` | Required to make the change; without it you get a preview | — |
+
+**Examples:**
+
+```bash
+its teams app-access grant meetings-reader --user jo@example.com --confirm
+```
+
+#### `its teams app-access revoke`
+
+Remove a user's (or the global) application access policy assignment. Grant with a null policy; the policy itself stays.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--user` | `` | Comma list of UPNs | — |
+| `--global` | `` | Clear the tenant-wide assignment | — |
+| `--confirm` | `` | Required to make the change; without it you get a preview | — |
+
+**Examples:**
+
+```bash
+its teams app-access revoke --user jo@example.com --confirm
+```
+
+#### `its teams app-access test <upn>`
+
+Is this app covered for this user? Reads the user's application access policy and the policies' app ids. A user policy overrides the global one. Microsoft says a new or changed policy can take up to 30 minutes to apply, so a Graph call may 403 until then. Read-only.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--app-id` | `` | App (client) id GUID | — |
+
+**Examples:**
+
+```bash
+its teams app-access test jo@example.com --app-id 00000000-0000-0000-0000-000000000000 --ai
 ```
 
 ---

@@ -15,6 +15,51 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.32.0] - 2026-12-11
+
+Security release: upgrade every machine.
+
+### Security
+
+- Compiled builds no longer load the current folder's dotenv file or `bunfig.toml` (`--no-compile-autoload-dotenv` and `-bunfig` on every compile), and the `bun link` entry skips the cwd dotenv file. A cwd `bunfig.toml` preload still runs for a source install: Bun has no switch for it, so don't run a source install inside untrusted folders.
+- Graph request paths refuse `..`, backslashes and `#` in every provider that calls graph.microsoft.com, so an ID from piped JSON can no longer turn one call into another (e.g. a role revoke into a user delete).
+- RMM write commands (`agents run`, `reboot`, `scripts run` and the rest) now take an exact hostname or agent ID only. A partial hostname or username used to auto-pick a machine in `--ai`/`--json` mode and run the command there as SYSTEM.
+- `--dry-run` now stops UniFi and UniFi Protect writes; they used to be sent for real.
+- The help UI's read-only gate checks the command that will actually run, not the typed action, and refuses `--notify` and flags that print secrets.
+- `bw serve` no longer accepts file or output paths over HTTP, and refuses file sends.
+- `exo` passes the certificate password in the child process environment, not the script text.
+- `entra` only lets a GUID into the appId `$filter`.
+- `dokploy databases sql` treats CTEs, `EXPLAIN`, comments and Mongo writes as writes (fail closed). Dokploy and gh commands that shell out stop at `--dry-run`. `dokploy env pull` writes files 0600 and audits them.
+- RMM reboot, remove, scripts run and Entra user disable / set-password are marked irreversible.
+- Audit log and output mask connection-string passwords, "API key" names, passphrases, PINs and Wi-Fi keys. `--show-values` goes through the plaintext guard and the audit log. New `--password-file` / `--passphrase-file` keep secrets off the command line in `entra` and `unifi`.
+- `its update` only downloads installers from the release repo's GitHub URLs.
+- Per-row `--stdin` and `--watch` error text is redacted.
+
+### Changed
+
+- RMM write commands no longer accept a partial hostname or username (see Security). Use the full hostname or the agent ID.
+- Deprecated: `its gh` will be removed in 0.33.0; use `gh` directly. Branch protection uses the `protect-default-branch` org ruleset; Dokploy webhooks use `its dokploy webhook setup`.
+- Deprecated: `its cf` will be removed in 0.33.0; use the official `cf` CLI.
+- `its m365` moved to `its entra health|messages`; `its m365` still works in this release as a deprecated alias and goes in 0.33.0.
+
+### Added
+
+- `its exo groups add-member|remove-member --bypass-manager-check`: passes `-BypassSecurityGroupManagerCheck`, for security groups with no manager (e.g. app access policy scope groups). Needs the Exchange admin role. Off by default; the "manager of the group" error now names the flag. `remove-member` no longer bypasses unless asked (offboarding still does).
+- `its rmm agents edit --policy <id|none>` and `--block-inheritance` / `--no-block-inheritance`: set an agent's automation policy and whether it inherits the site/client one. The policy id is checked first and the change is read back. `its rmm checks edit --check <id> --script <id>` re-points a script check at another script (refused on other check types).
+- `its teams chats send` takes `--message` more than once: each goes out as its own message, in order, with a typing-time pause (about 4-6 characters a second plus 1-3 s thinking, clamped to 2-20 s) based on the next message's length. `--delay <s>` sets a fixed gap, `--no-delay` sends back to back, `--dry-run` shows the plan. `--mention`, `--reply-to`, `--card`, `--image` and `--subject` apply to the first message only. A failed send stops the batch and names what went and what didn't; nothing is re-sent. No "typing…" indicator: Graph only offers that to bots.
+- `its teams app-access list|create|add-app|grant|revoke|test`: Teams application access policies, the missing piece for app-only Graph calls to online meetings and transcripts. Writes preview without `--confirm`.
+- `its pa connections list` now covers every environment by default, with `--owner <upn>` and `--status Connected|Error`; columns are connector, display name, created by, status.
+- `its pa flows export <id> -e <env> --out <file>`: save a flow's definition as a backup before delete (read-only, file mode 0600).
+- `its pa connrefs list|set`: Dataverse connection references for solution-aware flows. `set` needs `--confirm`. Needs a Dataverse database and a Dataverse user for the caller (untested against the live tenant).
+
+### Fixed
+
+- Dokploy invitations, user removal and GitLab/Bitbucket deletion now use the current API routes and IDs. Build logs use `deployment.readLogs` by default, with SSH fallback and explicit `--ssh`/`--follow` support.
+
+- `pa` no longer reports every 403 as "admin API access not provisioned". Microsoft's own error body is shown; the setup hint is added after it, on reads only.
+- `its pa flows set-owner --remove` on a flow's creator now says "Can't remove the flow's creator: save a copy as the new owner instead" instead of a made-up provisioning error.
+- `its pa flows stop` help now says it fails on dead connections (Microsoft re-saves the flow) and what to do instead.
+
 ## [0.31.0] - 2026-11-16
 
 ### Added

@@ -43,7 +43,7 @@ its <provider> <resource> [action] [args] [--flags]
 | Provider | Alias | Commands | Docs |
 |----------|-------|----------|------|
 | Tactical RMM | `rmm` | 92 commands, 21 resources | [rmm.md](./rmm.md) |
-| Entra ID | `entra` | 139 commands, 24 resources | [entra.md](./entra.md) |
+| Entra ID | `entra` | 142 commands, 26 resources | [entra.md](./entra.md) |
 | Dokploy | `dokploy` | 126 commands, 25 resources | [dokploy.md](./dokploy.md) |
 | Bitwarden | `bw` | 72 commands, 17 resources | [bw.md](./bw.md) |
 | SharePoint | `sp` | 59 commands, 12 resources | [sp.md](./sp.md) |
@@ -54,7 +54,7 @@ its <provider> <resource> [action] [args] [--flags]
 | Intune | `intune` | 71 commands, 24 resources | [intune.md](./intune.md) |
 | UniFi Protect | `protect` | 16 commands, 10 resources | [protect.md](./protect.md) |
 | Power BI | `pbi` | 30 commands, 9 resources | [pbi.md](./pbi.md) |
-| Power Platform | `pa` | 13 commands, 4 resources | [pa.md](./pa.md) |
+| Power Platform | `pa` | 16 commands, 5 resources | [pa.md](./pa.md) |
 | Cloudflare | `cf` | 16 commands, 5 resources | [cf.md](./cf.md) |
 | PeopleHR | `hr` | 22 commands, 11 resources | [hr.md](./hr.md) |
 | Factory attendance | `attendance` | 5 commands, 5 resources | [attendance.md](./attendance.md) |
@@ -64,7 +64,7 @@ its <provider> <resource> [action] [args] [--flags]
 | GitHub | `gh` | 6 commands, 2 resources | [gh.md](./gh.md) |
 | Outlook | `outlook` | 53 commands, 12 resources | [outlook.md](./outlook.md) |
 | Microsoft 365 Health | `m365` | 3 commands, 2 resources | [m365.md](./m365.md) |
-| Teams | `teams` | 24 commands, 7 resources | [teams.md](./teams.md) |
+| Teams | `teams` | 30 commands, 8 resources | [teams.md](./teams.md) |
 | Yodeck | `yodeck` | 3 commands, 2 resources | [yodeck.md](./yodeck.md) |
 | Purview | `purview` | 2 commands, 2 resources | [purview.md](./purview.md) |
 

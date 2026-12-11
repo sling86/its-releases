@@ -1,6 +1,6 @@
 # Entra ID (`entra`)
 
-Microsoft Entra ID (Azure AD) identity management — users, groups, licences, roles, sign-ins, security, directory, onboarding.
+Microsoft Entra ID (Azure AD) identity management — users, groups, licences, roles, sign-ins, security, directory, onboarding, Microsoft 365 service health, message centre.
 
 [Index](./index.md) · [CLI Reference](./cli.md) · [README](../README.md)
 Other providers: [rmm](./rmm.md) · [dokploy](./dokploy.md) · [bw](./bw.md) · [sp](./sp.md) · [unifi](./unifi.md) · [wrike](./wrike.md) · [az](./az.md) · [exo](./exo.md) · [intune](./intune.md) · [protect](./protect.md) · [pbi](./pbi.md) · [pa](./pa.md) · [cf](./cf.md) · [hr](./hr.md) · [attendance](./attendance.md) · [bc](./bc.md) · [ctxc](./ctxc.md) · [docs](./docs.md) · [gh](./gh.md) · [outlook](./outlook.md) · [m365](./m365.md) · [teams](./teams.md) · [yodeck](./yodeck.md) · [purview](./purview.md)
@@ -8,6 +8,8 @@ Other providers: [rmm](./rmm.md) · [dokploy](./dokploy.md) · [bw](./bw.md) · 
 ## Contents
 
 - [Setup](#setup)
+- [health](#health)
+- [messages](#messages)
 - [users](#users)
 - [groups](#groups)
 - [licences](#licences)
@@ -49,6 +51,8 @@ its entra setup --reset   # Re-run setup (overwrite config)
 | `CLIENT_ID` | App registration client ID |
 | `CLIENT_SECRET` | App registration client secret |
 
+Service health and message-centre commands need `ServiceHealth.Read.All` and `ServiceMessage.Read.All` on the sign-in app (delegated) or the opt-in app-only identity, with admin consent. No extra credentials needed.
+
 ### Source Files
 
 | File | Purpose |
@@ -73,6 +77,83 @@ its entra setup --reset   # Re-run setup (overwrite config)
 | `src/providers/entra/sync-health.ts` | sync health |
 
 ## Resources
+
+### health
+
+> Source: `src/providers/entra/commands/health.ts`
+
+| Command | Description |
+|---------|-------------|
+| `its entra health overview` | Per-service health status across the tenant (Exchange, SharePoint, Teams, etc). The fast 'is it us or Microsoft?' check. |
+| `its entra health issues` | Service incidents and advisories. Use --active to hide resolved ones, --service to scope to one service. |
+
+#### `its entra health overview`
+
+Per-service health status across the tenant (Exchange, SharePoint, Teams, etc). The fast 'is it us or Microsoft?' check.
+
+**Examples:**
+
+```bash
+its entra health overview
+
+# Show only services not operational
+its entra health overview --filter status=degradation
+```
+
+#### `its entra health issues`
+
+Service incidents and advisories. Use --active to hide resolved ones, --service to scope to one service.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--service` | `` | Filter by exact service name (e.g. Exchange Online) | — |
+| `--active` | `` | Only unresolved issues | — |
+
+**Examples:**
+
+```bash
+its entra health issues
+
+# Only open incidents and advisories
+its entra health issues --active
+
+its entra health issues --service "Exchange Online"
+```
+
+---
+
+### messages
+
+> Source: `src/providers/entra/commands/health.ts`
+
+| Command | Description |
+|---------|-------------|
+| `its entra messages` | Message-centre posts — planned changes, new features, action-required items. Use --days to show only recent posts. |
+
+#### `its entra messages`
+
+Message-centre posts — planned changes, new features, action-required items. Use --days to show only recent posts.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--days` | `` | Only posts modified in the last N days | — |
+
+**Examples:**
+
+```bash
+its entra messages
+
+# Posts from the last 30 days
+its entra messages --days 30
+
+its entra messages list --days 30
+```
+
+---
 
 ### users
 
@@ -311,7 +392,8 @@ Create a new user. Idempotent on duplicate names — use update/edit to mutate a
 |------|-------|-------------|---------|
 | `--displayName` | `` | Display name | — |
 | `--upn` | `` | User principal name | — |
-| `--password` | `` | Initial password | — |
+| `--password` | `` | Initial password (prefer --password-file) | — |
+| `--password-file` | `` | Read the initial password from a file | — |
 | `--jobTitle` | `` | Job title | — |
 | `--department` | `` | Department | — |
 | `--company` | `` | Company name | — |
@@ -444,7 +526,8 @@ Set a user's password (requires --confirm). The calling principal needs Password
 
 | Flag | Alias | Description | Default |
 |------|-------|-------------|---------|
-| `--password` | `` | New password | — |
+| `--password` | `` | New password (prefer --password-file) | — |
+| `--password-file` | `` | Read the new password from a file | — |
 | `--force-change` | `` | Force a password change at next sign-in | — |
 | `--confirm` | `` | Confirm the password set | — |
 
@@ -505,7 +588,8 @@ Reverse a recent offboarding (requires --confirm): re-enable the account, option
 | Flag | Alias | Description | Default |
 |------|-------|-------------|---------|
 | `--from-audit-minutes` | `` | Audit window to replay group re-adds from (default 60) | 60 |
-| `--password` | `` | Also set a new password | — |
+| `--password` | `` | Also set a new password (prefer --password-file) | — |
+| `--password-file` | `` | Read the new password from a file | — |
 | `--force-change` | `` | Force password change at next sign-in (with --password) | — |
 | `--confirm` | `` | Confirm the reinstate | — |
 

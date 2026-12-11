@@ -76,7 +76,7 @@ Live terminal access additionally needs `its rmm terminal login` with a local Ta
 | `its rmm agents get <agent>` | Full agent detail — hardware, serial, user, MAC addresses from Windows network inventory (including virtual adapters), OS, last-seen, public IP, disks, version, maintenance state. MACs require detail; the list endpoint does not include network inventory. Accepts hostname, username, or agent UUID. |
 | `its rmm agents ping <agent>` | Live connectivity check — synchronously waits for the agent to respond. Returns last-seen + current online state. |
 | `its rmm agents reboot <agent>` | Reboot the agent's host OS. Destructive — needs --confirm. Returns immediately; the host may take 1-3 minutes to come back. |
-| `its rmm agents update <agent>` | Update the Tactical RMM agent software itself (not Windows updates — that is `rmm updates`) on one or more agents. Takes hostnames, usernames or agent IDs. Without --confirm it only previews. The server decides the target version and skips agents already on it; the update runs in the background, so check `agents get` for the new version after a few minutes. |
+| `its rmm agents update <agent>` | Update the Tactical RMM agent software itself (not Windows updates — that is `rmm updates`) on one or more agents. Takes exact hostnames or agent IDs. Without --confirm it only previews. The server decides the target version and skips agents already on it; the update runs in the background, so check `agents get` for the new version after a few minutes. |
 | `its rmm agents remove <agent>` | Permanently delete the agent record from RMM. Doesn't uninstall the local agent service — pair with the RMM uninstall script if the device is being decommissioned. |
 | `its rmm agents prune` | Bulk-remove stale agent records last seen before a threshold (and never-seen agents). Destructive — previews the target list by default and needs --confirm to delete. Doesn't uninstall the local agent service. Pair with `agents stale` to inspect first. |
 | `its rmm agents run <agent>` | Execute a one-shot shell command on the target agent. Returns stdout + stderr + exit code. Use --shell powershell\|cmd\|bash; default timeout is 30s. |
@@ -84,7 +84,7 @@ Live terminal access additionally needs `its rmm terminal login` with a local Ta
 | `its rmm agents notes <agent>` | Free-form notes attached to the agent — common workflow is documenting incident actions or device peculiarities. |
 | `its rmm agents pending <agent>` | Queued reboots, script runs, and update installs that the agent hasn't picked up yet. Useful when a command seems to have stalled. |
 | `its rmm agents wake <agent>` | Send a magic packet via another online agent on the same LAN. Doesn't work across VLANs / VPN — agent must be on a network with a reachable RMM peer. |
-| `its rmm agents edit <agent>` | Reassign an agent's client/site or update description (PUT /agents/{id}/) |
+| `its rmm agents edit <agent>` | Reassign an agent's client/site, update description, or set its automation policy / policy inheritance (PUT /agents/{id}/) |
 | `its rmm agents refresh <agent>` | Trigger a WMI/sysinfo refresh on an agent — repopulates hardware fields (serial, model, etc.) |
 | `its rmm agents eventlog <agent>` | Read a Windows event log (Application, System, or Security) from an agent over the last N days. |
 
@@ -207,7 +207,7 @@ its rmm agents reboot c3e5f1a7-... --confirm
 
 #### `its rmm agents update <agent>`
 
-Update the Tactical RMM agent software itself (not Windows updates — that is `rmm updates`) on one or more agents. Takes hostnames, usernames or agent IDs. Without --confirm it only previews. The server decides the target version and skips agents already on it; the update runs in the background, so check `agents get` for the new version after a few minutes.
+Update the Tactical RMM agent software itself (not Windows updates — that is `rmm updates`) on one or more agents. Takes exact hostnames or agent IDs. Without --confirm it only previews. The server decides the target version and skips agents already on it; the update runs in the background, so check `agents get` for the new version after a few minutes.
 
 **Flags:**
 
@@ -351,12 +351,15 @@ its rmm agents wake c3e5f1a7-... --confirm
 
 #### `its rmm agents edit <agent>`
 
-Reassign an agent's client/site or update description (PUT /agents/{id}/).
+Reassign an agent's client/site, update description, or set its automation policy / policy inheritance (PUT /agents/{id}/).
 
 **Flags:**
 
 | Flag | Alias | Description | Default |
 |------|-------|-------------|---------|
+| `--policy` | `` | Automation policy ID to assign, or 'none' to clear it | — |
+| `--block-inheritance` | `` | Stop this agent inheriting the site/client policy | — |
+| `--no-block-inheritance` | `` | Let this agent inherit the site/client policy again | — |
 | `--client` | `` | Client name or ID to move the agent into | — |
 | `--site` | `` | Site name or ID to move the agent into (must belong to --client if both given) | — |
 | `--description` | `` | New description text | — |
@@ -367,6 +370,12 @@ Reassign an agent's client/site or update description (PUT /agents/{id}/).
 its rmm agents edit WKS-9 --client "Acme" --site "Head Office" --confirm
 
 its rmm agents edit WKS-9 --description "Finance workstation" --confirm
+
+# Assign an automation policy (find ids via `its rmm policies`)
+its rmm agents edit WKS-9 --policy 3 --confirm
+
+# Remove the direct policy and stop the site/client policy applying
+its rmm agents edit WKS-9 --policy none --block-inheritance --confirm
 
 its rmm agents edit OFFICE-PC-01 --site <site-id> --confirm
 
@@ -1343,6 +1352,7 @@ Retune an existing check without delete+recreate — change interval, severity, 
 | `--warning` | `` | Warning threshold % (diskspace/cpuload/memory) | — |
 | `--timeout` | `` | Script check: timeout seconds | — |
 | `--args` | `` | Script check: comma-separated script args (replaces existing) | — |
+| `--script` | `` | Script check: script ID to point the check at (refused on other check types) | — |
 | `--email-alert` | `` | Send an email when this check fails | — |
 | `--text-alert` | `` | Send an SMS when this check fails | — |
 | `--dashboard-alert` | `` | Raise a dashboard alert when this check fails | — |
@@ -1351,6 +1361,9 @@ Retune an existing check without delete+recreate — change interval, severity, 
 **Examples:**
 
 ```bash
+# Point a script check at another script (find ids via `its rmm scripts`)
+its rmm checks edit --check 7 --script 42 --confirm
+
 # Change a check's thresholds (find the id via `its rmm checks <agent>`)
 its rmm checks edit OFFICE-PC --check 7 --warning 60 --error 80 --confirm
 

@@ -831,7 +831,8 @@ Update WiFi password for an SSID. Rotate a PSK / passphrase. Disconnects every c
 
 | Flag | Alias | Description | Default |
 |------|-------|-------------|---------|
-| `--passphrase` | `` | New WiFi passphrase | — |
+| `--passphrase` | `` | New WiFi passphrase (prefer --passphrase-file) | — |
+| `--passphrase-file` | `` | Read the new WiFi passphrase from a file | — |
 | `--site` | `` | Site name override | — |
 | `--confirm` | `` | Confirm the PSK rotation | — |
 

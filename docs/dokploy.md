@@ -174,7 +174,7 @@ its dokploy projects delete <project-id> --confirm
 | `its dokploy apps rebuild <app>` | Rebuild and deploy Dokploy's last-pulled source. This maps to application.deploy and does NOT fetch a newer commit; after a git push use `apps deploy`/`apps redeploy` instead. |
 | `its dokploy apps wait-deploy <app>` | Poll an application's deployments until the latest (or --since <id>) transitions from running to done/error. Exit code reflects the final state: 0 on done, 1 on error or timeout. Suitable for GitHub Actions. See ctxc 238. |
 | `its dokploy apps redeploy <applicationId>` | Pull the configured source, build it and deploy. This is the legacy direct form of `apps deploy`; use it when a webhook has not appeared after a few minutes. |
-| `its dokploy apps logs <app>` | Show container logs for an application via Dokploy API (no SSH). Pass --follow to stream live (SSH-based) or --build to read the docker build log (the build log is the only place where 'image build failed' errors are visible). |
+| `its dokploy apps logs <app>` | Show container logs for an application via Dokploy API (no SSH). Pass --follow to stream live (SSH-based) or --build to read the latest deployment build log via the API (the build log is the only place where 'image build failed' errors are visible). |
 | `its dokploy apps monitoring <app>` | Resource-usage snapshot for a running app — CPU%, memory MB, disk, network rx/tx, block I/O. Empty arrays mean Dokploy hasn't sampled the container yet (first sample takes ~1 min). |
 | `its dokploy apps traefik <app>` | Show the Traefik routing config (router + service + middlewares) Dokploy generated for the application. Useful for debugging 404/SSL/redirect issues at the proxy layer. |
 | `its dokploy apps status <app>` | Show container state, uptime, restart count, image, and domain |
@@ -514,7 +514,7 @@ its dokploy apps redeploy <app-id> --json --confirm
 
 #### `its dokploy apps logs <app>`
 
-Show container logs for an application via Dokploy API (no SSH). Pass --follow to stream live (SSH-based) or --build to read the docker build log (the build log is the only place where 'image build failed' errors are visible).
+Show container logs for an application via Dokploy API (no SSH). Pass --follow to stream live (SSH-based) or --build to read the latest deployment build log via the API (the build log is the only place where 'image build failed' errors are visible).
 
 **Flags:**
 
@@ -522,8 +522,8 @@ Show container logs for an application via Dokploy API (no SSH). Pass --follow t
 |------|-------|-------------|---------|
 | `--follow` | `-f` | Follow log output (uses SSH stream) | — |
 | `--tail` | `` | Number of lines to show | 100 |
-| `--since` | `` | Show logs since duration (e.g. 1h, 30m). Only honoured by --follow / --build paths — readLogs API ignores it. | — |
-| `--build` | `` | Read the docker build log (/etc/dokploy/logs/<appName>/*.log) instead of the running container log | — |
+| `--since` | `` | Show logs since duration (e.g. 1h, 30m). Only honoured by container --follow / --ssh paths; ignored for --build. | — |
+| `--build` | `` | Read the latest deployment build log via the API, with SSH fallback | — |
 | `--ssh` | `` | Force SSH path even without --follow (legacy fallback) | — |
 
 **Examples:**
@@ -1032,7 +1032,7 @@ its dokploy databases delete <db-id> --confirm
 | Command | Description |
 |---------|-------------|
 | `its dokploy deployments <applicationId>` | List deployments for an application. Surfaces the most common fields; pass --json for raw shape. |
-| `its dokploy deployments logs <deploymentId>` | Show the build log of one deployment by ID (read over SSH from the logPath on the deployment record). Default last 100 lines. |
+| `its dokploy deployments logs <deploymentId>` | Show a deployment build log via the API, with SSH fallback. Default last 100 lines. |
 | `its dokploy deployments queue` | Show pending/active deployments across the whole Dokploy server (not scoped to one app). Useful when a deploy seems stuck — empty queue means the worker is idle. |
 | `its dokploy deployments kill <deploymentId>` | Kill an in-flight deployment by ID (sends SIGTERM to the build process) |
 
@@ -1052,18 +1052,20 @@ its dokploy deployments <app-id> --watch
 
 #### `its dokploy deployments logs <deploymentId>`
 
-Show the build log of one deployment by ID (read over SSH from the logPath on the deployment record). Default last 100 lines.
+Show a deployment build log via the API, with SSH fallback. Default last 100 lines.
 
 **Flags:**
 
 | Flag | Alias | Description | Default |
 |------|-------|-------------|---------|
-| `--tail` | `` | Lines from the end of the log (default 100) | — |
+| `--tail` | `` | Lines from the end of the log (1–10000, default 100) | — |
+| `--ssh` | `` | Read the build log over SSH | — |
+| `--follow` | `-f` | Follow the build log over SSH | — |
 
 **Examples:**
 
 ```bash
-# Reads the deployment's build log from the Dokploy host over SSH. Get the id from `deployments list <app>`
+# Reads the deployment's build log through the Dokploy API. Get the id from `deployments list <app>`
 its dokploy deployments logs dep_8f1c2d3e --tail 200
 ```
 
@@ -2066,8 +2068,8 @@ its dokploy github branches owner repo
 |---------|-------------|
 | `its dokploy users` | List users + roles in the active Dokploy organization. Surfaces the most common fields; pass --json for raw shape. |
 | `its dokploy users me` | Current user (the API token's owner) + org context + role |
-| `its dokploy users invite` | Invite a user to the active Dokploy organization by email (user.invitation) |
-| `its dokploy users remove <userId>` | Remove a user from the active Dokploy organization (requires --confirm) |
+| `its dokploy users invite` | Invite a user to the active Dokploy organisation by email (organization.inviteMember) |
+| `its dokploy users remove <userId>` | Delete a Dokploy user account (requires --confirm; target must belong to the active organisation) |
 
 #### `its dokploy users`
 
@@ -2094,14 +2096,14 @@ its dokploy users me
 
 #### `its dokploy users invite`
 
-Invite a user to the active Dokploy organization by email (user.invitation).
+Invite a user to the active Dokploy organisation by email (organization.inviteMember).
 
 **Flags:**
 
 | Flag | Alias | Description | Default |
 |------|-------|-------------|---------|
 | `--email` | `` | Invitee email address (required) | — |
-| `--role` | `` | Initial role | user |
+| `--role` | `` | Initial role (user is an alias for member) | member |
 
 **Examples:**
 
@@ -2116,7 +2118,7 @@ its dokploy users invite --email jane.smith@example.com --json --confirm
 
 #### `its dokploy users remove <userId>`
 
-Remove a user from the active Dokploy organization (requires --confirm).
+Delete a Dokploy user account (requires --confirm; target must belong to the active organisation).
 
 **Flags:**
 
@@ -2556,7 +2558,7 @@ its dokploy schedule create cM9kQ2wT "db vacuum" "30 2 * * 0" "vacuumdb -az" --t
 |---------|-------------|
 | `its dokploy git` | List all configured git providers across GitHub Apps, GitLab OAuth apps, and Bitbucket workspaces |
 | `its dokploy git setup` | Set up a new git provider. GitHub is UI-only (prints dashboard URL); GitLab/Bitbucket use credentials passed via flags. |
-| `its dokploy git delete <id>` | Remove a git provider. Pass --type so the right delete endpoint is used. |
+| `its dokploy git delete <id>` | Remove a git provider through gitProvider.remove. --type identifies the supplied ID. |
 
 #### `its dokploy git`
 
@@ -2608,7 +2610,7 @@ its dokploy git setup --type bitbucket --confirm
 
 #### `its dokploy git delete <id>`
 
-Remove a git provider. Pass --type so the right delete endpoint is used.
+Remove a git provider through gitProvider.remove. --type identifies the supplied ID.
 
 **Flags:**
 
@@ -2620,8 +2622,8 @@ Remove a git provider. Pass --type so the right delete endpoint is used.
 **Examples:**
 
 ```bash
-# --type picks the endpoint: github, gitlab or bitbucket
-its dokploy git delete gH7bN4vX --type github --confirm
+# --type identifies the supplied ID: gitlab, bitbucket or git (gitProviderId)
+its dokploy git delete gL7bN4vX --type gitlab --confirm
 
 its dokploy git list
 

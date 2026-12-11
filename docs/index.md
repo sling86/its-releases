@@ -12,7 +12,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [cli.md](./cli.md) | CLI reference — usage, options, output modes |
 | [global.md](./global.md) | Global commands — 25 commands that take no provider |
 | [rmm.md](./rmm.md) | Tactical RMM — 92 commands across 21 resources |
-| [entra.md](./entra.md) | Entra ID — 139 commands across 24 resources |
+| [entra.md](./entra.md) | Entra ID — 142 commands across 26 resources |
 | [dokploy.md](./dokploy.md) | Dokploy — 126 commands across 25 resources |
 | [bw.md](./bw.md) | Bitwarden — 72 commands across 17 resources |
 | [sp.md](./sp.md) | SharePoint — 59 commands across 12 resources |
@@ -23,7 +23,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [intune.md](./intune.md) | Intune — 71 commands across 24 resources |
 | [protect.md](./protect.md) | UniFi Protect — 16 commands across 10 resources |
 | [pbi.md](./pbi.md) | Power BI — 30 commands across 9 resources |
-| [pa.md](./pa.md) | Power Platform — 13 commands across 4 resources |
+| [pa.md](./pa.md) | Power Platform — 16 commands across 5 resources |
 | [cf.md](./cf.md) | Cloudflare — 16 commands across 5 resources |
 | [hr.md](./hr.md) | PeopleHR — 22 commands across 11 resources |
 | [attendance.md](./attendance.md) | Factory attendance — 5 commands across 5 resources |
@@ -33,11 +33,11 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [gh.md](./gh.md) | GitHub — 6 commands across 2 resources |
 | [outlook.md](./outlook.md) | Outlook — 53 commands across 12 resources |
 | [m365.md](./m365.md) | Microsoft 365 Health — 3 commands across 2 resources |
-| [teams.md](./teams.md) | Teams — 24 commands across 7 resources |
+| [teams.md](./teams.md) | Teams — 30 commands across 8 resources |
 | [yodeck.md](./yodeck.md) | Yodeck — 3 commands across 2 resources |
 | [purview.md](./purview.md) | Purview — 2 commands across 2 resources |
 
-**25 providers** · **279 resources** · **1039 commands**
+**25 providers** · **283 resources** · **1051 commands**
 
 ### [Tactical RMM](./rmm.md)
 
@@ -69,6 +69,8 @@ Start here to find any command, resource, or source file in the `its` CLI.
 
 | Resource | Actions | Source |
 |----------|---------|--------|
+| [health](./entra.md#health) | overview, issues | `src/providers/entra/commands/health.ts` |
+| [messages](./entra.md#messages) | list | `src/providers/entra/commands/health.ts` |
 | [users](./entra.md#users) | list, update, photo, set-photo, search, get, groups, chain, licences, invite, create, enable, bootstrap-admin, stale, disable, revoke-sessions, set-password, delete, transfer, reinstate | `src/providers/entra/commands/users.ts` |
 | [groups](./entra.md#groups) | list, search, get, members, create, owners, add-owner, remove-owner, add-member, remove-member, edit-rule, make-dynamic, audit-rules | `src/providers/entra/commands/groups.ts` |
 | [licences](./entra.md#licences) | list, assign, remove, user, users, unlicensed, audit, waste | `src/providers/entra/commands/licences.ts` |
@@ -314,9 +316,10 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | Resource | Actions | Source |
 |----------|---------|--------|
 | [environments](./pa.md#environments) | list, get | `src/providers/pa/commands/environments.ts` |
-| [flows](./pa.md#flows) | list, get, permissions, stop, start, delete, set-owner, runs | `src/providers/pa/commands/flows.ts` |
+| [flows](./pa.md#flows) | list, get, permissions, export, stop, start, delete, set-owner, runs | `src/providers/pa/commands/flows.ts` |
 | [apps](./pa.md#apps) | list, get | `src/providers/pa/commands/apps.ts` |
 | [connections](./pa.md#connections) | list | `src/providers/pa/commands/connections.ts` |
+| [connrefs](./pa.md#connrefs) | list, set | `src/providers/pa/commands/connections.ts` |
 
 ### [Cloudflare](./cf.md)
 
@@ -414,8 +417,8 @@ Start here to find any command, resource, or source file in the `its` CLI.
 
 | Resource | Actions | Source |
 |----------|---------|--------|
-| [health](./m365.md#health) | overview, issues | `src/providers/m365health/commands/health.ts` |
-| [messages](./m365.md#messages) | list | `src/providers/m365health/commands/health.ts` |
+| [health](./m365.md#health) | overview, issues | — |
+| [messages](./m365.md#messages) | list | — |
 
 ### [Teams](./teams.md)
 
@@ -428,6 +431,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [channels](./teams.md#channels) | list, messages, replies, send, edit-message | `src/providers/teams/commands/channels.ts` |
 | [files](./teams.md#files) | list, download | `src/providers/teams/commands/files.ts` |
 | [policies](./teams.md#policies) | meeting | `src/providers/teams/commands/policies.ts` |
+| [app-access](./teams.md#app-access) | list, create, add-app, grant, revoke, test | `src/providers/teams/commands/policies.ts` |
 
 ### [Yodeck](./yodeck.md)
 
@@ -600,6 +604,10 @@ its
 │       ├── add <agent>
 │       └── remove <agent> <name>
 ├── entra
+│   ├── health
+│   │   ├── overview
+│   │   └── issues
+│   ├── messages (list)
 │   ├── users
 │   │   ├── (list)
 │   │   ├── update <id>
@@ -1496,6 +1504,7 @@ its
 │   │   ├── (list)
 │   │   ├── get <flow_id>
 │   │   ├── permissions <flow_id>
+│   │   ├── export <flow_id>
 │   │   ├── stop <flow_id>
 │   │   ├── start <flow_id>
 │   │   ├── delete <flow_id>
@@ -1504,7 +1513,10 @@ its
 │   ├── apps
 │   │   ├── (list)
 │   │   └── get <app>
-│   └── connections (list)
+│   ├── connections (list)
+│   └── connrefs
+│       ├── (list)
+│       └── set <reference_id>
 ├── cf
 │   ├── accounts (list)
 │   ├── zones
@@ -1729,7 +1741,14 @@ its
 │   ├── files
 │   │   ├── (list) <chat_id> <message_id>
 │   │   └── download <chat_id> <message_id> <attachment_id>
-│   └── policies meeting
+│   ├── policies meeting
+│   └── app-access
+│       ├── (list)
+│       ├── create <name>
+│       ├── add-app <name>
+│       ├── grant <name>
+│       ├── revoke
+│       └── test <upn>
 ├── yodeck
 │   ├── players
 │   │   ├── (list)
@@ -1963,6 +1982,7 @@ src/
 │   │   │   ├── directory.ts
 │   │   │   ├── doctor.ts
 │   │   │   ├── groups.ts
+│   │   │   ├── health.ts
 │   │   │   ├── index.ts
 │   │   │   ├── licences.ts
 │   │   │   ├── onboarding.ts
@@ -2064,7 +2084,6 @@ src/
 │   │   └── win32-upload.ts
 │   ├── m365health/
 │   │   ├── commands/
-│   │   │   ├── health.ts
 │   │   │   └── index.ts
 │   │   ├── client.ts
 │   │   ├── definition.ts
@@ -2204,6 +2223,7 @@ src/
 │   │   ├── client.ts
 │   │   ├── definition.ts
 │   │   ├── format.ts
+│   │   ├── pacing.ts
 │   │   ├── policies.ts
 │   │   ├── transcripts.ts
 │   │   └── types.ts
