@@ -375,6 +375,8 @@ its protect users
 | Command | Description |
 |---------|-------------|
 | `its protect liveviews` | List saved views (liveviews) with the cameras each one shows. |
+| `its protect liveviews create` | Create a saved view with one camera per slot. --layout is Protect's layout number (1-26); cameras take ids or names. Previews without --confirm, reads back after. The layout-to-slot-count table is not published, so the read-back checks the layout stuck. |
+| `its protect liveviews update` | Rename a saved view and/or swap its cameras (one camera per existing slot). Id or name. Previews without --confirm, reads back after. |
 
 #### `its protect liveviews`
 
@@ -390,6 +392,45 @@ List saved views (liveviews) with the cameras each one shows.
 its protect liveviews
 ```
 
+#### `its protect liveviews create`
+
+Create a saved view with one camera per slot. --layout is Protect's layout number (1-26); cameras take ids or names. Previews without --confirm, reads back after. The layout-to-slot-count table is not published, so the read-back checks the layout stuck.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--name` | `` | Name of the new view | — |
+| `--layout` | `` | Layout number (1-26) | — |
+| `--cameras` | `` | Comma-separated camera ids or names | — |
+| `--confirm` | `` | Apply the change | — |
+| `--site` | `` | Named Protect profile (UNIFI_PROTECT_*_<SITE>, case-insensitive), or `all` to fan out across every configured site | — |
+
+**Examples:**
+
+```bash
+its protect liveviews create --name "Burn Rooms" --layout 4 --cameras "Burn 1,Burn 2" --confirm
+```
+
+#### `its protect liveviews update`
+
+Rename a saved view and/or swap its cameras (one camera per existing slot). Id or name. Previews without --confirm, reads back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--name` | `` | New name | — |
+| `--cameras` | `` | Comma-separated camera ids or names, one per slot | — |
+| `--confirm` | `` | Apply the change | — |
+| `--site` | `` | Named Protect profile (UNIFI_PROTECT_*_<SITE>, case-insensitive), or `all` to fan out across every configured site | — |
+
+**Examples:**
+
+```bash
+its protect liveviews update "Burn Rooms" --name "Burn Rooms 2" --confirm
+```
+
 ---
 
 ### viewports
@@ -399,6 +440,7 @@ its protect liveviews
 | Command | Description |
 |---------|-------------|
 | `its protect viewports` | List Viewports (the TV boxes) with their state and which saved view each is set to. |
+| `its protect viewports set` | Point a Viewport (TV box) at a different saved view. Both take an id or a name; an ambiguous name is refused. Previews without --confirm, reads back after. |
 
 #### `its protect viewports`
 
@@ -412,6 +454,24 @@ List Viewports (the TV boxes) with their state and which saved view each is set 
 
 ```bash
 its protect viewports
+```
+
+#### `its protect viewports set`
+
+Point a Viewport (TV box) at a different saved view. Both take an id or a name; an ambiguous name is refused. Previews without --confirm, reads back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--liveview` | `` | Liveview id or name | — |
+| `--confirm` | `` | Apply the change | — |
+| `--site` | `` | Named Protect profile (UNIFI_PROTECT_*_<SITE>, case-insensitive), or `all` to fan out across every configured site | — |
+
+**Examples:**
+
+```bash
+its protect viewports set "R&D" --liveview "Burn Rooms" --confirm
 ```
 
 ---

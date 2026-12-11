@@ -55,6 +55,7 @@ SharePoint can use dedicated credentials (`SP_CLIENT_ID`/`SP_CLIENT_SECRET`) or 
 | `src/providers/sp/item-grant.ts` | item grant |
 | `src/providers/sp/library-settings.ts` | library settings |
 | `src/providers/sp/link-activity.ts` | link activity |
+| `src/providers/sp/pages.ts` | pages |
 | `src/providers/sp/role-level.ts` | role level |
 | `src/providers/sp/share-scope.ts` | share scope |
 
@@ -1283,6 +1284,8 @@ its sp onenote page <page_id>
 |---------|-------------|
 | `its sp pages <siteId>` | List modern pages on a site. Surfaces the most common fields; pass --json for raw shape. |
 | `its sp pages get <siteId>` | Get page details. Pass the id (or any natural identifier) as the positional arg. |
+| `its sp pages create <site>` | Create a modern page (draft, not published). With --text it holds one text web part (plain text: blank line = new paragraph, # heading). Without --confirm, shows the request body and changes nothing. Reads the page back. Publish it with `pages publish`. |
+| `its sp pages publish <site> <page>` | Publish a page, by id or file name. Without --confirm, names the page and changes nothing. Reads the state back. |
 
 #### `its sp pages <siteId>`
 
@@ -1311,6 +1314,44 @@ Get page details. Pass the id (or any natural identifier) as the positional arg.
 
 ```bash
 its sp pages get <site-id> --page <page-id>
+```
+
+#### `its sp pages create <site>`
+
+Create a modern page (draft, not published). With --text it holds one text web part (plain text: blank line = new paragraph, # heading). Without --confirm, shows the request body and changes nothing. Reads the page back. Publish it with `pages publish`.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--name` | `` | File name, must end .aspx, no path characters | — |
+| `--title` | `` | Page title | — |
+| `--layout` | `` | Page layout (default article) | — |
+| `--text` | `` | Plain text for one text web part | — |
+| `--confirm` | `` | Create the page | — |
+
+**Examples:**
+
+```bash
+its sp pages create https://example.sharepoint.com/sites/IT --name it-help.aspx --title "IT help" --text "Call 1234."
+
+its sp pages create https://example.sharepoint.com/sites/IT --name it-help.aspx --title "IT help" --layout article --confirm
+```
+
+#### `its sp pages publish <site> <page>`
+
+Publish a page, by id or file name. Without --confirm, names the page and changes nothing. Reads the state back.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--confirm` | `` | Publish the page | — |
+
+**Examples:**
+
+```bash
+its sp pages publish https://example.sharepoint.com/sites/IT it-help.aspx --confirm
 ```
 
 ---

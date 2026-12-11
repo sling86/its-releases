@@ -15,6 +15,18 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.39.1] - 2026-12-11
+
+The v0.39.0 tag never published: CI's docs check failed because the docs generator picked a resource's source file in filesystem order. 0.39.1 is the same release with that fixed (the scan is now sorted).
+
+### Added
+
+- `its protect viewports set <viewport> --liveview <view>`: point a Viewport (TV box) at a different saved view. `its protect liveviews create` and `liveviews update` (rename, swap cameras one per slot). Ids or names; ambiguous names refused; preview without `--confirm`, read back after.
+- `its exo antiphish list|get`: anti-phishing policies with impersonation settings and both exclusion lists. `its exo antiphish set-exclusions <policy> --add-sender/--remove-sender/--add-domain/--remove-domain`: reads the current lists, merges, sends the full list (Set-AntiPhishPolicy replaces them). Preview without `--confirm`.
+- `its exo submissions list|create`: Defender threat submissions (report a message as phishing, spam, malware or not junk). Graph beta, delegated `ThreatSubmission.ReadWrite` (now on its-cli-admin).
+- `its sp pages create` (draft page, optional single text web part) and `its sp pages publish` (by id or file name). Preview without `--confirm`, read back after.
+- `its teams calls quality <callId> [--poor]`: per-stream loss, jitter and round trip, with audio streams flagged against Microsoft's CQD poor-call thresholds.
+
 ## [0.38.0] - 2026-12-11
 
 ### Added

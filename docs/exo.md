@@ -27,6 +27,8 @@ Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.m
 - [allowblock](#allowblock)
 - [outbound-spam](#outbound-spam)
 - [remote-domains](#remote-domains)
+- [antiphish](#antiphish)
+- [submissions](#submissions)
 
 ## Setup
 
@@ -59,6 +61,7 @@ On Windows, the certificate lives in the current user's cert store (`Cert:\Curre
 | `src/providers/exo/client.ts` | API client methods |
 | `src/providers/exo/types.ts` | TypeScript interfaces |
 | `src/providers/exo/commands/` | Command definitions (split by resource) |
+| `src/providers/exo/antiphish.ts` | antiphish |
 | `src/providers/exo/audit-log.ts` | audit log |
 | `src/providers/exo/definition.ts` | definition |
 | `src/providers/exo/inbox-rule-scripts.ts` | inbox rule scripts |
@@ -66,6 +69,7 @@ On Windows, the certificate lives in the current user's cert store (`Cert:\Curre
 | `src/providers/exo/resolve.ts` | resolve |
 | `src/providers/exo/room-scripts.ts` | room scripts |
 | `src/providers/exo/rooms-assess.ts` | rooms assess |
+| `src/providers/exo/submissions.ts` | submissions |
 | `src/providers/exo/transport-rule-scripts.ts` | transport rule scripts |
 | `src/providers/exo/windows-timezones.ts` | windows timezones |
 
@@ -1801,6 +1805,104 @@ Change a remote domain (Set-RemoteDomain). Only the flags you give are changed. 
 
 ```bash
 its exo remote-domains set Default --auto-forward off --confirm
+```
+
+---
+
+### antiphish
+
+> Source: `src/providers/exo/commands/antiphish.ts`
+
+| Command | Description |
+|---------|-------------|
+| `its exo antiphish` | Anti-phishing policies with their impersonation settings and exclusion counts (read-only). |
+| `its exo antiphish get <policy>` | One anti-phishing policy in full, including the protected users and domains and both exclusion lists (read-only). |
+| `its exo antiphish set-exclusions <policy>` | Add or remove senders and domains that impersonation protection ignores (Set-AntiPhishPolicy -ExcludedSenders / -ExcludedDomains). Those parameters replace the whole list, so this reads the current lists, merges your change and sends the full result. Values are comma-separated. Preview without --confirm; reads the policy back after. |
+
+#### `its exo antiphish`
+
+Anti-phishing policies with their impersonation settings and exclusion counts (read-only).
+
+**Examples:**
+
+```bash
+its exo antiphish list
+```
+
+#### `its exo antiphish get <policy>`
+
+One anti-phishing policy in full, including the protected users and domains and both exclusion lists (read-only).
+
+**Examples:**
+
+```bash
+its exo antiphish get "Office365 AntiPhish Default"
+```
+
+#### `its exo antiphish set-exclusions <policy>`
+
+Add or remove senders and domains that impersonation protection ignores (Set-AntiPhishPolicy -ExcludedSenders / -ExcludedDomains). Those parameters replace the whole list, so this reads the current lists, merges your change and sends the full result. Values are comma-separated. Preview without --confirm; reads the policy back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--add-sender` | `` | Sender address(es) to exclude | — |
+| `--remove-sender` | `` | Sender address(es) to stop excluding | — |
+| `--add-domain` | `` | Domain(s) to exclude | — |
+| `--remove-domain` | `` | Domain(s) to stop excluding | — |
+| `--confirm` | `` | Required to change | — |
+
+**Examples:**
+
+```bash
+its exo antiphish set-exclusions "Office365 AntiPhish Default" --add-sender ceo@partner.com --add-domain partner.com --confirm
+```
+
+---
+
+### submissions
+
+> Source: `src/providers/exo/commands/antiphish.ts`
+
+| Command | Description |
+|---------|-------------|
+| `its exo submissions` | Defender threat submissions (mail reported as phishing, spam, malware or not junk) with their verdicts (read-only). Graph beta; needs ThreatSubmission.ReadWrite. |
+| `its exo submissions create` | Report one message to Microsoft Defender (POST /security/threatSubmission/emailThreats, Graph beta). The message is named by its Graph URL; Microsoft stores only metadata. Preview without --confirm; reads the submission back after. |
+
+#### `its exo submissions`
+
+Defender threat submissions (mail reported as phishing, spam, malware or not junk) with their verdicts (read-only). Graph beta; needs ThreatSubmission.ReadWrite.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--top` | `` | How many to fetch (1-500, default 50) | — |
+
+**Examples:**
+
+```bash
+its exo submissions list --top 20
+```
+
+#### `its exo submissions create`
+
+Report one message to Microsoft Defender (POST /security/threatSubmission/emailThreats, Graph beta). The message is named by its Graph URL; Microsoft stores only metadata. Preview without --confirm; reads the submission back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--message-uri` | `` | Graph URL of the message: https://graph.microsoft.com/v1.0/users/<user>/messages/<id> | — |
+| `--recipient` | `` | Mailbox address that received the message | — |
+| `--category` | `` | What it is: phishing\|spam\|notJunk\|malware | — |
+| `--confirm` | `` | Required to submit | — |
+
+**Examples:**
+
+```bash
+its exo submissions create --message-uri https://graph.microsoft.com/v1.0/users/a@example.com/messages/AAMk... --recipient a@example.com --category phishing --confirm
 ```
 
 ---

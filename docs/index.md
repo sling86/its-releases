@@ -15,13 +15,13 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [entra.md](./entra.md) | Entra ID — 153 commands across 27 resources |
 | [dokploy.md](./dokploy.md) | Dokploy — 126 commands across 25 resources |
 | [bw.md](./bw.md) | Bitwarden — 72 commands across 17 resources |
-| [sp.md](./sp.md) | SharePoint — 67 commands across 14 resources |
+| [sp.md](./sp.md) | SharePoint — 69 commands across 14 resources |
 | [unifi.md](./unifi.md) | UniFi Network — 57 commands across 20 resources |
 | [wrike.md](./wrike.md) | Wrike — 66 commands across 17 resources |
 | [az.md](./az.md) | Azure CLI — 30 commands across 14 resources |
-| [exo.md](./exo.md) | Exchange Online — 95 commands across 19 resources |
+| [exo.md](./exo.md) | Exchange Online — 100 commands across 21 resources |
 | [intune.md](./intune.md) | Intune — 87 commands across 27 resources |
-| [protect.md](./protect.md) | UniFi Protect — 16 commands across 10 resources |
+| [protect.md](./protect.md) | UniFi Protect — 19 commands across 10 resources |
 | [pbi.md](./pbi.md) | Power BI — 33 commands across 11 resources |
 | [pa.md](./pa.md) | Power Platform — 16 commands across 5 resources |
 | [hr.md](./hr.md) | PeopleHR — 22 commands across 11 resources |
@@ -30,11 +30,11 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [ctxc.md](./ctxc.md) | ctxc memories — 5 commands across 1 resources |
 | [docs.md](./docs.md) | Docs UI — 5 commands across 5 resources |
 | [outlook.md](./outlook.md) | Outlook — 53 commands across 12 resources |
-| [teams.md](./teams.md) | Teams — 34 commands across 9 resources |
+| [teams.md](./teams.md) | Teams — 35 commands across 9 resources |
 | [yodeck.md](./yodeck.md) | Yodeck — 3 commands across 2 resources |
 | [purview.md](./purview.md) | Purview — 2 commands across 2 resources |
 
-**22 providers** · **286 resources** · **1083 commands**
+**22 providers** · **288 resources** · **1094 commands**
 
 ### [Tactical RMM](./rmm.md)
 
@@ -162,7 +162,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [groups](./sp.md#groups) | list, members, add-member, remove-member | `src/providers/sp/commands/groups.ts` |
 | [recycle-bin](./sp.md#recycle-bin) | list | `src/providers/sp/commands/recycle-bin.ts` |
 | [onenote](./sp.md#onenote) | notebooks, sections, pages, page | `src/providers/sp/commands/onenote.ts` |
-| [pages](./sp.md#pages) | list, get | `src/providers/sp/commands/pages.ts` |
+| [pages](./sp.md#pages) | list, get, create, publish | `src/providers/sp/commands/pages.ts` |
 | [dashboard](./sp.md#dashboard) | list | `src/providers/sp/commands/dashboard.ts` |
 | [graph](./sp.md#graph) | get, post, patch, put, delete | — |
 
@@ -255,6 +255,8 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [allowblock](./exo.md#allowblock) | list, add, remove | `src/providers/exo/commands/protection.ts` |
 | [outbound-spam](./exo.md#outbound-spam) | list, get, create, update | `src/providers/exo/commands/protection.ts` |
 | [remote-domains](./exo.md#remote-domains) | list, set | `src/providers/exo/commands/protection.ts` |
+| [antiphish](./exo.md#antiphish) | list, get, set-exclusions | `src/providers/exo/commands/antiphish.ts` |
+| [submissions](./exo.md#submissions) | list, create | `src/providers/exo/commands/antiphish.ts` |
 
 ### [Intune](./intune.md)
 
@@ -299,8 +301,8 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [footage](./protect.md#footage) | export | `src/providers/protect/commands/footage.ts` |
 | [dashboard](./protect.md#dashboard) | list | `src/providers/protect/commands/dashboard.ts` |
 | [users](./protect.md#users) | list | `src/providers/protect/commands/admin.ts` |
-| [liveviews](./protect.md#liveviews) | list | `src/providers/protect/commands/admin.ts` |
-| [viewports](./protect.md#viewports) | list | `src/providers/protect/commands/admin.ts` |
+| [liveviews](./protect.md#liveviews) | list, create, update | `src/providers/protect/commands/admin.ts` |
+| [viewports](./protect.md#viewports) | list, set | `src/providers/protect/commands/admin.ts` |
 | [backups](./protect.md#backups) | list | `src/providers/protect/commands/admin.ts` |
 
 ### [Power BI](./pbi.md)
@@ -416,7 +418,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [files](./teams.md#files) | list, download | `src/providers/teams/commands/files.ts` |
 | [policies](./teams.md#policies) | meeting | `src/providers/teams/commands/policies.ts` |
 | [app-access](./teams.md#app-access) | list, create, add-app, grant, revoke, test | `src/providers/teams/commands/policies.ts` |
-| [calls](./teams.md#calls) | list, get | `src/providers/teams/commands/calls.ts` |
+| [calls](./teams.md#calls) | list, get, quality | `src/providers/teams/commands/calls.ts` |
 
 ### [Yodeck](./yodeck.md)
 
@@ -1063,7 +1065,9 @@ its
 │   │   └── page <page_id>
 │   ├── pages
 │   │   ├── (list) <siteId>
-│   │   └── get <siteId>
+│   │   ├── get <siteId>
+│   │   ├── create <site>
+│   │   └── publish <site> <page>
 │   ├── dashboard (list)
 │   └── graph
 │       ├── get <path>
@@ -1366,9 +1370,16 @@ its
 │   │   ├── get <policy>
 │   │   ├── create <name>
 │   │   └── update <policy>
-│   └── remote-domains
+│   ├── remote-domains
+│   │   ├── (list)
+│   │   └── set <domain>
+│   ├── antiphish
+│   │   ├── (list)
+│   │   ├── get <policy>
+│   │   └── set-exclusions <policy>
+│   └── submissions
 │       ├── (list)
-│       └── set <domain>
+│       └── create
 ├── intune
 │   ├── devices
 │   │   ├── (list)
@@ -1495,8 +1506,13 @@ its
 │   ├── footage export <camera>
 │   ├── dashboard (list)
 │   ├── users (list)
-│   ├── liveviews (list)
-│   ├── viewports (list)
+│   ├── liveviews
+│   │   ├── (list)
+│   │   ├── create
+│   │   └── update
+│   ├── viewports
+│   │   ├── (list)
+│   │   └── set
 │   └── backups (list)
 ├── pbi
 │   ├── workspaces
@@ -1761,7 +1777,8 @@ its
 │   │   └── test <upn>
 │   └── calls
 │       ├── (list) <user>
-│       └── get <callId>
+│       ├── get <callId>
+│       └── quality <callId>
 ├── yodeck
 │   ├── players
 │   │   ├── (list)
@@ -2024,6 +2041,7 @@ src/
 │   │   └── types.ts
 │   ├── exo/
 │   │   ├── commands/
+│   │   │   ├── antiphish.ts
 │   │   │   ├── app-access.ts
 │   │   │   ├── audit.ts
 │   │   │   ├── autoreply.ts
@@ -2039,6 +2057,7 @@ src/
 │   │   │   ├── rules.ts
 │   │   │   ├── sharing.ts
 │   │   │   └── trace.ts
+│   │   ├── antiphish.ts
 │   │   ├── audit-log.ts
 │   │   ├── client.ts
 │   │   ├── definition.ts
@@ -2047,6 +2066,7 @@ src/
 │   │   ├── resolve.ts
 │   │   ├── room-scripts.ts
 │   │   ├── rooms-assess.ts
+│   │   ├── submissions.ts
 │   │   ├── transport-rule-scripts.ts
 │   │   ├── types.ts
 │   │   └── windows-timezones.ts
@@ -2153,7 +2173,8 @@ src/
 │   │   │   ├── events.ts
 │   │   │   ├── footage.ts
 │   │   │   ├── index.ts
-│   │   │   └── nvr.ts
+│   │   │   ├── nvr.ts
+│   │   │   └── views.ts
 │   │   ├── client.ts
 │   │   ├── definition.ts
 │   │   ├── query.ts
@@ -2221,6 +2242,7 @@ src/
 │   │   ├── item-grant.ts
 │   │   ├── library-settings.ts
 │   │   ├── link-activity.ts
+│   │   ├── pages.ts
 │   │   ├── role-level.ts
 │   │   ├── share-scope.ts
 │   │   └── types.ts

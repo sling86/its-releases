@@ -750,6 +750,7 @@ its teams app-access test jo@example.com --app-id 00000000-0000-0000-0000-000000
 |---------|-------------|
 | `its teams calls <user>` | A person's recent Teams calls (default: the last 7 days), from Graph call records. Uses Graph's server-side participant filter, bounded by --since (up to 600 records, then it warns). App-only: needs the application permission CallRecords.Read.All (admin consent). Looking a person up by UPN or email also uses your sign-in; an object id does not. |
 | `its teams calls get <callId>` | One call: each side's client, network (wifi or wired, VPN) and devices, plus packet loss, jitter, round trip and audio degradation per stream. App-only: needs the application permission CallRecords.Read.All (admin consent). Looking a person up by UPN or email also uses your sign-in; an object id does not. |
+| `its teams calls quality <callId>` | One call's streams, with the poor ones flagged using Microsoft's CQD audio thresholds (average round trip > 500 ms, packet loss > 10%, jitter > 30 ms). Video and screen-share are shown but not judged. App-only: needs the application permission CallRecords.Read.All (admin consent). Looking a person up by UPN or email also uses your sign-in; an object id does not. |
 
 #### `its teams calls <user>`
 
@@ -777,6 +778,22 @@ One call: each side's client, network (wifi or wired, VPN) and devices, plus pac
 
 ```bash
 its teams calls get 11111111-2222-3333-4444-555555555555
+```
+
+#### `its teams calls quality <callId>`
+
+One call's streams, with the poor ones flagged using Microsoft's CQD audio thresholds (average round trip > 500 ms, packet loss > 10%, jitter > 30 ms). Video and screen-share are shown but not judged. App-only: needs the application permission CallRecords.Read.All (admin consent). Looking a person up by UPN or email also uses your sign-in; an object id does not.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--poor` | `` | Show only the streams flagged poor | — |
+
+**Examples:**
+
+```bash
+its teams calls quality 11111111-2222-3333-4444-555555555555
 ```
 
 ---
