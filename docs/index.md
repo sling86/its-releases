@@ -20,7 +20,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [wrike.md](./wrike.md) | Wrike — 66 commands across 17 resources |
 | [az.md](./az.md) | Azure CLI — 30 commands across 14 resources |
 | [exo.md](./exo.md) | Exchange Online — 95 commands across 19 resources |
-| [intune.md](./intune.md) | Intune — 71 commands across 24 resources |
+| [intune.md](./intune.md) | Intune — 78 commands across 24 resources |
 | [protect.md](./protect.md) | UniFi Protect — 16 commands across 10 resources |
 | [pbi.md](./pbi.md) | Power BI — 30 commands across 9 resources |
 | [pa.md](./pa.md) | Power Platform — 16 commands across 5 resources |
@@ -30,11 +30,11 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [ctxc.md](./ctxc.md) | ctxc memories — 5 commands across 1 resources |
 | [docs.md](./docs.md) | Docs UI — 5 commands across 5 resources |
 | [outlook.md](./outlook.md) | Outlook — 53 commands across 12 resources |
-| [teams.md](./teams.md) | Teams — 32 commands across 8 resources |
+| [teams.md](./teams.md) | Teams — 34 commands across 9 resources |
 | [yodeck.md](./yodeck.md) | Yodeck — 3 commands across 2 resources |
 | [purview.md](./purview.md) | Purview — 2 commands across 2 resources |
 
-**22 providers** · **277 resources** · **1052 commands**
+**22 providers** · **278 resources** · **1061 commands**
 
 ### [Tactical RMM](./rmm.md)
 
@@ -260,7 +260,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [devices](./intune.md#devices) | list, get, search, sync, primary-user, set-primary-user, noncompliant, recovery-keys, rotate-bitlocker, delete, wipe, retire, rename | `src/providers/intune/commands/devices.ts` |
 | [compliance](./intune.md#compliance) | why | `src/providers/intune/commands/compliance.ts` |
 | [apps](./intune.md#apps) | list, get, required, assign | `src/providers/intune/commands/apps.ts` |
-| [win32-apps](./intune.md#win32-apps) | list, upload | `src/providers/intune/commands/apps.ts` |
+| [win32-apps](./intune.md#win32-apps) | list, upload, update-package, set-requirements, status | `src/providers/intune/commands/apps.ts` |
 | [scripts](./intune.md#scripts) | list, get, status | `src/providers/intune/commands/scripts.ts` |
 | [remediations](./intune.md#remediations) | list, get, status | `src/providers/intune/commands/remediations.ts` |
 | [policies](./intune.md#policies) | list, get, configs | `src/providers/intune/commands/policies.ts` |
@@ -277,9 +277,9 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [audit](./intune.md#audit) | list | `src/providers/intune/commands/audit.ts` |
 | [android](./intune.md#android) | list, qr | `src/providers/intune/commands/manage.ts` |
 | [app-configs](./intune.md#app-configs) | list, create, assign | `src/providers/intune/commands/manage.ts` |
-| [enrolment](./intune.md#enrolment) | restrictions, set-restriction | `src/providers/intune/commands/manage.ts` |
-| [update-rings](./intune.md#update-rings) | list, get, create, update, assign | `src/providers/intune/commands/update-rings.ts` |
-| [filters](./intune.md#filters) | list, get | `src/providers/intune/commands/filters.ts` |
+| [enrolment](./intune.md#enrolment) | restrictions, set-restriction, create-restriction, assign-restriction | `src/providers/intune/commands/enrolment.ts` |
+| [update-rings](./intune.md#update-rings) | list, get, create, update, assign, device | `src/providers/intune/commands/update-rings.ts` |
+| [filters](./intune.md#filters) | list, get, update | `src/providers/intune/commands/filters.ts` |
 | [graph](./intune.md#graph) | get, post, patch, put, delete | — |
 
 ### [UniFi Protect](./protect.md)
@@ -408,6 +408,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [files](./teams.md#files) | list, download | `src/providers/teams/commands/files.ts` |
 | [policies](./teams.md#policies) | meeting | `src/providers/teams/commands/policies.ts` |
 | [app-access](./teams.md#app-access) | list, create, add-app, grant, revoke, test | `src/providers/teams/commands/policies.ts` |
+| [calls](./teams.md#calls) | list, get | `src/providers/teams/commands/calls.ts` |
 
 ### [Yodeck](./yodeck.md)
 
@@ -1372,7 +1373,10 @@ its
 │   │   └── assign <app>
 │   ├── win32-apps
 │   │   ├── (list)
-│   │   └── upload <file>
+│   │   ├── upload <file>
+│   │   ├── update-package <app> <file>
+│   │   ├── set-requirements <app>
+│   │   └── status <app>
 │   ├── scripts
 │   │   ├── (list)
 │   │   ├── get <id>
@@ -1424,16 +1428,20 @@ its
 │   │   └── assign <config_id>
 │   ├── enrolment
 │   │   ├── restrictions
-│   │   └── set-restriction <config>
+│   │   ├── set-restriction <config>
+│   │   ├── create-restriction
+│   │   └── assign-restriction <config>
 │   ├── update-rings
 │   │   ├── (list)
 │   │   ├── get <ring>
 │   │   ├── create <name>
 │   │   ├── update <ring>
-│   │   └── assign <ring>
+│   │   ├── assign <ring>
+│   │   └── device <device>
 │   ├── filters
 │   │   ├── (list)
-│   │   └── get <filter>
+│   │   ├── get <filter>
+│   │   └── update <filter>
 │   └── graph
 │       ├── get <path>
 │       ├── post <path>
@@ -1709,13 +1717,16 @@ its
 │   │   ├── (list) <chat_id> <message_id>
 │   │   └── download <chat_id> <message_id> <attachment_id>
 │   ├── policies meeting
-│   └── app-access
-│       ├── (list)
-│       ├── create <name>
-│       ├── add-app <name>
-│       ├── grant <name>
-│       ├── revoke
-│       └── test <upn>
+│   ├── app-access
+│   │   ├── (list)
+│   │   ├── create <name>
+│   │   ├── add-app <name>
+│   │   ├── grant <name>
+│   │   ├── revoke
+│   │   └── test <upn>
+│   └── calls
+│       ├── (list) <user>
+│       └── get <callId>
 ├── yodeck
 │   ├── players
 │   │   ├── (list)
@@ -2024,6 +2035,7 @@ src/
 │   │   │   ├── coverage.ts
 │   │   │   ├── devices.ts
 │   │   │   ├── doctor.ts
+│   │   │   ├── enrolment.ts
 │   │   │   ├── esp.ts
 │   │   │   ├── filters.ts
 │   │   │   ├── index.ts
@@ -2033,12 +2045,14 @@ src/
 │   │   │   ├── policies.ts
 │   │   │   ├── remediations.ts
 │   │   │   ├── scripts.ts
+│   │   │   ├── update-rings-device.ts
 │   │   │   └── update-rings.ts
 │   │   ├── assignments.ts
 │   │   ├── client.ts
 │   │   ├── definition.ts
 │   │   ├── resolve.ts
 │   │   ├── types.ts
+│   │   ├── win32-manage.ts
 │   │   └── win32-upload.ts
 │   ├── outlook/
 │   │   ├── commands/
@@ -2166,6 +2180,7 @@ src/
 │   │   └── types.ts
 │   ├── teams/
 │   │   ├── commands/
+│   │   │   ├── calls.ts
 │   │   │   ├── channels.ts
 │   │   │   ├── chat-create.ts
 │   │   │   ├── chats.ts
@@ -2174,6 +2189,7 @@ src/
 │   │   │   ├── meetings.ts
 │   │   │   ├── policies.ts
 │   │   │   └── teams.ts
+│   │   ├── calls.ts
 │   │   ├── chat-create.ts
 │   │   ├── client.ts
 │   │   ├── definition.ts

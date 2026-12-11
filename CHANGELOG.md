@@ -15,6 +15,18 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.36.0] - 2026-12-11
+
+### Added
+
+- `its intune enrolment create-restriction --name --type platform|limit` and `assign-restriction <id|name> --group ... [--remove]`. Assigning reads the current groups and sends the merged list (Intune's assign replaces it). `--priority` sets the order.
+- `its intune filters update <id|name> [--rule] [--name] [--description]`: a new rule is checked with Intune's validateFilter first and refused if invalid.
+- `its intune win32-apps update-package <app> <file.intunewin>`: replaces the package on an existing Win32 app (new content version, upload, commit, switch). Install commands, detection and assignments stay unless changed; a failed upload leaves the app on its old version.
+- `its intune win32-apps set-requirements <app>` with `--min-os`, `--arch`, `--min-disk-mb`, `--min-memory-mb`; sends only fields that change.
+- `its intune win32-apps status <app> [--failed]`: per-device install state and error code, from the Intune reports API.
+- `its intune update-rings device <pc>`: which update rings and profiles apply to a PC (include/exclude groups, All devices), its reported state and a one-line reason; says what it could not work out. Read-only.
+- `its teams calls <user> [--since -7d]` and `its teams calls get <callId>`: recent Teams calls and per-leg quality (client, wifi or wired, VPN, devices, packet loss, jitter). App-only: needs the application permission CallRecords.Read.All, now declared in `manifest/entra-apps.jsonc`.
+
 ## [0.35.0] - 2026-12-11
 
 ### Added

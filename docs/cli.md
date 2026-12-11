@@ -51,7 +51,7 @@ its <provider> <resource> [action] [args] [--flags]
 | Wrike | `wrike` | 66 commands, 17 resources | [wrike.md](./wrike.md) |
 | Azure CLI | `az` | 30 commands, 14 resources | [az.md](./az.md) |
 | Exchange Online | `exo` | 95 commands, 19 resources | [exo.md](./exo.md) |
-| Intune | `intune` | 71 commands, 24 resources | [intune.md](./intune.md) |
+| Intune | `intune` | 78 commands, 24 resources | [intune.md](./intune.md) |
 | UniFi Protect | `protect` | 16 commands, 10 resources | [protect.md](./protect.md) |
 | Power BI | `pbi` | 30 commands, 9 resources | [pbi.md](./pbi.md) |
 | Power Platform | `pa` | 16 commands, 5 resources | [pa.md](./pa.md) |
@@ -61,7 +61,7 @@ its <provider> <resource> [action] [args] [--flags]
 | ctxc memories | `ctxc` | 5 commands, 1 resources | [ctxc.md](./ctxc.md) |
 | Docs UI | `docs` | 5 commands, 5 resources | [docs.md](./docs.md) |
 | Outlook | `outlook` | 53 commands, 12 resources | [outlook.md](./outlook.md) |
-| Teams | `teams` | 32 commands, 8 resources | [teams.md](./teams.md) |
+| Teams | `teams` | 34 commands, 9 resources | [teams.md](./teams.md) |
 | Yodeck | `yodeck` | 3 commands, 2 resources | [yodeck.md](./yodeck.md) |
 | Purview | `purview` | 2 commands, 2 resources | [purview.md](./purview.md) |
 

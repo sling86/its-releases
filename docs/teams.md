@@ -16,6 +16,7 @@ Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.m
 - [files](#files)
 - [policies](#policies)
 - [app-access](#app-access)
+- [calls](#calls)
 
 ## Setup
 
@@ -34,6 +35,7 @@ its teams setup --reset   # Re-run setup (overwrite config)
 
 ## Gotchas
 
+- **`calls` is the one app-only command.** Graph call records have no delegated scope, so `its teams calls` uses the app-only identity (`CLIENT_ID`/`CLIENT_SECRET`, or `--auth az`) and needs the application permission `CallRecords.Read.All` with admin consent (declared in `manifest/entra-apps.jsonc`, not applied). The user filter is Graph's server-side `participants_v2/any(...)` combined with the time bound; that combination is not checked live. There is no local fallback, because the list never returns `participants_v2`. Lists stop at 10 pages and say so on stderr. VPN shows as connection type `tunnel`: Graph has no separate VPN flag.
 - **Which identity runs the call.** `its sp graph` (raw Graph) uses the default profile, which is the admin account. That account has no Teams licence, so posting to a channel through it fails with `403 Forbidden: Failed to get license information for the user`. This is not an outage. Use `its teams ...` (it runs as your own account, the `me` profile), or pass `--profile me` to a raw `its sp graph` call. `its auth status` shows which profile each provider uses.
 - **Permissions.** Reading channel messages and replies needs `ChannelMessage.Read.All`, and edit needs `ChannelMessage.ReadWrite`. On 13 Nov 2026 both were consented tenant-wide on the it-cli app registration (the `CLIENT_ID` app) with `its entra consent add-scope <app> 'ChannelMessage.Read.All ChannelMessage.ReadWrite' --auth az --confirm`. That is a dated note about one tenant, not something every tenant has. After a consent change run `its auth refresh` so the next call picks it up.
 - **Deleting.** There is no `channels delete-message`. Graph only lets a signed-in user soft-delete their own channel messages. Trying to delete someone else's reply returns `403 AclCheckFailed`, even for the team owner. A team owner can delete other people's messages only in the Teams app itself, and only when the team setting 'owners can delete messages' is on.
@@ -47,6 +49,7 @@ its teams setup --reset   # Re-run setup (overwrite config)
 | `src/providers/teams/client.ts` | API client methods |
 | `src/providers/teams/types.ts` | TypeScript interfaces |
 | `src/providers/teams/commands/` | Command definitions (split by resource) |
+| `src/providers/teams/calls.ts` | calls |
 | `src/providers/teams/chat-create.ts` | chat create |
 | `src/providers/teams/definition.ts` | definition |
 | `src/providers/teams/format.ts` | format |
@@ -735,6 +738,45 @@ Is this app covered for this user? Reads the user's application access policy an
 
 ```bash
 its teams app-access test jo@example.com --app-id 00000000-0000-0000-0000-000000000000 --ai
+```
+
+---
+
+### calls
+
+> Source: `src/providers/teams/commands/calls.ts`
+
+| Command | Description |
+|---------|-------------|
+| `its teams calls <user>` | A person's recent Teams calls (default: the last 7 days), from Graph call records. Uses Graph's server-side participant filter, bounded by --since (up to 600 records, then it warns). App-only: needs the application permission CallRecords.Read.All (admin consent). Looking a person up by UPN or email also uses your sign-in; an object id does not. |
+| `its teams calls get <callId>` | One call: each side's client, network (wifi or wired, VPN) and devices, plus packet loss, jitter, round trip and audio degradation per stream. App-only: needs the application permission CallRecords.Read.All (admin consent). Looking a person up by UPN or email also uses your sign-in; an object id does not. |
+
+#### `its teams calls <user>`
+
+A person's recent Teams calls (default: the last 7 days), from Graph call records. Uses Graph's server-side participant filter, bounded by --since (up to 600 records, then it warns). App-only: needs the application permission CallRecords.Read.All (admin consent). Looking a person up by UPN or email also uses your sign-in; an object id does not.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--since` | `` | Start of the window, e.g. -7d, -12h or 2026-11-01 (default -7d) | -7d |
+
+**Examples:**
+
+```bash
+its teams calls jo@example.com
+
+its teams calls jo@example.com --since -24h
+```
+
+#### `its teams calls get <callId>`
+
+One call: each side's client, network (wifi or wired, VPN) and devices, plus packet loss, jitter, round trip and audio degradation per stream. App-only: needs the application permission CallRecords.Read.All (admin consent). Looking a person up by UPN or email also uses your sign-in; an object id does not.
+
+**Examples:**
+
+```bash
+its teams calls get 11111111-2222-3333-4444-555555555555
 ```
 
 ---
