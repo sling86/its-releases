@@ -96,7 +96,7 @@ scopes stay on both.
 | `teams teams delete` | `DELETE /groups/{id}` | `Group.ReadWrite.All` |
 | `teams files ...`, `teams chats images` | `/me/drive/items/{id}/invite`, `/shares/{id}/driveItem` | `Files.ReadWrite.All` |
 | presence and joined teams (reads) | `/me/presence`, `/me/joinedTeams` | `Presence.Read`, `Team.ReadBasic.All` |
-| `m365health` (all reads) | `/admin/serviceAnnouncement/healthOverviews`, `.../issues`, `.../messages` | `ServiceHealth.Read.All`, `ServiceMessage.Read.All` |
+| `entra health`, `entra messages` (all reads) | `/admin/serviceAnnouncement/healthOverviews`, `.../issues`, `.../messages` | `ServiceHealth.Read.All`, `ServiceMessage.Read.All` |
 | `sp onenote ...` (reads) | `/sites/{id}/onenote`, `/me/onenote` | `Notes.Read.All` |
 
 ## Scope table: Power BI, Power Automate, Power Apps
@@ -128,7 +128,7 @@ V2 is not declared.
 - `its entra apps apply` grants admin consent for all users on every declared
   scope. That is safe only because **Assignment required** limits who can sign
   in to the app at all.
-- `rmm`, `unifi`, `dokploy`, `bw`, `wrike`, `cf` and the rest do not use Microsoft
+- `rmm`, `unifi`, `dokploy`, `bw`, `wrike` and the rest do not use Microsoft
   delegated scopes and are not part of this app.
 
 ## Proposed `its-cli` scopes after the move
@@ -157,7 +157,7 @@ and `Directory.AccessAsUser.All` goes.
 | `BitlockerKey.ReadBasic.All` | Recovery key metadata (not the key value). |
 | `DeviceManagementApps.Read.All`, `DeviceManagementConfiguration.Read.All`, `DeviceManagementManagedDevices.Read.All`, `DeviceManagementScripts.Read.All`, `DeviceManagementServiceConfig.Read.All` | Intune reads. |
 | `Sites.Read.All`, `Files.Read.All` | SharePoint site and file reads. |
-| `ServiceHealth.Read.All`, `ServiceMessage.Read.All` | `its m365health`. |
+| `ServiceHealth.Read.All`, `ServiceMessage.Read.All` | `its entra health`, `its entra messages`. |
 | SharePoint `AllSites.Read` | Reads that need a token for the SharePoint host. |
 | Power BI `App.Read.All`, `Dataset.Read.All`, `Report.Read.All`, `Workspace.Read.All` | Power BI reads. |
 | Flow `User`, `Flows.Read.All`, PowerApps `User` | Power Automate and Power Apps reads. |

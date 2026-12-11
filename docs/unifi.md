@@ -3,7 +3,7 @@
 UniFi Network controller — devices, clients, WLANs, networks, firewall, events, alarms, vouchers.
 
 [Index](./index.md) · [CLI Reference](./cli.md) · [README](../README.md)
-Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.md) · [bw](./bw.md) · [sp](./sp.md) · [wrike](./wrike.md) · [az](./az.md) · [exo](./exo.md) · [intune](./intune.md) · [protect](./protect.md) · [pbi](./pbi.md) · [pa](./pa.md) · [cf](./cf.md) · [hr](./hr.md) · [attendance](./attendance.md) · [bc](./bc.md) · [ctxc](./ctxc.md) · [docs](./docs.md) · [gh](./gh.md) · [outlook](./outlook.md) · [m365](./m365.md) · [teams](./teams.md) · [yodeck](./yodeck.md) · [purview](./purview.md)
+Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.md) · [bw](./bw.md) · [sp](./sp.md) · [wrike](./wrike.md) · [az](./az.md) · [exo](./exo.md) · [intune](./intune.md) · [protect](./protect.md) · [pbi](./pbi.md) · [pa](./pa.md) · [hr](./hr.md) · [attendance](./attendance.md) · [bc](./bc.md) · [ctxc](./ctxc.md) · [docs](./docs.md) · [outlook](./outlook.md) · [teams](./teams.md) · [yodeck](./yodeck.md) · [purview](./purview.md)
 
 ## Contents
 
@@ -27,6 +27,7 @@ Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.m
 - [dashboard](#dashboard)
 - [port-profiles](#port-profiles)
 - [audit](#audit)
+- [snmp](#snmp)
 
 ## Setup
 
@@ -57,6 +58,7 @@ Site-aware commands accept a site code, object ID or friendly name via `--site`.
 | `src/providers/unifi/commands/` | Command definitions (split by resource) |
 | `src/providers/unifi/audit.ts` | audit |
 | `src/providers/unifi/definition.ts` | definition |
+| `src/providers/unifi/port-profile-set.ts` | port profile set |
 | `src/providers/unifi/port-vlans.ts` | port vlans |
 
 ## Resources
@@ -168,6 +170,7 @@ its unifi aps
 | `its unifi devices upgrade <mac>` | Trigger firmware upgrade on a device. Trigger a firmware upgrade. |
 | `its unifi devices provision <mac>` | Force re-provision a device. Force the device to re-pull its provisioning. |
 | `its unifi devices power-cycle` | PoE power cycle a switch port. Cycle PoE on a port. --confirm required. |
+| `its unifi devices set-port-profile <switch>` | Set one switch port's port profile. Reads the switch, changes only that port's profile and sends the full port_overrides array back with every other port untouched. Preview (current -> new) without --confirm; reads back after. |
 | `its unifi devices leds` | Toggle all site LEDs on or off. Toggle the controller's status LEDs. |
 | `its unifi devices poe` | PoE power summary for all switches. Returns the PoE budget + per-port consumption. |
 
@@ -334,6 +337,25 @@ PoE power cycle a switch port. Cycle PoE on a port. --confirm required.
 its unifi devices power-cycle --mac 78:45:58:aa:bb:cc --port 7 --confirm
 
 its unifi devices power-cycle --mac <mac> --port 5
+```
+
+#### `its unifi devices set-port-profile <switch>`
+
+Set one switch port's port profile. Reads the switch, changes only that port's profile and sends the full port_overrides array back with every other port untouched. Preview (current -> new) without --confirm; reads back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--port` | `` | Port number | — |
+| `--profile` | `` | Port profile name or id (see port-profiles list) | — |
+| `--confirm` | `` | Apply the change | — |
+| `--site` | `` | Site name override | — |
+
+**Examples:**
+
+```bash
+its unifi devices set-port-profile "Office Switch" --port 7 --profile Cameras --site hq --confirm
 ```
 
 #### `its unifi devices leds`
@@ -1356,6 +1378,57 @@ Audit RF and firewall/VLAN posture — co-channel overlap, unisolated VLANs, ins
 
 ```bash
 its unifi audit
+```
+
+---
+
+### snmp
+
+> Source: `src/providers/unifi/commands/snmp.ts`
+
+| Command | Description |
+|---------|-------------|
+| `its unifi snmp` | SNMP setting per site: on/off, versions (v1/v2c/v3) and whether a community is set. The community itself is never shown. Without --site, one row per site. |
+| `its unifi snmp set` | Turn SNMP (v1/v2c) on for one site, optionally setting the community. Dry run unless --confirm; reads it back after the write. The community is never printed. |
+
+#### `its unifi snmp`
+
+SNMP setting per site: on/off, versions (v1/v2c/v3) and whether a community is set. The community itself is never shown. Without --site, one row per site.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--site` | `` | Site code, ID or friendly name (default: all sites) | — |
+
+**Examples:**
+
+```bash
+its unifi snmp
+
+its unifi snmp --site "Head Office"
+```
+
+#### `its unifi snmp set`
+
+Turn SNMP (v1/v2c) on for one site, optionally setting the community. Dry run unless --confirm; reads it back after the write. The community is never printed.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--site` | `` | Site code, ID or friendly name (required) | — |
+| `--enable` | `` | Turn SNMP on | — |
+| `--community` | `` | Community string to set | — |
+| `--v2c` | `` | Use v1/v2c (the only mode this sets; same as --enable) | — |
+| `--confirm` | `` | Confirm the write | — |
+
+**Examples:**
+
+```bash
+its unifi snmp set --site "Head Office" --enable --community <community>
+
+its unifi snmp set --site "Head Office" --enable --community <community> --confirm
 ```
 
 ---

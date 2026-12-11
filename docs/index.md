@@ -12,32 +12,29 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [cli.md](./cli.md) | CLI reference — usage, options, output modes |
 | [global.md](./global.md) | Global commands — 25 commands that take no provider |
 | [rmm.md](./rmm.md) | Tactical RMM — 92 commands across 21 resources |
-| [entra.md](./entra.md) | Entra ID — 142 commands across 26 resources |
+| [entra.md](./entra.md) | Entra ID — 145 commands across 26 resources |
 | [dokploy.md](./dokploy.md) | Dokploy — 126 commands across 25 resources |
 | [bw.md](./bw.md) | Bitwarden — 72 commands across 17 resources |
 | [sp.md](./sp.md) | SharePoint — 59 commands across 12 resources |
-| [unifi.md](./unifi.md) | UniFi Network — 53 commands across 19 resources |
+| [unifi.md](./unifi.md) | UniFi Network — 56 commands across 20 resources |
 | [wrike.md](./wrike.md) | Wrike — 66 commands across 17 resources |
 | [az.md](./az.md) | Azure CLI — 30 commands across 14 resources |
-| [exo.md](./exo.md) | Exchange Online — 88 commands across 18 resources |
+| [exo.md](./exo.md) | Exchange Online — 89 commands across 18 resources |
 | [intune.md](./intune.md) | Intune — 71 commands across 24 resources |
 | [protect.md](./protect.md) | UniFi Protect — 16 commands across 10 resources |
 | [pbi.md](./pbi.md) | Power BI — 30 commands across 9 resources |
 | [pa.md](./pa.md) | Power Platform — 16 commands across 5 resources |
-| [cf.md](./cf.md) | Cloudflare — 16 commands across 5 resources |
 | [hr.md](./hr.md) | PeopleHR — 22 commands across 11 resources |
 | [attendance.md](./attendance.md) | Factory attendance — 5 commands across 5 resources |
 | [bc.md](./bc.md) | Business Central — 40 commands across 11 resources |
 | [ctxc.md](./ctxc.md) | ctxc memories — 5 commands across 1 resources |
 | [docs.md](./docs.md) | Docs UI — 5 commands across 5 resources |
-| [gh.md](./gh.md) | GitHub — 6 commands across 2 resources |
 | [outlook.md](./outlook.md) | Outlook — 53 commands across 12 resources |
-| [m365.md](./m365.md) | Microsoft 365 Health — 3 commands across 2 resources |
 | [teams.md](./teams.md) | Teams — 30 commands across 8 resources |
 | [yodeck.md](./yodeck.md) | Yodeck — 3 commands across 2 resources |
 | [purview.md](./purview.md) | Purview — 2 commands across 2 resources |
 
-**25 providers** · **283 resources** · **1051 commands**
+**22 providers** · **275 resources** · **1033 commands**
 
 ### [Tactical RMM](./rmm.md)
 
@@ -90,7 +87,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [break-glass](./entra.md#break-glass) | audit | `src/providers/entra/commands/break-glass.ts` |
 | [whoami](./entra.md#whoami) | show | `src/providers/entra/commands/whoami.ts` |
 | [doctor](./entra.md#doctor) | list | `src/providers/entra/commands/doctor.ts` |
-| [apps](./entra.md#apps) | register, add-cert, add-password, secrets, rotate, plan, apply, permissions, export, audit, usage | `src/providers/entra/commands/apps.ts` |
+| [apps](./entra.md#apps) | register, add-cert, add-password, secrets, rotate, plan, apply, permissions, export, audit, usage, assignments, assign, unassign | `src/providers/entra/commands/apps.ts` |
 | [admin-bootstrap](./entra.md#admin-bootstrap) | run | `src/providers/entra/commands/admin-bootstrap.ts` |
 | [pim](./entra.md#pim) | list, activate, deactivate, assign, unassign, eligible, settings, set | `src/providers/entra/commands/pim.ts` |
 | [sync](./entra.md#sync) | status, logs, provision | `src/providers/entra/commands/sync.ts` |
@@ -171,7 +168,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 |----------|---------|--------|
 | [sites](./unifi.md#sites) | list, health, sysinfo | `src/providers/unifi/commands/sites.ts` |
 | [aps](./unifi.md#aps) | list | `src/providers/unifi/commands/devices.ts` |
-| [devices](./unifi.md#devices) | list, get, ports, restart, locate, upgrade, provision, power-cycle, leds, poe | `src/providers/unifi/commands/devices.ts` |
+| [devices](./unifi.md#devices) | list, get, ports, restart, locate, upgrade, provision, power-cycle, set-port-profile, leds, poe | `src/providers/unifi/commands/devices.ts` |
 | [clients](./unifi.md#clients) | list, get, search, locate, inventory, set-alias, set-note, set-fixed-ip, block, unblock, reconnect, offline | `src/providers/unifi/commands/clients.ts` |
 | [guests](./unifi.md#guests) | authorise, unauthorise | `src/providers/unifi/commands/clients.ts` |
 | [networks](./unifi.md#networks) | list | `src/providers/unifi/commands/networks.ts` |
@@ -188,6 +185,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [dashboard](./unifi.md#dashboard) | list | `src/providers/unifi/commands/dashboard.ts` |
 | [port-profiles](./unifi.md#port-profiles) | list | `src/providers/unifi/commands/port-profiles.ts` |
 | [audit](./unifi.md#audit) | list | `src/providers/unifi/commands/audit.ts` |
+| [snmp](./unifi.md#snmp) | list, set | `src/providers/unifi/commands/snmp.ts` |
 
 ### [Wrike](./wrike.md)
 
@@ -251,7 +249,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [quarantine](./exo.md#quarantine) | list, get, release | `src/providers/exo/commands/protection.ts` |
 | [allowblock](./exo.md#allowblock) | list, add, remove | `src/providers/exo/commands/protection.ts` |
 | [outbound-spam](./exo.md#outbound-spam) | list, get, update | `src/providers/exo/commands/protection.ts` |
-| [remote-domains](./exo.md#remote-domains) | list | `src/providers/exo/commands/protection.ts` |
+| [remote-domains](./exo.md#remote-domains) | list, set | `src/providers/exo/commands/protection.ts` |
 
 ### [Intune](./intune.md)
 
@@ -321,16 +319,6 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [connections](./pa.md#connections) | list | `src/providers/pa/commands/connections.ts` |
 | [connrefs](./pa.md#connrefs) | list, set | `src/providers/pa/commands/connections.ts` |
 
-### [Cloudflare](./cf.md)
-
-| Resource | Actions | Source |
-|----------|---------|--------|
-| [accounts](./cf.md#accounts) | list | `src/providers/cf/commands/accounts.ts` |
-| [zones](./cf.md#zones) | list, get, purge | `src/providers/cf/commands/zones.ts` |
-| [dns](./cf.md#dns) | list, get, create, update, delete | `src/providers/cf/commands/dns.ts` |
-| [tunnels](./cf.md#tunnels) | list, get, connections, delete, routes | `src/providers/cf/commands/tunnels.ts` |
-| [token](./cf.md#token) | url, request | `src/providers/cf/commands/token.ts` |
-
 ### [PeopleHR](./hr.md)
 
 | Resource | Actions | Source |
@@ -389,13 +377,6 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [search](./docs.md#search) | list | `src/providers/docs/commands.ts` |
 | [show](./docs.md#show) | list | `src/providers/docs/commands.ts` |
 
-### [GitHub](./gh.md)
-
-| Resource | Actions | Source |
-|----------|---------|--------|
-| [branch-protect](./gh.md#branch-protect) | apply, show, remove | — |
-| [webhook](./gh.md#webhook) | setup, list, delete | — |
-
 ### [Outlook](./outlook.md)
 
 | Resource | Actions | Source |
@@ -412,13 +393,6 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [contacts](./outlook.md#contacts) | search | `src/providers/outlook/commands/contacts.ts` |
 | [triage](./outlook.md#triage) | list | `src/providers/outlook/commands/triage.ts` |
 | [signature](./outlook.md#signature) | test | `src/providers/outlook/commands/signature.ts` |
-
-### [Microsoft 365 Health](./m365.md)
-
-| Resource | Actions | Source |
-|----------|---------|--------|
-| [health](./m365.md#health) | overview, issues | — |
-| [messages](./m365.md#messages) | list | — |
 
 ### [Teams](./teams.md)
 
@@ -476,15 +450,12 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | `src/providers/protect/client.ts` | UniFi Protect API client |
 | `src/providers/pbi/client.ts` | Power BI API client |
 | `src/providers/pa/client.ts` | Power Platform API client |
-| `src/providers/cf/client.ts` | Cloudflare API client |
 | `src/providers/hr/client.ts` | PeopleHR API client |
 | `src/providers/attendance/client.ts` | Factory attendance API client |
 | `src/providers/bc/client.ts` | Business Central API client |
 | `src/providers/ctxc/client.ts` | ctxc memories API client |
 | `src/providers/docs/client.ts` | Docs UI API client |
-| `src/providers/gh/client.ts` | GitHub API client |
 | `src/providers/outlook/client.ts` | Outlook API client |
-| `src/providers/m365health/client.ts` | Microsoft 365 Health API client |
 | `src/providers/teams/client.ts` | Teams API client |
 | `src/providers/yodeck/client.ts` | Yodeck API client |
 | `src/providers/purview/client.ts` | Purview API client |
@@ -745,7 +716,10 @@ its
 │   │   ├── permissions <app>
 │   │   ├── export <appIds>
 │   │   ├── audit
-│   │   └── usage
+│   │   ├── usage
+│   │   ├── assignments <app>
+│   │   ├── assign <app>
+│   │   └── unassign <app>
 │   ├── admin-bootstrap run <user_id>
 │   ├── pim
 │   │   ├── (list)
@@ -1080,6 +1054,7 @@ its
 │   │   ├── upgrade <mac>
 │   │   ├── provision <mac>
 │   │   ├── power-cycle
+│   │   ├── set-port-profile <switch>
 │   │   ├── leds
 │   │   └── poe
 │   ├── clients
@@ -1128,7 +1103,10 @@ its
 │   │   └── revoke <id>
 │   ├── dashboard (list)
 │   ├── port-profiles (list)
-│   └── audit (list)
+│   ├── audit (list)
+│   └── snmp
+│       ├── (list)
+│       └── set
 ├── wrike
 │   ├── tickets
 │   │   ├── (list)
@@ -1348,7 +1326,9 @@ its
 │   │   ├── (list)
 │   │   ├── get <policy>
 │   │   └── update <policy>
-│   └── remote-domains (list)
+│   └── remote-domains
+│       ├── (list)
+│       └── set <domain>
 ├── intune
 │   ├── devices
 │   │   ├── (list)
@@ -1517,27 +1497,6 @@ its
 │   └── connrefs
 │       ├── (list)
 │       └── set <reference_id>
-├── cf
-│   ├── accounts (list)
-│   ├── zones
-│   │   ├── (list)
-│   │   ├── get <zone>
-│   │   └── purge <zone>
-│   ├── dns
-│   │   ├── (list)
-│   │   ├── get <record_id>
-│   │   ├── create
-│   │   ├── update <record_id>
-│   │   └── delete <record_id>
-│   ├── tunnels
-│   │   ├── (list)
-│   │   ├── get <tunnel>
-│   │   ├── connections <tunnel>
-│   │   ├── delete <tunnel>
-│   │   └── routes <tunnel>
-│   └── token
-│       ├── url
-│       └── request
 ├── hr
 │   ├── drift
 │   │   ├── detect
@@ -1636,15 +1595,6 @@ its
 │   ├── open (list) <topic>
 │   ├── search (list) <query>
 │   └── show (list) <topic>
-├── gh
-│   ├── branch-protect
-│   │   ├── apply <repo>
-│   │   ├── show <repo>
-│   │   └── remove <repo>
-│   └── webhook
-│       ├── setup <repo> <url>
-│       ├── (list) <repo>
-│       └── delete <repo> <hook>
 ├── outlook
 │   ├── mail
 │   │   ├── (list)
@@ -1707,11 +1657,6 @@ its
 │   ├── contacts search <query>
 │   ├── triage (list)
 │   └── signature test
-├── m365
-│   ├── health
-│   │   ├── overview
-│   │   └── issues
-│   └── messages (list)
 ├── teams
 │   ├── chats
 │   │   ├── (list)
@@ -1723,7 +1668,7 @@ its
 │   │   ├── react <chat_id> <message_id>
 │   │   ├── unreact <chat_id> <message_id>
 │   │   └── create
-│   ├── presence get
+│   ├── presence get [user]
 │   ├── meetings
 │   │   ├── (list)
 │   │   ├── transcripts <meeting>
@@ -1909,17 +1854,6 @@ src/
 │   │   ├── ssh.ts
 │   │   ├── types.ts
 │   │   └── wordlist.ts
-│   ├── cf/
-│   │   ├── commands/
-│   │   │   ├── accounts.ts
-│   │   │   ├── dns.ts
-│   │   │   ├── index.ts
-│   │   │   ├── token.ts
-│   │   │   ├── tunnels.ts
-│   │   │   └── zones.ts
-│   │   ├── client.ts
-│   │   ├── definition.ts
-│   │   └── types.ts
 │   ├── ctxc/
 │   │   ├── client.ts
 │   │   ├── commands.ts
@@ -1969,6 +1903,7 @@ src/
 │   ├── entra/
 │   │   ├── commands/
 │   │   │   ├── admin-bootstrap.ts
+│   │   │   ├── apps-assign.ts
 │   │   │   ├── apps-audit.ts
 │   │   │   ├── apps-manifest.ts
 │   │   │   ├── apps-usage.ts
@@ -2003,6 +1938,8 @@ src/
 │   │   ├── auth-methods.ts
 │   │   ├── client.ts
 │   │   ├── definition.ts
+│   │   ├── health-client.ts
+│   │   ├── health-types.ts
 │   │   ├── licence-assignments.ts
 │   │   ├── odata.ts
 │   │   ├── pim-admin.ts
@@ -2038,11 +1975,6 @@ src/
 │   │   ├── rooms-assess.ts
 │   │   ├── transport-rule-scripts.ts
 │   │   └── types.ts
-│   ├── gh/
-│   │   ├── commands/
-│   │   │   └── index.ts
-│   │   ├── client.ts
-│   │   └── definition.ts
 │   ├── hr/
 │   │   ├── absence.ts
 │   │   ├── client.ts
@@ -2082,12 +2014,6 @@ src/
 │   │   ├── resolve.ts
 │   │   ├── types.ts
 │   │   └── win32-upload.ts
-│   ├── m365health/
-│   │   ├── commands/
-│   │   │   └── index.ts
-│   │   ├── client.ts
-│   │   ├── definition.ts
-│   │   └── types.ts
 │   ├── outlook/
 │   │   ├── commands/
 │   │   │   ├── attachments.ts
@@ -2240,10 +2166,12 @@ src/
 │   │   │   ├── port-profiles.ts
 │   │   │   ├── portforwards.ts
 │   │   │   ├── sites.ts
+│   │   │   ├── snmp.ts
 │   │   │   └── vouchers.ts
 │   │   ├── audit.ts
 │   │   ├── client.ts
 │   │   ├── definition.ts
+│   │   ├── port-profile-set.ts
 │   │   ├── port-vlans.ts
 │   │   └── types.ts
 │   ├── wrike/

@@ -3,7 +3,7 @@
 Microsoft Teams (Graph) for the logged-in user — list chats, read messages (with edits and reactions), send messages (plain text, Markdown or HTML; URLs become real links; @mentions, quote-replies, files, inline images, Adaptive Cards, importance), edit and delete your own messages, react, check your presence. Channels: list a team's channels, read channel messages and thread replies, post (Markdown or HTML) or reply in a thread, edit your own message. Delegated-only (runs as you via `its auth login`; sending needs ChatMessage.Send, editing/reacting/deleting need Chat.ReadWrite; reading channel messages needs ChannelMessage.Read.All, which must be consented).
 
 [Index](./index.md) · [CLI Reference](./cli.md) · [README](../README.md)
-Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.md) · [bw](./bw.md) · [sp](./sp.md) · [unifi](./unifi.md) · [wrike](./wrike.md) · [az](./az.md) · [exo](./exo.md) · [intune](./intune.md) · [protect](./protect.md) · [pbi](./pbi.md) · [pa](./pa.md) · [cf](./cf.md) · [hr](./hr.md) · [attendance](./attendance.md) · [bc](./bc.md) · [ctxc](./ctxc.md) · [docs](./docs.md) · [gh](./gh.md) · [outlook](./outlook.md) · [m365](./m365.md) · [yodeck](./yodeck.md) · [purview](./purview.md)
+Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.md) · [bw](./bw.md) · [sp](./sp.md) · [unifi](./unifi.md) · [wrike](./wrike.md) · [az](./az.md) · [exo](./exo.md) · [intune](./intune.md) · [protect](./protect.md) · [pbi](./pbi.md) · [pa](./pa.md) · [hr](./hr.md) · [attendance](./attendance.md) · [bc](./bc.md) · [ctxc](./ctxc.md) · [docs](./docs.md) · [outlook](./outlook.md) · [yodeck](./yodeck.md) · [purview](./purview.md)
 
 ## Contents
 
@@ -281,16 +281,18 @@ its teams chats create --with sam@example.com,jo@example.com --topic "Rollout" -
 
 | Command | Description |
 |---------|-------------|
-| `its teams presence get` | Your current Teams presence (availability + activity). |
+| `its teams presence get [user]` | Teams presence (availability + activity): yours, or another person's by UPN or object id (needs delegated Presence.Read.All). |
 
-#### `its teams presence get`
+#### `its teams presence get [user]`
 
-Your current Teams presence (availability + activity).
+Teams presence (availability + activity): yours, or another person's by UPN or object id (needs delegated Presence.Read.All).
 
 **Examples:**
 
 ```bash
 its teams presence
+
+its teams presence get jo@example.com
 ```
 
 ---

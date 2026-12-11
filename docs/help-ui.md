@@ -95,7 +95,7 @@ Row identity is derived from an id-like column if present (`id`, `agent_id`, `al
 
 Interactive commands open in a persistent dock anchored to the bottom of the viewport, not inline under the example. The dock:
 
-- Survives navigation — open `cf token request` in a terminal, then browse the rest of the registry; the WS bridge keeps streaming
+- Survives navigation — open `bw session unlock` in a terminal, then browse the rest of the registry; the WS bridge keeps streaming
 - Holds up to 4 simultaneous terminals as tabs; oldest gets evicted when you exceed the cap
 - ▼ minimises to just the tab strip (~36 px tall) so you can read the doc page underneath; ▲ restores
 - × on a tab kills that child + WS, leaving any other terminals running
@@ -211,7 +211,7 @@ You don't have to annotate `interactive: true` by hand. The build walks each `sr
 Override is supported either way:
 
 - Manual `interactive: true` in a CommandDef always wins.
-- Auto-detect picks up anything that uses the prompt helpers — that's how `bw vault create`, `bw session unlock`, `bw pin reset`, `cf token request`, and `cf tunnels delete` all surface the terminal route without explicit annotation.
+- Auto-detect picks up anything that uses the prompt helpers — that's how `bw vault create`, `bw session unlock`, and `bw pin reset` all surface the terminal route without explicit annotation.
 
 ## Adding examples to a command
 

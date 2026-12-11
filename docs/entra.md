@@ -3,7 +3,7 @@
 Microsoft Entra ID (Azure AD) identity management — users, groups, licences, roles, sign-ins, security, directory, onboarding, Microsoft 365 service health, message centre.
 
 [Index](./index.md) · [CLI Reference](./cli.md) · [README](../README.md)
-Other providers: [rmm](./rmm.md) · [dokploy](./dokploy.md) · [bw](./bw.md) · [sp](./sp.md) · [unifi](./unifi.md) · [wrike](./wrike.md) · [az](./az.md) · [exo](./exo.md) · [intune](./intune.md) · [protect](./protect.md) · [pbi](./pbi.md) · [pa](./pa.md) · [cf](./cf.md) · [hr](./hr.md) · [attendance](./attendance.md) · [bc](./bc.md) · [ctxc](./ctxc.md) · [docs](./docs.md) · [gh](./gh.md) · [outlook](./outlook.md) · [m365](./m365.md) · [teams](./teams.md) · [yodeck](./yodeck.md) · [purview](./purview.md)
+Other providers: [rmm](./rmm.md) · [dokploy](./dokploy.md) · [bw](./bw.md) · [sp](./sp.md) · [unifi](./unifi.md) · [wrike](./wrike.md) · [az](./az.md) · [exo](./exo.md) · [intune](./intune.md) · [protect](./protect.md) · [pbi](./pbi.md) · [pa](./pa.md) · [hr](./hr.md) · [attendance](./attendance.md) · [bc](./bc.md) · [ctxc](./ctxc.md) · [docs](./docs.md) · [outlook](./outlook.md) · [teams](./teams.md) · [yodeck](./yodeck.md) · [purview](./purview.md)
 
 ## Contents
 
@@ -67,6 +67,8 @@ Service health and message-centre commands need `ServiceHealth.Read.All` and `Se
 | `src/providers/entra/auth-methods-report.ts` | auth methods report |
 | `src/providers/entra/auth-methods.ts` | auth methods |
 | `src/providers/entra/definition.ts` | definition |
+| `src/providers/entra/health-client.ts` | health client |
+| `src/providers/entra/health-types.ts` | health types |
 | `src/providers/entra/licence-assignments.ts` | licence assignments |
 | `src/providers/entra/odata.ts` | odata |
 | `src/providers/entra/pim-admin.ts` | pim admin |
@@ -762,6 +764,7 @@ Add a user to a group. Refuses dynamic-membership groups (ctxc 41) — Graph acc
 | Flag | Alias | Description | Default |
 |------|-------|-------------|---------|
 | `--user` | `` | User ID or UPN to add | — |
+| `--device` | `` | Device to add instead of a user: exact name, directory object id or deviceId | — |
 | `--force` | `` | Override the dynamic-group guard AND the leaver / disabled / namesake guard | — |
 | `--skip-leaver-check` | `` | Skip just the leaver/disabled/namesake guard (still enforces the dynamic-group guard) | — |
 
@@ -787,6 +790,7 @@ Remove a user from a group (requires --confirm). Refuses dynamic-membership grou
 | Flag | Alias | Description | Default |
 |------|-------|-------------|---------|
 | `--user` | `` | User ID or UPN to remove | — |
+| `--device` | `` | Device to remove instead of a user: exact name, directory object id or deviceId | — |
 | `--confirm` | `` | Confirm the removal | — |
 | `--force` | `` | Override the dynamic-group guard | — |
 
@@ -1117,6 +1121,8 @@ List recent sign-in logs. Surfaces the most common fields; pass --json for raw s
 | `--failed` | `` | Only failed sign-ins (errorCode ne 0) | — |
 | `--status` | `` | Filter by sign-in status (alias for --failed=true when 'failure', --failed=false when 'success') | — |
 | `--since` | `` | Look-back window (e.g. 1h, 6h, 1d, 7d) | — |
+| `--type` | `` | Which sign-ins: interactive (default), non-interactive (apps and background tokens, beta API) or all | — |
+| `--device` | `` | Find sign-ins from one PC (name, object id or deviceId). Matched client-side, as the server-side filter times out. Uses --user, else the device's registered owner; searches both types over --since (default 7d) | — |
 
 **Examples:**
 
@@ -2400,6 +2406,9 @@ its entra doctor --watch
 | `its entra apps export <appIds>` | Reverse-map live app registrations into manifest fragments — declared permission GUIDs resolve back to value names via each resource SP (unresolved ids stay as raw GUIDs with a note), owners become UPNs, redirect URIs keep their web/publicClient buckets. Paste the output into the manifest's "apps" array. Never dumps the tenant — pass explicit appIds. |
 | `its entra apps audit` | Security-posture audit across all app registrations — god-apps (app-role grant counts near the ~40-role token roles-claim overflow that broke Intune), expired and long-lived secrets, credential-less and secret-only apps, ownerless apps, stale sign-in activity (beta report, degrades gracefully), and apps missing from the manifest (when one is readable). Unused-grants is out of scope — no per-permission usage signal exists without premium logs. |
 | `its entra apps usage` | Per-app usage report for one enterprise app (name or appId): who is assigned (users, groups, disabled users; flags assignment not enforced) and sign-ins over --since, split interactive vs non-interactive, with distinct users, active days, per-resource split and weekly counts. The window is cut into 5-day slices fetched in parallel (a single long query times out); a slice that fails is named in the output and the totals are marked INCOMPLETE. TRAPS: (1) BC MCP users sign in through the shared 'Claude AI MCP Client' app, so read the resource split, not the app total. (2) Non-interactive counts are mostly token refreshes: distinct active days is the honest measure of use, not the sign-in count. Needs AuditLog.Read.All and Directory.Read.All. |
+| `its entra apps assignments <app>` | Who is assigned to an enterprise app (users, groups, the role each holds). App is an appId, service principal object id or exact display name; an ambiguous name is an error. |
+| `its entra apps assign <app>` | Assign users and/or groups to an enterprise app (POST appRoleAssignedTo). Without --confirm, previews. Already-assigned principals are reported, not re-posted. Reads the assignments back. Group names must match exactly (works with '&'); an ambiguous name or app is an error. |
+| `its entra apps unassign <app>` | Remove users and/or groups from an enterprise app (DELETE appRoleAssignedTo). Without --confirm, previews. Principals that are not assigned are reported, not an error. Reads the assignments back. |
 
 #### `its entra apps register <name>`
 
@@ -2597,6 +2606,56 @@ Per-app usage report for one enterprise app (name or appId): who is assigned (us
 
 ```bash
 its entra apps usage 'Claude AI MCP Client' --since 30d
+```
+
+#### `its entra apps assignments <app>`
+
+Who is assigned to an enterprise app (users, groups, the role each holds). App is an appId, service principal object id or exact display name; an ambiguous name is an error.
+
+**Examples:**
+
+```bash
+its entra apps assignments 'Claude AI MCP Client'
+```
+
+#### `its entra apps assign <app>`
+
+Assign users and/or groups to an enterprise app (POST appRoleAssignedTo). Without --confirm, previews. Already-assigned principals are reported, not re-posted. Reads the assignments back. Group names must match exactly (works with '&'); an ambiguous name or app is an error.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--group` | `` | Group id or exact display name (repeat for several) | — |
+| `--user` | `` | User UPN or id (repeat for several) | — |
+| `--role` | `` | App role value or id (needed when the app defines several) | — |
+| `--confirm` | `` | Apply the change (without it, a preview) | — |
+
+**Examples:**
+
+```bash
+its entra apps assign 'My App' --group 'BC Users' --confirm
+
+its entra apps assign <appId> --user jane.smith@example.com --role Reader --confirm
+```
+
+#### `its entra apps unassign <app>`
+
+Remove users and/or groups from an enterprise app (DELETE appRoleAssignedTo). Without --confirm, previews. Principals that are not assigned are reported, not an error. Reads the assignments back.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--group` | `` | Group id or exact display name (repeat for several) | — |
+| `--user` | `` | User UPN or id (repeat for several) | — |
+| `--role` | `` | App role value or id (needed when the app defines several) | — |
+| `--confirm` | `` | Apply the change (without it, a preview) | — |
+
+**Examples:**
+
+```bash
+its entra apps unassign 'My App' --group 'BC Users' --confirm
 ```
 
 ---

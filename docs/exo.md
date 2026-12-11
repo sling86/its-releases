@@ -3,7 +3,7 @@
 Exchange Online — distribution groups, shared mailboxes, permissions, mail flow rules, accepted domains.
 
 [Index](./index.md) · [CLI Reference](./cli.md) · [README](../README.md)
-Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.md) · [bw](./bw.md) · [sp](./sp.md) · [unifi](./unifi.md) · [wrike](./wrike.md) · [az](./az.md) · [intune](./intune.md) · [protect](./protect.md) · [pbi](./pbi.md) · [pa](./pa.md) · [cf](./cf.md) · [hr](./hr.md) · [attendance](./attendance.md) · [bc](./bc.md) · [ctxc](./ctxc.md) · [docs](./docs.md) · [gh](./gh.md) · [outlook](./outlook.md) · [m365](./m365.md) · [teams](./teams.md) · [yodeck](./yodeck.md) · [purview](./purview.md)
+Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.md) · [bw](./bw.md) · [sp](./sp.md) · [unifi](./unifi.md) · [wrike](./wrike.md) · [az](./az.md) · [intune](./intune.md) · [protect](./protect.md) · [pbi](./pbi.md) · [pa](./pa.md) · [hr](./hr.md) · [attendance](./attendance.md) · [bc](./bc.md) · [ctxc](./ctxc.md) · [docs](./docs.md) · [outlook](./outlook.md) · [teams](./teams.md) · [yodeck](./yodeck.md) · [purview](./purview.md)
 
 ## Contents
 
@@ -1631,14 +1631,35 @@ its exo outbound-spam update Default --recipient-limit-external 500 --action Blo
 
 | Command | Description |
 |---------|-------------|
-| `its exo remote-domains` | Remote domain settings (auto-forward, auto-reply, OOF types). Read-only. |
+| `its exo remote-domains` | Remote domain settings (auto-forward, auto-reply, OOF types). Read-only; use remote-domains set to change one. |
+| `its exo remote-domains set <domain>` | Change a remote domain (Set-RemoteDomain). Only the flags you give are changed. Preview without --confirm; reads the domain back after. --auto-forward on lets users forward mail to that domain, so check the outbound spam policy too. |
 
 #### `its exo remote-domains`
 
-Remote domain settings (auto-forward, auto-reply, OOF types). Read-only.
+Remote domain settings (auto-forward, auto-reply, OOF types). Read-only; use remote-domains set to change one.
 
 ```bash
 its exo remote-domains
+```
+
+#### `its exo remote-domains set <domain>`
+
+Change a remote domain (Set-RemoteDomain). Only the flags you give are changed. Preview without --confirm; reads the domain back after. --auto-forward on lets users forward mail to that domain, so check the outbound spam policy too.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--auto-reply` | `` | Automatic replies: on\|off | — |
+| `--auto-forward` | `` | Automatic forwarding: on\|off | — |
+| `--delivery-reports` | `` | Delivery reports: on\|off | — |
+| `--ooo` | `` | Out-of-office type: None\|External\|ExternalLegacy\|InternalLegacy | — |
+| `--confirm` | `` | Required to change | — |
+
+**Examples:**
+
+```bash
+its exo remote-domains set Default --auto-forward off --confirm
 ```
 
 ---

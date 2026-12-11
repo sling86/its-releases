@@ -15,6 +15,29 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.33.0] - 2026-12-11
+
+**Breaking:** the `gh`, `cf` and `m365` providers are gone (deprecated in 0.32.0). Use the official `gh` and `cf` CLIs, and `its entra health` / `its entra messages` for Microsoft 365 service health. Running `its gh|cf|m365` now says so. `CLOUDFLARE_API_TOKEN` is no longer a keychain secret.
+
+### Security
+
+- `its bw session serve` on TCP (including localhost) now needs a random per-run token, printed once to stderr; send it as `Authorization: Bearer <token>`. A request without it gets 401 before any vault work. A `--hostname unix://<path>` socket (now actually supported, mode 0600) needs no token, so socket consumers such as the Omarchy bar panel keep working.
+
+### Added
+
+- `its entra apps assignments|assign|unassign <app>`: who may sign in to an enterprise app. Takes an appId, object id or exact name (ambiguous names are refused); `--group` and `--user` can be repeated; optional `--role`. Preview without `--confirm`, read back after; an existing assignment is reported, not duplicated.
+- `its entra signin --type interactive|non-interactive|all`: non-interactive sign-ins (apps and background tokens) from the beta API, in 5-day slices, flagged INCOMPLETE if a slice fails.
+- `its entra signin --device <pc>`: sign-ins from one PC, matched on our side (the server-side device filter times out). Uses `--user`, or the device's single registered owner.
+- `its entra groups add-member|remove-member --device <name|deviceId|objectId>`.
+- `its unifi devices set-port-profile <switch> --port <n> --profile <name|id>`: sends the whole port_overrides list back with every other port untouched; preview, then read back.
+- `its teams presence get [user]`: another person's presence (needs delegated `Presence.Read.All`).
+- `its exo remote-domains set <domain>` with `--auto-reply`, `--auto-forward`, `--delivery-reports`, `--ooo`; preview, then read back.
+- `its unifi snmp` shows each site's SNMP setting (on/off, versions, community set or not; the community is never printed). `its unifi snmp set --site <s> --enable [--community <c>]` changes it: dry run unless `--confirm`, one site per call, read back after the write.
+
+### Fixed
+
+- `its bw session unlock` and `its bw pin reset` exit non-zero on a wrong or empty PIN, a failed unlock, or no stored credentials. They used to print the error and exit 0, so scripts thought the vault had unlocked.
+
 ## [0.32.0] - 2026-12-11
 
 Security release: upgrade every machine.

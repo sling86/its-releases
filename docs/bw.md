@@ -3,7 +3,7 @@
 Bitwarden vault — search items, get passwords, browse folders.
 
 [Index](./index.md) · [CLI Reference](./cli.md) · [README](../README.md)
-Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.md) · [sp](./sp.md) · [unifi](./unifi.md) · [wrike](./wrike.md) · [az](./az.md) · [exo](./exo.md) · [intune](./intune.md) · [protect](./protect.md) · [pbi](./pbi.md) · [pa](./pa.md) · [cf](./cf.md) · [hr](./hr.md) · [attendance](./attendance.md) · [bc](./bc.md) · [ctxc](./ctxc.md) · [docs](./docs.md) · [gh](./gh.md) · [outlook](./outlook.md) · [m365](./m365.md) · [teams](./teams.md) · [yodeck](./yodeck.md) · [purview](./purview.md)
+Other providers: [rmm](./rmm.md) · [entra](./entra.md) · [dokploy](./dokploy.md) · [sp](./sp.md) · [unifi](./unifi.md) · [wrike](./wrike.md) · [az](./az.md) · [exo](./exo.md) · [intune](./intune.md) · [protect](./protect.md) · [pbi](./pbi.md) · [pa](./pa.md) · [hr](./hr.md) · [attendance](./attendance.md) · [bc](./bc.md) · [ctxc](./ctxc.md) · [docs](./docs.md) · [outlook](./outlook.md) · [teams](./teams.md) · [yodeck](./yodeck.md) · [purview](./purview.md)
 
 ## Contents
 
@@ -1126,7 +1126,7 @@ its bw pin reset --json --confirm
 | `its bw session unlock` | Unlock vault — skip PIN prompt for subsequent commands. Begin an interactive session — see `bw session unlock`. |
 | `its bw session lock` | Lock vault and destroy the active session. End the current session. |
 | `its bw session` | Check if a vault session is active. Surfaces the most common fields; pass --json for raw shape. |
-| `its bw session serve` | Run the `bw serve` REST API on localhost, backed by the its session — same routes and JSON as the official CLI, so tools built against bw serve work unchanged. Ctrl+C to stop. |
+| `its bw session serve` | Run the `bw serve` REST API on localhost, backed by the its session — same routes and JSON as the official CLI. Unlike the official CLI, a TCP bind needs the per-run bearer token printed to stderr; a unix:// socket needs none. Ctrl+C to stop. |
 
 #### `its bw session unlock`
 
@@ -1185,14 +1185,14 @@ its bw session list --watch
 
 #### `its bw session serve`
 
-Run the `bw serve` REST API on localhost, backed by the its session — same routes and JSON as the official CLI, so tools built against bw serve work unchanged. Ctrl+C to stop.
+Run the `bw serve` REST API on localhost, backed by the its session — same routes and JSON as the official CLI. Unlike the official CLI, a TCP bind needs the per-run bearer token printed to stderr; a unix:// socket needs none. Ctrl+C to stop.
 
 **Flags:**
 
 | Flag | Alias | Description | Default |
 |------|-------|-------------|---------|
 | `--port` | `` | Port (default 8087) | — |
-| `--hostname` | `` | Bind address (default localhost; 'all' for every interface) | — |
+| `--hostname` | `` | Bind address (default localhost; 'all' for every interface; unix://<path> for a socket). TCP needs the per-run bearer token printed to stderr; a unix socket needs none | — |
 | `--disable-origin-protection` | `` | Accept requests that carry an Origin header (browser pages). Off by default for a reason. | — |
 | `--vault` | `` | Named vault profile (omit for default) | — |
 
