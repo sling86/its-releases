@@ -15,6 +15,16 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.39.3] - 2026-12-14
+
+### Security
+
+- Mask secrets in help UI results, table cells, summaries and errors with the CLI's redaction rules.
+- Refuse help UI requests and WebSocket upgrades from other origins. Block commands and flags that write files, send data out or reveal secrets.
+- Disable Bun's automatic env-file loading for help UI child processes and the development launcher.
+- Intercept Exchange Online DKIM key rotation during `--dry-run`.
+- Bitwarden attachment and Send downloads only use plain filenames from the vault when choosing where to write a file.
+
 ## [0.39.2] - 2026-12-14
 
 ### Fixed
