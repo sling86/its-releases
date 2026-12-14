@@ -15,6 +15,13 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.39.4] - 2026-12-14
+
+### Security
+
+- Both Bitwarden REST server commands check the saved session on each vault request and drop decrypted items and keys when the request ends.
+- Switching Bitwarden vaults in one process clears the previous vault's keys and cached items before opening the next vault.
+
 ## [0.39.3] - 2026-12-14
 
 ### Security
