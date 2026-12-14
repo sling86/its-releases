@@ -15,6 +15,15 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.39.2] - 2026-12-14
+
+### Fixed
+
+- `its intune autopilot deregister` failed with 400 Bad Request on a serial with an underscore (e.g. `07B8422_KA1E720746`). The Autopilot service rejects any `$filter` value containing `_`, so the lookup now filters on the serial's longest letters/digits/hyphen part and matches the full serial in code. It also follows result pages now.
+- `--confirm <value>` with a space was refused with `MISSING_FLAG` on the three commands that take a value (`intune devices wipe|retire`, `intune autopilot deregister`), though their own examples used that form. `--confirm` became boolean-only in the parser in 0.28; the command layer now takes the next word back as the value. `--confirm=<value>` worked throughout.
+- `its bw compat status` reported another tool's `bw` shim (wardlock) as installed and as the official `bw`, so unsupported verbs went to that shim. It now skips any `bw` drop-in when looking for the official CLI, and `its bw compat install` refuses to overwrite a `bw` file that isn't its own.
+- `its bw doctor` now lists the default vault in `sessions`, not only in the checks.
+
 ## [0.39.1] - 2026-12-11
 
 The v0.39.0 tag never published: CI's docs check failed because the docs generator picked a resource's source file in filesystem order. 0.39.1 is the same release with that fixed (the scan is now sorted).
