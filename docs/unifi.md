@@ -70,13 +70,13 @@ Site-aware commands accept a site code, object ID or friendly name via `--site`.
 
 | Command | Description |
 |---------|-------------|
-| `its unifi sites` | List all UniFi sites. Surfaces the most common fields; pass --json for raw shape. |
+| `its unifi sites` | List all UniFi sites. |
 | `its unifi sites health` | Site health — WAN/WLAN/LAN subsystem status. Live health check across the resource's dependencies. |
 | `its unifi sites sysinfo` | Controller version, uptime, and IP addresses. Returns the controller version + uptime. |
 
 #### `its unifi sites`
 
-List all UniFi sites. Surfaces the most common fields; pass --json for raw shape.
+List all UniFi sites.
 
 **Flags:**
 
@@ -430,7 +430,7 @@ its unifi devices poe
 
 | Command | Description |
 |---------|-------------|
-| `its unifi clients` | List online clients. Surfaces the most common fields; pass --json for raw shape. |
+| `its unifi clients` | List online clients. |
 | `its unifi clients get <mac>` | Get client detail by MAC address. Pass the id (or any natural identifier) as the positional arg. |
 | `its unifi clients search <query>` | Search all known clients by name, hostname, IP, or MAC. Substring match across the most relevant fields; case-insensitive. |
 | `its unifi clients locate [query]` | Show the current site, switch/AP and switch port for matching clients. This is network-location evidence, not attendance; --include-offline returns clearly marked last-known locations. |
@@ -445,7 +445,7 @@ its unifi devices poe
 
 #### `its unifi clients`
 
-List online clients. Surfaces the most common fields; pass --json for raw shape.
+List online clients.
 
 **Flags:**
 
@@ -744,11 +744,11 @@ its unifi guests unauthorise <mac> --json --confirm
 
 | Command | Description |
 |---------|-------------|
-| `its unifi networks` | List networks and VLANs. Surfaces the most common fields; pass --json for raw shape. |
+| `its unifi networks` | List networks and VLANs. |
 
 #### `its unifi networks`
 
-List networks and VLANs. Surfaces the most common fields; pass --json for raw shape.
+List networks and VLANs.
 
 **Flags:**
 
@@ -774,7 +774,7 @@ its unifi networks --watch
 
 | Command | Description |
 |---------|-------------|
-| `its unifi wlans` | List WiFi SSIDs. Surfaces the most common fields; pass --json for raw shape. |
+| `its unifi wlans` | List WiFi SSIDs. |
 | `its unifi wlans get <wlan>` | Wi-Fi radio settings for one SSID: minimum data rate per band, 802.11r fast roaming, BSS transition, DTIM, U-APSD. Band steering is per AP, not per WLAN — see `devices get`. |
 | `its unifi wlans set <wlan_id>` | Change Wi-Fi radio settings on an SSID. Applying WLAN changes re-provisions the access points and drops Wi-Fi clients briefly. Previews without --confirm. |
 | `its unifi wlans toggle <wlan_id>` | Enable or disable a WiFi SSID. Pass exactly one of --enable or --disable. Idempotent; reads the SSID back to confirm. |
@@ -782,7 +782,7 @@ its unifi networks --watch
 
 #### `its unifi wlans`
 
-List WiFi SSIDs. Surfaces the most common fields; pass --json for raw shape.
+List WiFi SSIDs.
 
 **Flags:**
 
@@ -900,12 +900,12 @@ its unifi wlans password <wlan-id> --passphrase "new-password" --confirm
 
 | Command | Description |
 |---------|-------------|
-| `its unifi firewall` | List firewall rules. Surfaces the most common fields; pass --json for raw shape. |
+| `its unifi firewall` | List firewall rules. |
 | `its unifi firewall groups` | List firewall groups. List groups for a resource. |
 
 #### `its unifi firewall`
 
-List firewall rules. Surfaces the most common fields; pass --json for raw shape.
+List firewall rules.
 
 **Flags:**
 
@@ -948,11 +948,11 @@ its unifi firewall groups
 
 | Command | Description |
 |---------|-------------|
-| `its unifi routes` | List static routes. Surfaces the most common fields; pass --json for raw shape. |
+| `its unifi routes` | List static routes. |
 
 #### `its unifi routes`
 
-List static routes. Surfaces the most common fields; pass --json for raw shape.
+List static routes.
 
 **Flags:**
 
@@ -1122,11 +1122,11 @@ its unifi ports --watch
 
 | Command | Description |
 |---------|-------------|
-| `its unifi events` | List recent events. Surfaces the most common fields; pass --json for raw shape. |
+| `its unifi events` | List recent events. |
 
 #### `its unifi events`
 
-List recent events. Surfaces the most common fields; pass --json for raw shape.
+List recent events.
 
 **Flags:**
 
@@ -1154,13 +1154,13 @@ its unifi events --hours 1 --watch
 
 | Command | Description |
 |---------|-------------|
-| `its unifi alarms` | List alarms with archived status. Surfaces the most common fields; pass --json for raw shape. |
+| `its unifi alarms` | List alarms with archived status. |
 | `its unifi alarms count` | Count active (non-archived) alarms. Returns per-site and total counts with --all-sites. |
 | `its unifi alarms archive` | Archive all alarms. Archive (soft-delete) the record. Reversible. |
 
 #### `its unifi alarms`
 
-List alarms with archived status. Surfaces the most common fields; pass --json for raw shape.
+List alarms with archived status.
 
 **Flags:**
 
@@ -1220,11 +1220,11 @@ its unifi alarms archive --confirm
 
 | Command | Description |
 |---------|-------------|
-| `its unifi rogue` | List detected rogue access points. Surfaces the most common fields; pass --json for raw shape. |
+| `its unifi rogue` | List detected rogue access points. |
 
 #### `its unifi rogue`
 
-List detected rogue access points. Surfaces the most common fields; pass --json for raw shape.
+List detected rogue access points.
 
 **Flags:**
 
@@ -1252,13 +1252,13 @@ its unifi rogue --watch
 
 | Command | Description |
 |---------|-------------|
-| `its unifi vouchers` | List guest WiFi vouchers. Surfaces the most common fields; pass --json for raw shape. |
+| `its unifi vouchers` | List guest WiFi vouchers. |
 | `its unifi vouchers create` | Create guest WiFi vouchers. Idempotent on duplicate names — use update/edit to mutate an existing record. |
 | `its unifi vouchers revoke <id>` | Revoke/delete a guest voucher. Reverse an assignment. --confirm where required. |
 
 #### `its unifi vouchers`
 
-List guest WiFi vouchers. Surfaces the most common fields; pass --json for raw shape.
+List guest WiFi vouchers.
 
 **Flags:**
 

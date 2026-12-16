@@ -81,7 +81,7 @@ On Windows, the certificate lives in the current user's cert store (`Cert:\Curre
 
 | Command | Description |
 |---------|-------------|
-| `its exo groups` | List all distribution groups. Surfaces the most common fields; pass --json for raw shape. |
+| `its exo groups` | List all distribution groups. |
 | `its exo groups get <group>` | Get distribution group details. Pass the id (or any natural identifier) as the positional arg. |
 | `its exo groups members <group>` | List members of a distribution group. Returns direct members; nested groups aren't expanded. |
 | `its exo groups create <name>` | Create a new distribution group. Idempotent on duplicate names — use update/edit to mutate an existing record. |
@@ -91,7 +91,7 @@ On Windows, the certificate lives in the current user's cert store (`Cert:\Curre
 
 #### `its exo groups`
 
-List all distribution groups. Surfaces the most common fields; pass --json for raw shape.
+List all distribution groups.
 
 **Examples:**
 
@@ -212,9 +212,9 @@ its exo groups remove-member "All Staff" jane.smith@example.com
 | Command | Description |
 |---------|-------------|
 | `its exo mailboxes set-inbox-rule <mailbox> <rule>` | Change one inbox rule (Set-InboxRule, Enable-/Disable-InboxRule). Only the flags you give change. Refuses an ambiguous rule name. Microsoft documents that changing an inbox rule removes the mailbox's client-side Outlook rules (not listed or backed up here). --forward-to REPLACES the rule's current forward list. Forwarding outside the organisation is warned about in the preview and needs --allow-external. Preview without --confirm; reads the rule back after. |
-| `its exo mailboxes` | List mailboxes (optionally filtered by type). Surfaces the most common fields; pass --json for raw shape. |
+| `its exo mailboxes` | List mailboxes (optionally filtered by type). |
 | `its exo mailboxes get <mailbox>` | Get mailbox details (accepts partial name, alias, or email) |
-| `its exo mailboxes stats <mailbox>` | Get mailbox size and item statistics. Aggregated statistics — counts, totals, percentiles. |
+| `its exo mailboxes stats <mailbox>` | Get mailbox size and item statistics. |
 | `its exo mailboxes message-config <mailbox>` | Compose defaults for a mailbox — font name, size, colour and style, HTML or plain text, and whether a signature is auto-added. What a drafted reply has to match to read as the person's own. |
 | `its exo mailboxes create <name> <alias>` | Create a shared mailbox. Idempotent on duplicate names — use update/edit to mutate an existing record. |
 | `its exo mailboxes permissions <mailbox>` | List non-inherited permissions on a mailbox. Returns access grants on the resource. |
@@ -263,7 +263,7 @@ its exo mailboxes set-inbox-rule accounts@example.com "Invoices" --move-to Archi
 
 #### `its exo mailboxes`
 
-List mailboxes (optionally filtered by type). Surfaces the most common fields; pass --json for raw shape.
+List mailboxes (optionally filtered by type).
 
 **Flags:**
 
@@ -293,7 +293,7 @@ its exo mailboxes get jane.smith@example.com
 
 #### `its exo mailboxes stats <mailbox>`
 
-Get mailbox size and item statistics. Aggregated statistics — counts, totals, percentiles.
+Get mailbox size and item statistics.
 
 **Examples:**
 
@@ -390,8 +390,11 @@ its exo mailboxes forwarding jane.smith@example.com
 
 List server-side inbox rules for one mailbox, including forwarding, redirect and delete actions.
 
+**Examples:**
+
 ```bash
-its exo mailboxes inbox-rules <mailbox>
+# Look for forward/redirect rules — the first check after a suspected compromise.
+its exo mailboxes inbox-rules jane.smith@example.com
 ```
 
 #### `its exo mailboxes remove-inbox-rule <mailbox> <rule>`
@@ -578,8 +581,10 @@ its exo mailboxes archive enable jo@example.com --confirm
 
 Show the mailbox's assigned MRM retention policy (also shown by mailboxes archive).
 
+**Examples:**
+
 ```bash
-its exo mailboxes retention-policy <mailbox>
+its exo mailboxes retention-policy jane.smith@example.com
 ```
 
 #### `its exo mailboxes set-retention-policy <mailbox> <policy>`
@@ -639,7 +644,7 @@ its exo inbox-rules set accounts@example.com "Invoices" --move-to Archive
 
 | Command | Description |
 |---------|-------------|
-| `its exo rules` | List mail flow (transport) rules. Surfaces the most common fields; pass --json for raw shape. |
+| `its exo rules` | List mail flow (transport) rules. |
 | `its exo rules get <name>` | Get one transport rule's full condition/action shape (Get-TransportRule). Flags mail-exfiltration verbs (RedirectMessageTo, BlindCopyTo) if present. |
 | `its exo rules audit` | Audit every transport rule for mail-exfiltration verbs (RedirectMessageTo, BlindCopyTo, AddToRecipients, CopyTo). A silent redirect/blind-copy to an external address is a classic data-exfiltration tripwire — review every flagged rule. |
 | `its exo rules create <name>` | Create a transport rule (New-TransportRule). Needs at least one condition and one action. Created DISABLED and in Audit mode unless you pass --enable / --mode. Preview without --confirm shows the exact cmdlet; reads the rule back after. |
@@ -649,7 +654,7 @@ its exo inbox-rules set accounts@example.com "Invoices" --move-to Archive
 
 #### `its exo rules`
 
-List mail flow (transport) rules. Surfaces the most common fields; pass --json for raw shape.
+List mail flow (transport) rules.
 
 **Examples:**
 
@@ -770,7 +775,7 @@ its exo rules enable "Block external forward" --confirm
 
 | Command | Description |
 |---------|-------------|
-| `its exo transport-rules` | List mail flow (transport) rules. Surfaces the most common fields; pass --json for raw shape. |
+| `its exo transport-rules` | List mail flow (transport) rules. |
 | `its exo transport-rules get <name>` | Get one transport rule's full condition/action shape (Get-TransportRule). Flags mail-exfiltration verbs (RedirectMessageTo, BlindCopyTo) if present. |
 | `its exo transport-rules create <name>` | Create a transport rule (New-TransportRule). Needs at least one condition and one action. Created DISABLED and in Audit mode unless you pass --enable / --mode. Preview without --confirm shows the exact cmdlet; reads the rule back after. |
 | `its exo transport-rules set-exceptions <rule>` | Add or remove recipient domains in a transport rule's exceptions (ExceptIfRecipientDomainIs). Reads the current list, merges, sends the full list. Refuses to empty it unless --allow-empty. Preview without --confirm; reads the rule back after. |
@@ -779,7 +784,7 @@ its exo rules enable "Block external forward" --confirm
 
 #### `its exo transport-rules`
 
-List mail flow (transport) rules. Surfaces the most common fields; pass --json for raw shape.
+List mail flow (transport) rules.
 
 **Examples:**
 
@@ -887,11 +892,11 @@ its exo transport-rules enable "Block external forward" --confirm
 
 | Command | Description |
 |---------|-------------|
-| `its exo domains` | List accepted email domains. Surfaces the most common fields; pass --json for raw shape. |
+| `its exo domains` | List accepted email domains. |
 
 #### `its exo domains`
 
-List accepted email domains. Surfaces the most common fields; pass --json for raw shape.
+List accepted email domains.
 
 **Examples:**
 
@@ -910,7 +915,7 @@ its exo domains --watch
 
 | Command | Description |
 |---------|-------------|
-| `its exo dkim` | List DKIM signing config for every domain. Pass --json for raw shape. |
+| `its exo dkim` | List DKIM signing config for every domain. |
 | `its exo dkim get <domain>` | Get DKIM signing config for a domain (Enabled, Status, selector key sizes, RotateOnDate). |
 | `its exo dkim rotate <domain>` | Rotate the DKIM signing key for a domain (Rotate-DkimSigningConfig). Mutation — requires --confirm. |
 | `its exo dkim enable <domain>` | Enable DKIM signing for a domain (Set-DkimSigningConfig). Mutation — requires --confirm. |
@@ -918,7 +923,9 @@ its exo domains --watch
 
 #### `its exo dkim`
 
-List DKIM signing config for every domain. Pass --json for raw shape.
+List DKIM signing config for every domain.
+
+**Examples:**
 
 ```bash
 its exo dkim
@@ -928,8 +935,10 @@ its exo dkim
 
 Get DKIM signing config for a domain (Enabled, Status, selector key sizes, RotateOnDate).
 
+**Examples:**
+
 ```bash
-its exo dkim get <domain>
+its exo dkim get example.com
 ```
 
 #### `its exo dkim rotate <domain>`
@@ -989,14 +998,14 @@ its exo dkim disable example.com --confirm
 
 | Command | Description |
 |---------|-------------|
-| `its exo trace` | Search message trace (last N days). Surfaces the most common fields; pass --json for raw shape. |
+| `its exo trace` | Search message trace (last N days). |
 | `its exo trace detail <trace-id> <recipient>` | Get hop-by-hop detail for a traced message (Get-MessageTraceDetailV2). Surfaces the FAIL reason from each hop's Data blob; --json keeps the raw Data XML. |
 | `its exo trace historical` | Submit a historical message-trace search (Start-HistoricalSearch) for the 11–90 day window that `trace list` (10-day cap) can't reach. Async — returns a JobId; poll with `trace historical-status <jobId>`. |
 | `its exo trace historical-status <job-id>` | Poll a historical search job (Get-HistoricalSearch). FileUrl is populated once Status is Done. |
 
 #### `its exo trace`
 
-Search message trace (last N days). Surfaces the most common fields; pass --json for raw shape.
+Search message trace (last N days).
 
 **Flags:**
 
@@ -1058,8 +1067,11 @@ its exo trace historical --sender jane.smith@example.com --days 30 --notify jane
 
 Poll a historical search job (Get-HistoricalSearch). FileUrl is populated once Status is Done.
 
+**Examples:**
+
 ```bash
-its exo trace historical-status <job-id>
+# Run again until Status is Done, then download FileUrl.
+its exo trace historical-status 3f2a9c1e-5b7d-4e8a-9c2f-1a2b3c4d5e6f
 ```
 
 ---
@@ -1510,6 +1522,8 @@ its exo audit search --text "Payroll 2026" --since 90d
 
 List sharing policies with the external domains and levels each allows.
 
+**Examples:**
+
 ```bash
 its exo sharing-policies
 ```
@@ -1518,8 +1532,11 @@ its exo sharing-policies
 
 One sharing policy: its domains and levels, plus every mailbox that uses it (slow — scans all mailboxes).
 
+**Examples:**
+
 ```bash
-its exo sharing-policies get <name>
+# Slow: scans every mailbox to find who uses it.
+its exo sharing-policies get "Default Sharing Policy"
 ```
 
 #### `its exo sharing-policies create <name>`
@@ -1600,16 +1617,22 @@ List quarantined messages (read-only). Default last 7 days, max 30.
 | `--recipient` | `` | Only mail to this address | — |
 | `--sender` | `` | Only mail from this address | — |
 
+**Examples:**
+
 ```bash
 its exo quarantine
+
+its exo quarantine --type Phish --recipient jane.smith@example.com --days 30
 ```
 
 #### `its exo quarantine get <identity>`
 
 One quarantined message in full (read-only).
 
+**Examples:**
+
 ```bash
-its exo quarantine get <identity>
+its exo quarantine get "<identity from quarantine list>"
 ```
 
 #### `its exo quarantine release <identity>`
@@ -1653,8 +1676,12 @@ Tenant Allow/Block List entries of one type (read-only).
 |------|-------|-------------|---------|
 | `--type` | `` | List type: Sender\|Url\|FileHash\|IP | — |
 
+**Examples:**
+
 ```bash
-its exo allowblock
+its exo allowblock --type Sender
+
+its exo allowblock --type Url
 ```
 
 #### `its exo allowblock add <entry>`
@@ -1782,6 +1809,8 @@ its exo outbound-spam update Default --recipient-limit-external 500 --action Blo
 #### `its exo remote-domains`
 
 Remote domain settings (auto-forward, auto-reply, OOF types). Read-only; use remote-domains set to change one.
+
+**Examples:**
 
 ```bash
 its exo remote-domains

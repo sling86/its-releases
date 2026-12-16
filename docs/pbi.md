@@ -63,7 +63,7 @@ Uses the same service principal as `entra`. Authenticates against the Power BI a
 
 | Command | Description |
 |---------|-------------|
-| `its pbi workspaces` | List Power BI workspaces (admin API). Surfaces the most common fields; pass --json for raw shape. |
+| `its pbi workspaces` | List Power BI workspaces (admin API). |
 | `its pbi workspaces members <workspace_id>` | List users/groups with access to a workspace. Returns direct members; nested groups aren't expanded. |
 | `its pbi workspaces add-user <workspace_id>` | Add a user/group/app to a workspace (admin). Add a primary user; idempotent. |
 | `its pbi workspaces update-user <workspace_id>` | Update a user's access right on a workspace. Change the primary user. |
@@ -71,7 +71,7 @@ Uses the same service principal as `entra`. Authenticates against the Power BI a
 
 #### `its pbi workspaces`
 
-List Power BI workspaces (admin API). Surfaces the most common fields; pass --json for raw shape.
+List Power BI workspaces (admin API).
 
 **Flags:**
 
@@ -171,13 +171,13 @@ its pbi workspaces remove-user <workspace-id> --user jane.smith@example.com --co
 
 | Command | Description |
 |---------|-------------|
-| `its pbi reports` | List Power BI reports (all workspaces or --workspace <id>). Surfaces the most common fields; pass --json for raw shape. |
+| `its pbi reports` | List Power BI reports (all workspaces or --workspace <id>). |
 | `its pbi reports search <query>` | Fuzzy search reports by name across all workspaces. Substring match across the most relevant fields; case-insensitive. |
 | `its pbi reports url <report_id>` | Print the web URL for a report. Returns a reachable connection URL. |
 
 #### `its pbi reports`
 
-List Power BI reports (all workspaces or --workspace <id>). Surfaces the most common fields; pass --json for raw shape.
+List Power BI reports (all workspaces or --workspace <id>).
 
 **Flags:**
 
@@ -295,11 +295,11 @@ its pbi access --user jane.smith@example.com --type Report
 
 | Command | Description |
 |---------|-------------|
-| `its pbi licences` | List Power BI licence SKUs with consumption. Surfaces the most common fields; pass --json for raw shape. |
+| `its pbi licences` | List Power BI licence SKUs with consumption. |
 
 #### `its pbi licences`
 
-List Power BI licence SKUs with consumption. Surfaces the most common fields; pass --json for raw shape.
+List Power BI licence SKUs with consumption.
 
 **Examples:**
 

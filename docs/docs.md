@@ -138,11 +138,11 @@ its docs open entra users
 
 | Command | Description |
 |---------|-------------|
-| `its docs search <query>` | Fuzzy search every command — terminal output. Surfaces the most common fields; pass --json for raw shape. |
+| `its docs search <query>` | Find a command from plain words ("reset a user's password"). A table in a terminal; --ai returns JSON hits with signature and description. |
 
 #### `its docs search <query>`
 
-Fuzzy search every command — terminal output. Surfaces the most common fields; pass --json for raw shape.
+Find a command from plain words ("reset a user's password"). A table in a terminal; --ai returns JSON hits with signature and description.
 
 **Flags:**
 
@@ -166,11 +166,11 @@ its docs search dokploy apps
 
 | Command | Description |
 |---------|-------------|
-| `its docs show <topic>` | Show one command's help in the terminal (ANSI markdown). Surfaces the most common fields; pass --json for raw shape. |
+| `its docs show <topic>` | Full help for a provider, resource or command. Formatted in a terminal; --ai returns JSON with the structured command — args, flags, examples. |
 
 #### `its docs show <topic>`
 
-Show one command's help in the terminal (ANSI markdown). Surfaces the most common fields; pass --json for raw shape.
+Full help for a provider, resource or command. Formatted in a terminal; --ai returns JSON with the structured command — args, flags, examples.
 
 **Examples:**
 

@@ -823,7 +823,7 @@ its dokploy apps deploy-url my-app --to-file /dev/shm/deploy-url
 
 | Command | Description |
 |---------|-------------|
-| `its dokploy databases` | List all databases across projects. Surfaces the most common fields; pass --json for raw shape. |
+| `its dokploy databases` | List all databases across projects. |
 | `its dokploy databases url <id>` | Compose a connection URL for a database — uses the docker-network appName by default (sibling apps in the same project), or external host:port with --external. URL is printed plain to stdout for `eval` / `export DATABASE_URL=$(its dokploy databases url ...)`. |
 | `its dokploy databases get` | Get full details for a database (appName, credentials, port) |
 | `its dokploy databases sql <database> [query]` | Run SQL against a Dokploy-managed database — resolves the live container and execs its own client (psql/mysql/mongosh). Omit [query] for an interactive session. Reads only unless --confirm is passed; credentials are taken from the container's env and never printed. Replaces the `apps shell` + `docker exec` detour. |
@@ -835,7 +835,7 @@ its dokploy apps deploy-url my-app --to-file /dev/shm/deploy-url
 
 #### `its dokploy databases`
 
-List all databases across projects. Surfaces the most common fields; pass --json for raw shape.
+List all databases across projects.
 
 **Examples:**
 
@@ -1031,14 +1031,14 @@ its dokploy databases delete <db-id> --confirm
 
 | Command | Description |
 |---------|-------------|
-| `its dokploy deployments <applicationId>` | List deployments for an application. Surfaces the most common fields; pass --json for raw shape. |
+| `its dokploy deployments <applicationId>` | List deployments for an application. |
 | `its dokploy deployments logs <deploymentId>` | Show a deployment build log via the API, with SSH fallback. Default last 100 lines. |
 | `its dokploy deployments queue` | Show pending/active deployments across the whole Dokploy server (not scoped to one app). Useful when a deploy seems stuck — empty queue means the worker is idle. |
 | `its dokploy deployments kill <deploymentId>` | Kill an in-flight deployment by ID (sends SIGTERM to the build process) |
 
 #### `its dokploy deployments <applicationId>`
 
-List deployments for an application. Surfaces the most common fields; pass --json for raw shape.
+List deployments for an application.
 
 **Examples:**
 
@@ -1102,14 +1102,14 @@ its dokploy deployments kill <deployment-id> --confirm
 
 | Command | Description |
 |---------|-------------|
-| `its dokploy domains <applicationId>` | List domains for an application. Surfaces the most common fields; pass --json for raw shape. |
+| `its dokploy domains <applicationId>` | List domains for an application. |
 | `its dokploy domains create <applicationId>` | Add a domain to an application. Idempotent on duplicate names — use update/edit to mutate an existing record. |
 | `its dokploy domains check [host]` | Inspect the live TLS certificate for a domain — issuer, validity window, days-to-expiry, SAN list. Hits the host directly, no Dokploy API. Use without args to check ALL domains across all apps. |
 | `its dokploy domains delete <domainId>` | Remove a domain. Permanent — use --confirm. Audit trail (if the upstream supports it) keeps the deletion record. |
 
 #### `its dokploy domains <applicationId>`
 
-List domains for an application. Surfaces the most common fields; pass --json for raw shape.
+List domains for an application.
 
 **Examples:**
 
@@ -1435,11 +1435,11 @@ its dokploy environments set env_7hK2nQ SENTRY_DSN=https://key@sentry.io/1 --con
 
 | Command | Description |
 |---------|-------------|
-| `its dokploy registries` | List configured container registries. Surfaces the most common fields; pass --json for raw shape. |
+| `its dokploy registries` | List configured container registries. |
 
 #### `its dokploy registries`
 
-List configured container registries. Surfaces the most common fields; pass --json for raw shape.
+List configured container registries.
 
 **Examples:**
 
@@ -1458,11 +1458,11 @@ its dokploy registries --watch
 
 | Command | Description |
 |---------|-------------|
-| `its dokploy destinations` | List configured backup destinations (S3/Wasabi). Surfaces the most common fields; pass --json for raw shape. |
+| `its dokploy destinations` | List configured backup destinations (S3/Wasabi). |
 
 #### `its dokploy destinations`
 
-List configured backup destinations (S3/Wasabi). Surfaces the most common fields; pass --json for raw shape.
+List configured backup destinations (S3/Wasabi).
 
 **Examples:**
 
@@ -1481,11 +1481,11 @@ its dokploy destinations --watch
 
 | Command | Description |
 |---------|-------------|
-| `its dokploy notifications` | List configured notification channels. Surfaces the most common fields; pass --json for raw shape. |
+| `its dokploy notifications` | List configured notification channels. |
 
 #### `its dokploy notifications`
 
-List configured notification channels. Surfaces the most common fields; pass --json for raw shape.
+List configured notification channels.
 
 **Examples:**
 
@@ -1504,11 +1504,11 @@ its dokploy notifications --watch
 
 | Command | Description |
 |---------|-------------|
-| `its dokploy dashboard` | Overview of all projects, applications, and databases. Surfaces the most common fields; pass --json for raw shape. |
+| `its dokploy dashboard` | Overview of all projects, applications, and databases. |
 
 #### `its dokploy dashboard`
 
-Overview of all projects, applications, and databases. Surfaces the most common fields; pass --json for raw shape.
+Overview of all projects, applications, and databases.
 
 **Examples:**
 
@@ -1528,14 +1528,14 @@ its dokploy dashboard --watch
 
 | Command | Description |
 |---------|-------------|
-| `its dokploy mounts <app>` | List mounts (bind/volume/file) for an application. Surfaces the most common fields; pass --json for raw shape. |
+| `its dokploy mounts <app>` | List mounts (bind/volume/file) for an application. |
 | `its dokploy mounts add <app>` | Add a mount to an application (--type bind\|volume\|file). Use --ensure-host-path with bind to create the host directory. |
 | `its dokploy mounts update <mountId>` | Update an existing mount. PATCH semantics — only the supplied fields change. |
 | `its dokploy mounts remove <mountId>` | Remove a mount. Permanent — use --confirm. |
 
 #### `its dokploy mounts <app>`
 
-List mounts (bind/volume/file) for an application. Surfaces the most common fields; pass --json for raw shape.
+List mounts (bind/volume/file) for an application.
 
 **Examples:**
 
@@ -1626,7 +1626,7 @@ its dokploy mounts remove <mount-id> --confirm
 |---------|-------------|
 | `its dokploy webhook check <app>` | Diff the Dokploy expected webhook against the GitHub repo's actual hooks. Catches the autoDeploy:true-but-no-webhook drift. Detects GitHub App installations (no per-repo hook needed). |
 | `its dokploy webhook setup <app>` | Create the GitHub webhook on the repo wired to the Dokploy auto-deploy endpoint. Idempotent — if a hook with the same URL already exists, it's left alone. |
-| `its dokploy webhook <app>` | List GitHub webhooks on the repo backing this application. Surfaces the most common fields; pass --json for raw shape. |
+| `its dokploy webhook <app>` | List GitHub webhooks on the repo backing this application. |
 
 #### `its dokploy webhook check <app>`
 
@@ -1665,7 +1665,7 @@ its dokploy webhook setup <app-id> --json --confirm
 
 #### `its dokploy webhook <app>`
 
-List GitHub webhooks on the repo backing this application. Surfaces the most common fields; pass --json for raw shape.
+List GitHub webhooks on the repo backing this application.
 
 **Examples:**
 
@@ -1768,7 +1768,7 @@ its dokploy cluster join-token --role manager
 
 | Command | Description |
 |---------|-------------|
-| `its dokploy containers` | List ALL containers on the Dokploy host (not scoped to app). Surfaces the most common fields; pass --json for raw shape. |
+| `its dokploy containers` | List ALL containers on the Dokploy host (not scoped to app). |
 | `its dokploy containers config <containerId>` | Get full Docker config for a container (env, mounts, network, labels) |
 | `its dokploy containers start <containerId>` | Start a container by ID (not app name). Lower-level than `apps start` — operates on a single container without re-deploying. |
 | `its dokploy containers stop <containerId>` | Stop a container by ID (not app name). Lower-level than `apps stop` — operates on a single container without re-deploying. |
@@ -1778,7 +1778,7 @@ its dokploy cluster join-token --role manager
 
 #### `its dokploy containers`
 
-List ALL containers on the Dokploy host (not scoped to app). Surfaces the most common fields; pass --json for raw shape.
+List ALL containers on the Dokploy host (not scoped to app).
 
 **Examples:**
 
@@ -2066,14 +2066,14 @@ its dokploy github branches owner repo
 
 | Command | Description |
 |---------|-------------|
-| `its dokploy users` | List users + roles in the active Dokploy organization. Surfaces the most common fields; pass --json for raw shape. |
+| `its dokploy users` | List users + roles in the active Dokploy organization. |
 | `its dokploy users me` | Current user (the API token's owner) + org context + role |
 | `its dokploy users invite` | Invite a user to the active Dokploy organisation by email (organization.inviteMember) |
 | `its dokploy users remove <userId>` | Delete a Dokploy user account (requires --confirm; target must belong to the active organisation) |
 
 #### `its dokploy users`
 
-List users + roles in the active Dokploy organization. Surfaces the most common fields; pass --json for raw shape.
+List users + roles in the active Dokploy organization.
 
 **Examples:**
 
@@ -2142,12 +2142,12 @@ its dokploy users remove <user-id> --confirm
 
 | Command | Description |
 |---------|-------------|
-| `its dokploy orgs` | Organizations the API key has access to. Surfaces the most common fields; pass --json for raw shape. |
+| `its dokploy orgs` | Organizations the API key has access to. |
 | `its dokploy orgs active` | The currently active organization for the API key. Returns whichever record the API key currently targets. |
 
 #### `its dokploy orgs`
 
-Organizations the API key has access to. Surfaces the most common fields; pass --json for raw shape.
+Organizations the API key has access to.
 
 **Examples:**
 

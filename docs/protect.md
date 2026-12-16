@@ -61,7 +61,7 @@ Named profiles use upper-case suffixed variables: `UNIFI_PROTECT_HOST_<SITE>`, `
 
 | Command | Description |
 |---------|-------------|
-| `its protect cameras` | List all Protect cameras with status. Surfaces the most common fields; pass --json for raw shape. |
+| `its protect cameras` | List all Protect cameras with status. |
 | `its protect cameras get <id>` | Get camera details. Pass the id (or any natural identifier) as the positional arg. |
 | `its protect cameras stats` | Storage, recording and health for EVERY camera from one login and one download: state, recording or paused (and why), uptime, last seen, GB per day (high and low quality) and retention when the controller reports them (many do not: the summary says how many cameras have no figure), firmware update state, wifi signal, and a list of problems. Use this instead of looping `cameras get`, which logs in and downloads everything once per camera and gets rate-limited. --problems shows only cameras that need a look. |
 | `its protect cameras offline` | List disconnected/offline cameras — those whose state is not CONNECTED. |
@@ -69,7 +69,7 @@ Named profiles use upper-case suffixed variables: `UNIFI_PROTECT_HOST_<SITE>`, `
 
 #### `its protect cameras`
 
-List all Protect cameras with status. Surfaces the most common fields; pass --json for raw shape.
+List all Protect cameras with status.
 
 **Flags:**
 
@@ -159,11 +159,11 @@ its protect cameras snapshot <camera_id>
 
 | Command | Description |
 |---------|-------------|
-| `its protect nvr` | Show NVR status, storage, and capacity. Surfaces the most common fields; pass --json for raw shape. |
+| `its protect nvr` | Show NVR status, storage, and capacity. |
 
 #### `its protect nvr`
 
-Show NVR status, storage, and capacity. Surfaces the most common fields; pass --json for raw shape.
+Show NVR status, storage, and capacity.
 
 **Flags:**
 
@@ -237,12 +237,12 @@ its protect retention set --days 14 --confirm --allow-shorter
 
 | Command | Description |
 |---------|-------------|
-| `its protect events` | List Protect events (motion, smart detections). Surfaces the most common fields; pass --json for raw shape. |
+| `its protect events` | List Protect events (motion, smart detections). |
 | `its protect events thumbnail <event_id>` | Download the historical still for an event. Identifiable imagery — --output is required so the write is always deliberate. |
 
 #### `its protect events`
 
-List Protect events (motion, smart detections). Surfaces the most common fields; pass --json for raw shape.
+List Protect events (motion, smart detections).
 
 **Flags:**
 
@@ -321,11 +321,11 @@ its protect footage export <camera>
 
 | Command | Description |
 |---------|-------------|
-| `its protect dashboard` | Protect overview — NVR, cameras, storage, recent motion. Surfaces the most common fields; pass --json for raw shape. |
+| `its protect dashboard` | Protect overview — NVR, cameras, storage, recent motion. |
 
 #### `its protect dashboard`
 
-Protect overview — NVR, cameras, storage, recent motion. Surfaces the most common fields; pass --json for raw shape.
+Protect overview — NVR, cameras, storage, recent motion.
 
 **Flags:**
 

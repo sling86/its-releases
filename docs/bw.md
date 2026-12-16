@@ -102,7 +102,7 @@ AI shell commands run non-interactively, so first run `its bw session unlock` yo
 
 | Command | Description |
 |---------|-------------|
-| `its bw items` | List all vault items. Surfaces the most common fields; pass --json for raw shape. |
+| `its bw items` | List all vault items. |
 | `its bw items search <query>` | Search vault items by name, username, URL, or notes. Substring match across the most relevant fields; case-insensitive. |
 | `its bw items find-login [query]` | Rank login candidates by name, URL and username without returning secrets. Timestamps only break equal-score ties; pass an exact ID to `items get` after choosing. |
 | `its bw items get <id>` | Get a vault item by ID (includes password and fields). Pass the id (or any natural identifier) as the positional arg. The secret is redacted unless a sink is given: --copy for desk work, --to-file to hand it to another command. --field <name> targets a custom field instead of the login password. |
@@ -129,7 +129,7 @@ AI shell commands run non-interactively, so first run `its bw session unlock` yo
 
 #### `its bw items`
 
-List all vault items. Surfaces the most common fields; pass --json for raw shape.
+List all vault items.
 
 **Flags:**
 
@@ -699,7 +699,7 @@ its bw items import ./vault.json --confirm
 
 | Command | Description |
 |---------|-------------|
-| `its bw folders` | List all vault folders. Surfaces the most common fields; pass --json for raw shape. |
+| `its bw folders` | List all vault folders. |
 | `its bw folders get <name>` | List items in a folder by name. Pass the id (or any natural identifier) as the positional arg. |
 | `its bw folders summary` | List folders with item counts. Quick one-screen view — designed for dashboards / `--watch`. |
 | `its bw folders create <name>` | Create a new folder. Idempotent on duplicate names — use update/edit to mutate an existing record. |
@@ -707,7 +707,7 @@ its bw items import ./vault.json --confirm
 
 #### `its bw folders`
 
-List all vault folders. Surfaces the most common fields; pass --json for raw shape.
+List all vault folders.
 
 **Flags:**
 
@@ -994,11 +994,11 @@ its bw collections delete "THF" "IT/Old" --confirm
 
 | Command | Description |
 |---------|-------------|
-| `its bw password <query>` | Get the password for an item by search query. Surfaces the most common fields; pass --json for raw shape. |
+| `its bw password <query>` | Get the password for an item by search query. |
 
 #### `its bw password <query>`
 
-Get the password for an item by search query. Surfaces the most common fields; pass --json for raw shape.
+Get the password for an item by search query.
 
 **Flags:**
 
@@ -1036,11 +1036,11 @@ its bw password "server-login" --watch
 
 | Command | Description |
 |---------|-------------|
-| `its bw profile` | Show vault profile information. Surfaces the most common fields; pass --json for raw shape. |
+| `its bw profile` | Show vault profile information. |
 
 #### `its bw profile`
 
-Show vault profile information. Surfaces the most common fields; pass --json for raw shape.
+Show vault profile information.
 
 **Flags:**
 
@@ -1065,11 +1065,11 @@ its bw profile --watch
 
 | Command | Description |
 |---------|-------------|
-| `its bw dashboard` | Vault summary statistics. Surfaces the most common fields; pass --json for raw shape. |
+| `its bw dashboard` | Vault summary statistics. |
 
 #### `its bw dashboard`
 
-Vault summary statistics. Surfaces the most common fields; pass --json for raw shape.
+Vault summary statistics.
 
 **Flags:**
 
@@ -1094,11 +1094,11 @@ its bw dashboard --watch
 
 | Command | Description |
 |---------|-------------|
-| `its bw pin reset` | Change the PIN used to encrypt the master password. Drop the resource's state — use --confirm. |
+| `its bw pin reset` | Change the PIN used to encrypt the master password. Requires --confirm. |
 
 #### `its bw pin reset`
 
-Change the PIN used to encrypt the master password. Drop the resource's state — use --confirm.
+Change the PIN used to encrypt the master password. Requires --confirm.
 
 **Flags:**
 
@@ -1125,7 +1125,7 @@ its bw pin reset --json --confirm
 |---------|-------------|
 | `its bw session unlock` | Unlock vault — skip PIN prompt for subsequent commands. Begin an interactive session — see `bw session unlock`. |
 | `its bw session lock` | Lock vault and destroy the active session. End the current session. |
-| `its bw session` | Check if a vault session is active. Surfaces the most common fields; pass --json for raw shape. |
+| `its bw session` | Check if a vault session is active. |
 | `its bw session serve` | Run the `bw serve` REST API on localhost, backed by the its session — same routes and JSON as the official CLI. Unlike the official CLI, a TCP bind needs the per-run bearer token printed to stderr; a unix:// socket needs none. Ctrl+C to stop. |
 
 #### `its bw session unlock`
@@ -1166,7 +1166,7 @@ its bw session lock
 
 #### `its bw session`
 
-Check if a vault session is active. Surfaces the most common fields; pass --json for raw shape.
+Check if a vault session is active.
 
 **Flags:**
 
@@ -1210,13 +1210,13 @@ its bw session serve --port 8087
 
 | Command | Description |
 |---------|-------------|
-| `its bw vaults` | List configured vault profiles. Surfaces the most common fields; pass --json for raw shape. |
+| `its bw vaults` | List configured vault profiles. |
 | `its bw vaults create <name>` | Save a named vault profile — its own host, account and master password (use for a second vault on a different server) |
 | `its bw vaults delete <name>` | Delete a named vault profile (local config only — does NOT touch the actual vault or its data) |
 
 #### `its bw vaults`
 
-List configured vault profiles. Surfaces the most common fields; pass --json for raw shape.
+List configured vault profiles.
 
 **Examples:**
 
@@ -1282,8 +1282,8 @@ its bw vaults delete "personal" --confirm
 | Command | Description |
 |---------|-------------|
 | `its bw audit` | Full vault health audit (weak passwords, reuse, duplicates, cleanup issues) |
-| `its bw audit weak` | Find logins with weak passwords. Identifies weak passwords; pair with `bw audit reused`. |
-| `its bw audit reused` | Find passwords reused across multiple logins. Identifies passwords shared across multiple items. |
+| `its bw audit weak` | Find logins with weak passwords. Pair with `bw audit reused`. |
+| `its bw audit reused` | Find passwords reused across multiple logins. |
 | `its bw audit exposed` | Check passwords against Have I Been Pwned breaches (k-anonymity safe) |
 | `its bw audit duplicates` | Detect duplicate logins (domain+username, name+username matching) |
 | `its bw audit unfiled` | Vault items with no folder assigned (hygiene issue). Items with no folder assignment. |
@@ -1312,7 +1312,7 @@ its bw audit --watch
 
 #### `its bw audit weak`
 
-Find logins with weak passwords. Identifies weak passwords; pair with `bw audit reused`.
+Find logins with weak passwords. Pair with `bw audit reused`.
 
 **Flags:**
 
@@ -1328,7 +1328,7 @@ its bw audit weak
 
 #### `its bw audit reused`
 
-Find passwords reused across multiple logins. Identifies passwords shared across multiple items.
+Find passwords reused across multiple logins.
 
 **Flags:**
 
@@ -1503,7 +1503,7 @@ its bw generate passphrase --words 4 --separator . --capitalise --include-number
 
 | Command | Description |
 |---------|-------------|
-| `its bw sends` | List your Bitwarden Sends with their share URLs. Surfaces the most common fields; pass --json for raw shape. |
+| `its bw sends` | List your Bitwarden Sends with their share URLs. |
 | `its bw sends get <id>` | Show one Send by id or name, including its share URL. --text prints just the text body. |
 | `its bw sends create [name]` | Create a Send — a self-expiring share link. --text for a snippet, --file for a file. Deletes after --delete-in (default 7d). The link is printed; anyone with it can open the Send until it expires. |
 | `its bw sends update <id>` | Edit a Send's name, notes, limits or password. The content itself cannot change — create a new Send for that. |
@@ -1513,7 +1513,7 @@ its bw generate passphrase --words 4 --separator . --capitalise --include-number
 
 #### `its bw sends`
 
-List your Bitwarden Sends with their share URLs. Surfaces the most common fields; pass --json for raw shape.
+List your Bitwarden Sends with their share URLs.
 
 **Flags:**
 

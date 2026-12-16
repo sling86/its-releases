@@ -326,14 +326,14 @@ its intune compliance why LAPTOP-042 --all
 
 | Command | Description |
 |---------|-------------|
-| `its intune apps` | List managed apps. Surfaces the most common fields; pass --json for raw shape. |
+| `its intune apps` | List managed apps. |
 | `its intune apps get <id>` | Get app details and assignments. Pass the id (or any natural identifier) as the positional arg. |
 | `its intune apps required` | List apps with required assignments (blocks ESP). Returns apps required by Intune policy. |
 | `its intune apps assign <app>` | Add ONE group assignment to an Intune app (--intent required\|available\|uninstall, --exclude for an exclusion). Additive: existing assignments are kept. Refuses a group the app already targets. |
 
 #### `its intune apps`
 
-List managed apps. Surfaces the most common fields; pass --json for raw shape.
+List managed apps.
 
 **Flags:**
 
@@ -509,13 +509,13 @@ its intune win32-apps status <app>
 
 | Command | Description |
 |---------|-------------|
-| `its intune scripts` | List platform scripts. Surfaces the most common fields; pass --json for raw shape. |
+| `its intune scripts` | List platform scripts. |
 | `its intune scripts get <id>` | Get platform script details and content. Pass the id (or any natural identifier) as the positional arg. |
 | `its intune scripts status <id>` | Get script run status per device. Returns current state plus any pending operations. |
 
 #### `its intune scripts`
 
-List platform scripts. Surfaces the most common fields; pass --json for raw shape.
+List platform scripts.
 
 **Flags:**
 
@@ -565,13 +565,13 @@ its intune scripts status <script-id> --watch
 
 | Command | Description |
 |---------|-------------|
-| `its intune remediations` | List proactive remediation scripts. Surfaces the most common fields; pass --json for raw shape. |
+| `its intune remediations` | List proactive remediation scripts. |
 | `its intune remediations get <id>` | Get remediation script details. Pass the id (or any natural identifier) as the positional arg. |
 | `its intune remediations status <id>` | Get remediation run status per device. Returns current state plus any pending operations. |
 
 #### `its intune remediations`
 
-List proactive remediation scripts. Surfaces the most common fields; pass --json for raw shape.
+List proactive remediation scripts.
 
 **Flags:**
 
@@ -620,13 +620,13 @@ its intune remediations status <id> --watch
 
 | Command | Description |
 |---------|-------------|
-| `its intune policies` | List device compliance policies. Surfaces the most common fields; pass --json for raw shape. |
+| `its intune policies` | List device compliance policies. |
 | `its intune policies get <id>` | Get compliance policy details. Pass the id (or any natural identifier) as the positional arg. |
 | `its intune policies configs` | List device configuration profiles. Configuration profiles applied to the device. |
 
 #### `its intune policies`
 
-List device compliance policies. Surfaces the most common fields; pass --json for raw shape.
+List device compliance policies.
 
 **Flags:**
 
@@ -681,13 +681,13 @@ its intune policies configs
 
 | Command | Description |
 |---------|-------------|
-| `its intune esp` | List Enrollment Status Page profiles. Surfaces the most common fields; pass --json for raw shape. |
+| `its intune esp` | List Enrollment Status Page profiles. |
 | `its intune esp get <id>` | Get ESP profile details and tracked apps. Pass the id (or any natural identifier) as the positional arg. |
 | `its intune esp update [id]` | Update ESP profile settings (timeout, tracked apps). PATCH semantics — only the supplied fields change. |
 
 #### `its intune esp`
 
-List Enrollment Status Page profiles. Surfaces the most common fields; pass --json for raw shape.
+List Enrollment Status Page profiles.
 
 **Examples:**
 
@@ -745,7 +745,7 @@ its intune esp update <profile-id> --timeout 120 --json --confirm
 
 | Command | Description |
 |---------|-------------|
-| `its intune autopilot` | List Autopilot deployment profiles. Surfaces the most common fields; pass --json for raw shape. |
+| `its intune autopilot` | List Autopilot deployment profiles. |
 | `its intune autopilot devices` | List Autopilot-registered devices. Returns devices for the resource. |
 | `its intune autopilot sync` | Trigger the Autopilot device sync (the portal's Sync button). Intune allows one manual sync per 10 minutes. Pass --status to read the last sync without triggering one, or --wait to poll until it completes or fails. |
 | `its intune autopilot tag <serial> [tag]` | Set group tag on an Autopilot device. Set or clear a tag value. |
@@ -754,7 +754,7 @@ its intune esp update <profile-id> --timeout 120 --json --confirm
 
 #### `its intune autopilot`
 
-List Autopilot deployment profiles. Surfaces the most common fields; pass --json for raw shape.
+List Autopilot deployment profiles.
 
 **Examples:**
 

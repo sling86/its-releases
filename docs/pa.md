@@ -61,12 +61,12 @@ Known limitation: some legacy/personal Power Automate flows are unfindable via t
 
 | Command | Description |
 |---------|-------------|
-| `its pa environments` | List Power Platform environments (admin). Surfaces the most common fields; pass --json for raw shape. |
+| `its pa environments` | List Power Platform environments (admin). |
 | `its pa environments get <environment_id>` | Show details for one environment. Pass the id (or any natural identifier) as the positional arg. |
 
 #### `its pa environments`
 
-List Power Platform environments (admin). Surfaces the most common fields; pass --json for raw shape.
+List Power Platform environments (admin).
 
 **Examples:**
 

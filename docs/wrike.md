@@ -65,7 +65,7 @@ its wrike setup --reset   # Re-run setup (overwrite config)
 
 | Command | Description |
 |---------|-------------|
-| `its wrike tickets` | List IT support tickets. Surfaces the most common fields; pass --json for raw shape. |
+| `its wrike tickets` | List IT support tickets. |
 | `its wrike tickets stats` | Ticket analytics — median resolve time, backlog, bus-factor risk by assignee |
 | `its wrike tickets active` | List active IT tickets — those not in a completed/cancelled state. |
 | `its wrike tickets mine` | List tickets assigned to you (--user-id, else WRIKE_USER_ID, else the signed-in Wrike contact) |
@@ -91,7 +91,7 @@ its wrike setup --reset   # Re-run setup (overwrite config)
 
 #### `its wrike tickets`
 
-List IT support tickets. Surfaces the most common fields; pass --json for raw shape.
+List IT support tickets.
 
 **Flags:**
 
@@ -498,7 +498,7 @@ its wrike tickets attach <task-id> ./screenshot.png --json --confirm
 
 | Command | Description |
 |---------|-------------|
-| `its wrike tasks <folder>` | List tasks in a folder or project (accepts name or ID). Surfaces the most common fields; pass --json for raw shape. |
+| `its wrike tasks <folder>` | List tasks in a folder or project (accepts name or ID). |
 | `its wrike tasks search <query>` | Search tasks across all of Wrike (use --folder or --space to scope, accepts names) |
 | `its wrike tasks get <idOrPermalink>` | Get full task details with comments. Pass the id (or any natural identifier) as the positional arg. |
 | `its wrike tasks create <folder>` | Create a new task in a folder or project (accepts name or ID) |
@@ -513,7 +513,7 @@ its wrike tickets attach <task-id> ./screenshot.png --json --confirm
 
 #### `its wrike tasks <folder>`
 
-List tasks in a folder or project (accepts name or ID). Surfaces the most common fields; pass --json for raw shape.
+List tasks in a folder or project (accepts name or ID).
 
 **Flags:**
 
@@ -789,14 +789,14 @@ its wrike projects tasks "Sprint 23"
 
 | Command | Description |
 |---------|-------------|
-| `its wrike contacts` | List all Wrike contacts. Surfaces the most common fields; pass --json for raw shape. |
+| `its wrike contacts` | List all Wrike contacts. |
 | `its wrike contacts search <query>` | Search contacts by name or email. Substring match across the most relevant fields; case-insensitive. |
 | `its wrike contacts find [query]` | Find contacts by name and/or email domain (for populating --assignee) |
 | `its wrike contacts get <user_id>` | Get a single contact by user ID. Pass the id (or any natural identifier) as the positional arg. |
 
 #### `its wrike contacts`
 
-List all Wrike contacts. Surfaces the most common fields; pass --json for raw shape.
+List all Wrike contacts.
 
 **Flags:**
 
@@ -857,7 +857,7 @@ its wrike contacts get <user-id>
 
 | Command | Description |
 |---------|-------------|
-| `its wrike groups` | List Wrike user groups with member counts. Surfaces the most common fields; pass --json for raw shape. |
+| `its wrike groups` | List Wrike user groups with member counts. |
 | `its wrike groups members <group>` | List the members of one Wrike group. Pass the group ID or title as the positional arg. |
 | `its wrike groups for <contact>` | Every Wrike group one person belongs to — their group footprint. Accepts a contact ID, any of their emails, or their name. |
 | `its wrike groups add-member <group> <contact>` | Add a person to a Wrike group. Needs --confirm. |
@@ -865,7 +865,7 @@ its wrike contacts get <user-id>
 
 #### `its wrike groups`
 
-List Wrike user groups with member counts. Surfaces the most common fields; pass --json for raw shape.
+List Wrike user groups with member counts.
 
 ```bash
 its wrike groups
@@ -1070,11 +1070,11 @@ its wrike forms get 'Design Work Request Form'
 
 | Command | Description |
 |---------|-------------|
-| `its wrike spaces` | List all Wrike spaces. Surfaces the most common fields; pass --json for raw shape. |
+| `its wrike spaces` | List all Wrike spaces. |
 
 #### `its wrike spaces`
 
-List all Wrike spaces. Surfaces the most common fields; pass --json for raw shape.
+List all Wrike spaces.
 
 **Examples:**
 
@@ -1122,11 +1122,11 @@ its wrike folders "IT Operations" --watch
 
 | Command | Description |
 |---------|-------------|
-| `its wrike workflows` | List all workflows with statuses. Surfaces the most common fields; pass --json for raw shape. |
+| `its wrike workflows` | List all workflows with statuses. |
 
 #### `its wrike workflows`
 
-List all workflows with statuses. Surfaces the most common fields; pass --json for raw shape.
+List all workflows with statuses.
 
 **Examples:**
 
@@ -1145,11 +1145,11 @@ its wrike workflows --watch
 
 | Command | Description |
 |---------|-------------|
-| `its wrike custom-fields` | List custom field definitions. Surfaces the most common fields; pass --json for raw shape. |
+| `its wrike custom-fields` | List custom field definitions. |
 
 #### `its wrike custom-fields`
 
-List custom field definitions. Surfaces the most common fields; pass --json for raw shape.
+List custom field definitions.
 
 **Flags:**
 
@@ -1174,11 +1174,11 @@ its wrike custom-fields --watch
 
 | Command | Description |
 |---------|-------------|
-| `its wrike item-types` | List custom item types (request types). Surfaces the most common fields; pass --json for raw shape. |
+| `its wrike item-types` | List custom item types (request types). |
 
 #### `its wrike item-types`
 
-List custom item types (request types). Surfaces the most common fields; pass --json for raw shape.
+List custom item types (request types).
 
 **Examples:**
 
@@ -1277,11 +1277,11 @@ its wrike leavers get <idOrPermalink>
 
 | Command | Description |
 |---------|-------------|
-| `its wrike dashboard` | Overview of IT tickets by status. Surfaces the most common fields; pass --json for raw shape. |
+| `its wrike dashboard` | Overview of IT tickets by status. |
 
 #### `its wrike dashboard`
 
-Overview of IT tickets by status. Surfaces the most common fields; pass --json for raw shape.
+Overview of IT tickets by status.
 
 **Examples:**
 

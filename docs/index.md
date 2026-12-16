@@ -1800,6 +1800,7 @@ src/
 │   │   ├── prompt.ts
 │   │   ├── types.ts
 │   │   └── wizard.ts
+│   ├── agent-help.ts
 │   ├── args.ts
 │   ├── atomic-write.ts
 │   ├── audit.ts
@@ -1821,6 +1822,7 @@ src/
 │   ├── filter.ts
 │   ├── global-commands.ts
 │   ├── graph-passthrough.ts
+│   ├── help-json.ts
 │   ├── help.ts
 │   ├── http.ts
 │   ├── keychain.ts
@@ -1839,6 +1841,7 @@ src/
 │   ├── secrets.ts
 │   ├── session.ts
 │   ├── shell-dry-run.ts
+│   ├── skill-reference.ts
 │   ├── time.ts
 │   ├── totp.ts
 │   ├── trusted-certs.ts

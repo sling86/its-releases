@@ -15,6 +15,32 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.40.0] - 2026-12-16
+
+### Added
+
+- **Help for AI agents.** `its` and `its --help` open with a "For AI agents" block: `docs search`, `docs show`, `--skill [provider]` and `--help --ai`.
+- **`--ai` / `--json` on help.** `its --ai`, `its <provider> --ai` and `its <provider> <resource> [action] --help --ai` return JSON instead of coloured text. `its <global command> --help --ai` too.
+- **`its --skill <provider>`** prints that provider's full reference (also `index`, `global`), embedded in the binary.
+- **`its docs show --ai`** now includes the structured command (args, flags, examples) as well as the text.
+- Examples for the 44 `bc`, `outlook` and `exo` commands that had none.
+
+### Changed
+
+- **`--help` on an action shows that action**, not the whole resource: `its entra users disable --help`.
+- **Piped help has no colour codes.** Colour only when stdout is a terminal.
+- **`its docs search` ranks better:** only real word endings are trimmed ("serial" no longer becomes "seri" and matches `<userId>`), placeholders are ignored, whole-word description matches count more, flags are searched, a short synonym list ("reset" → set, "pc" → device/agent), and two words that spell a hyphenated name ("reset password" → `set-password`) score high. Tested against 20 real queries.
+- `SKILL.md` gains a "Finding the right command" section; generated reference pages point at `docs show --ai` / `docs search --ai`.
+- `its docs serve` is listed in the banner's interactive box; long provider aliases (`attendance`) no longer run into their description.
+- Removed the boilerplate "Surfaces the most common fields; pass --json for raw shape." from 84 descriptions, and similar filler from a few more.
+- Help examples are shown once when the examples bank repeats an inline one.
+- `docs search` / `docs show` now find `docs serve` and `docs open` (only the browser UI hides them), and queries can carry punctuation ("who's logged in on this pc?").
+- `its <provider> <unknown resource> --help` exits 1 with a pointer to `docs search`, instead of empty help and exit 0.
+- `its <provider> setup --help --ai` returns JSON.
+- `its <provider> <resource> list --help` shows just `list` when `list` is typed.
+- More search fixes: synonyms match plural words ("devices" → agents), and disk queries reach `rmm diagnostics`.
+- The new bc/outlook/exo examples live on the command definitions, not the examples bank; a test keeps all three providers covered.
+
 ## [0.39.4] - 2026-12-14
 
 ### Security

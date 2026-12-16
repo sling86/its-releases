@@ -71,7 +71,7 @@ Live terminal access additionally needs `its rmm terminal login` with a local Ta
 
 | Command | Description |
 |---------|-------------|
-| `its rmm agents` | List all RMM agents with status, hostname, OS, site. Surfaces the most common fields; pass --json for raw shape. |
+| `its rmm agents` | List all RMM agents with status, hostname, OS, site. |
 | `its rmm agents stale` | List agents overdue for 7+ days (stale/abandoned). Sorted oldest-first so the worst cases surface first. Use --days to tune the threshold. |
 | `its rmm agents search <query>` | Fuzzy substring match across hostname, client, site, and logged-in username. Case-insensitive — useful when you only know part of a name. |
 | `its rmm agents get <agent>` | Full agent detail — hardware, serial, user, MAC addresses from Windows network inventory (including virtual adapters), OS, last-seen, public IP, disks, version, maintenance state. MACs require detail; the list endpoint does not include network inventory. Accepts hostname, username, or agent UUID. |
@@ -91,7 +91,7 @@ Live terminal access additionally needs `its rmm terminal login` with a local Ta
 
 #### `its rmm agents`
 
-List all RMM agents with status, hostname, OS, site. Surfaces the most common fields; pass --json for raw shape.
+List all RMM agents with status, hostname, OS, site.
 
 **Flags:**
 

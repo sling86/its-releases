@@ -392,13 +392,13 @@ its hr query "Attendance Export"
 
 | Command | Description |
 |---------|-------------|
-| `its hr employees` | List all employees. Surfaces the most common fields; pass --json for raw shape. |
+| `its hr employees` | List all employees. |
 | `its hr employees search <query>` | Search employees by name/email/role/department/location. Substring match across the most relevant fields; case-insensitive. |
 | `its hr employees get <email>` | Get employee details by email (client-side filter). Match is exact on email address — not a fuzzy/name lookup. |
 
 #### `its hr employees`
 
-List all employees. Surfaces the most common fields; pass --json for raw shape.
+List all employees.
 
 **Flags:**
 
@@ -449,12 +449,12 @@ its hr employees get <employee-id>
 
 | Command | Description |
 |---------|-------------|
-| `its hr starters` | Upcoming starters — employees with StartDate in the future. Surfaces the most common fields; pass --json for raw shape. |
+| `its hr starters` | Upcoming starters — employees with StartDate in the future. |
 | `its hr starters recent` | Recent starters — employees with StartDate in the past window |
 
 #### `its hr starters`
 
-Upcoming starters — employees with StartDate in the future. Surfaces the most common fields; pass --json for raw shape.
+Upcoming starters — employees with StartDate in the future.
 
 **Flags:**
 

@@ -62,12 +62,12 @@ In addition to the Entra app permissions, Business Central requires the app regi
 
 | Command | Description |
 |---------|-------------|
-| `its bc companies` | List all BC companies visible to the service principal. Surfaces the most common fields; pass --json for raw shape. |
+| `its bc companies` | List all BC companies visible to the service principal. |
 | `its bc companies get <nameOrId>` | Resolve a company by name/id/partial match. Pass the id (or any natural identifier) as the positional arg. |
 
 #### `its bc companies`
 
-List all BC companies visible to the service principal. Surfaces the most common fields; pass --json for raw shape.
+List all BC companies visible to the service principal.
 
 **Flags:**
 
@@ -117,6 +117,8 @@ its bc companies get "Head Office"
 
 List all BC environments (Production/Sandbox) on the tenant.
 
+**Examples:**
+
 ```bash
 its bc environments
 ```
@@ -158,8 +160,10 @@ its bc environments delete Sandbox-Test --confirm
 
 Operations on an environment (copy, create, delete, update) with status — how to follow a copy.
 
+**Examples:**
+
 ```bash
-its bc environments operations <name>
+its bc environments operations Sandbox
 ```
 
 ---
@@ -183,8 +187,13 @@ List entity sets exposed by the BC API (OData service document). Tenant-level, s
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 | `--api` | `` | Custom API route <publisher>/<group>/<version> (default: standard v2.0 API) | — |
 
+**Examples:**
+
 ```bash
 its bc entities
+
+# Listing an entity is not proof you can read it.
+its bc entities --api contoso/sales/v2.0
 ```
 
 ---
@@ -409,8 +418,12 @@ Business Central users: user name, state, contact email. Automation API — if i
 | `--company` | `` | Company (name or id) whose API endpoint to use | — |
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 
+**Examples:**
+
 ```bash
 its bc users
+
+its bc users --env Sandbox
 ```
 
 #### `its bc users get <user>`
@@ -424,8 +437,11 @@ One BC user and every permission set they hold (with the company each applies to
 | `--company` | `` | Company (name or id) whose API endpoint to use | — |
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 
+**Examples:**
+
 ```bash
-its bc users get <user>
+# Shows every permission set and the company it applies to.
+its bc users get JSMITH --env Production
 ```
 
 #### `its bc users permission-sets`
@@ -439,15 +455,20 @@ Every permission set that can be assigned (system and extension-supplied).
 | `--company` | `` | Company (name or id) whose API endpoint to use | — |
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 
+**Examples:**
+
 ```bash
-its bc users permission-sets
+its bc users permission-sets --env Production
 ```
 
 #### `its bc users create`
 
 Not possible — explains why. The BC Automation API has no user create (only GET and PATCH state/expiryDate), and a user's default company or profile is not on that entity. BC users come from Entra: license the person in Entra, then use the BC Users page (Update Users from Microsoft 365) and `its bc users add-permission`.
 
+**Examples:**
+
 ```bash
+# Explains why the API cannot create users and what to do instead.
 its bc users create
 ```
 
@@ -523,8 +544,12 @@ User Setup: posting date limits, approval and time sheet admin, responsibility c
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 | `--top` | `` | Max rows (default 50) | 50 |
 
+**Examples:**
+
 ```bash
-its bc users user-setup [user]
+its bc users user-setup JSMITH
+
+its bc users user-setup
 ```
 
 #### `its bc users warehouse-employees [user]`
@@ -539,8 +564,10 @@ Which locations a user works at as a warehouse employee, and their default. Read
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 | `--top` | `` | Max rows (default 50) | 50 |
 
+**Examples:**
+
 ```bash
-its bc users warehouse-employees [user]
+its bc users warehouse-employees JSMITH
 ```
 
 ---
@@ -570,8 +597,10 @@ Apps installed on an environment, with appId, state and whether they can be unin
 |------|-------|-------------|---------|
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 
+**Examples:**
+
 ```bash
-its bc apps
+its bc apps --env Production
 ```
 
 #### `its bc apps updates`
@@ -584,8 +613,10 @@ Newer versions available for installed global apps, with anything that must be i
 |------|-------|-------------|---------|
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 
+**Examples:**
+
 ```bash
-its bc apps updates
+its bc apps updates --env Production
 ```
 
 #### `its bc apps upload <file>`
@@ -619,8 +650,10 @@ Per-tenant extension installs and updates that are scheduled but haven't run yet
 |------|-------|-------------|---------|
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 
+**Examples:**
+
 ```bash
-its bc apps scheduled
+its bc apps scheduled --env Production
 ```
 
 #### `its bc apps operations <appId>`
@@ -633,8 +666,10 @@ Install, update and uninstall operations for one app, with status and any error 
 |------|-------|-------------|---------|
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 
+**Examples:**
+
 ```bash
-its bc apps operations <appId>
+its bc apps operations 63ca2fa4-4f03-4f2b-a480-172fef340d3f --env Sandbox
 ```
 
 #### `its bc apps install <appId>`
@@ -748,8 +783,10 @@ Warehouse bins. Reads THF/platformSync/v2.0 (bins).
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 | `--top` | `` | Max rows (default 50) | 50 |
 
+**Examples:**
+
 ```bash
-its bc warehouse bins
+its bc warehouse bins --location MAIN --top 100
 ```
 
 #### `its bc warehouse bin-contents`
@@ -768,8 +805,12 @@ Which items each bin is set up for, and whether movement is blocked. This route 
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 | `--top` | `` | Max rows (default 50) | 50 |
 
+**Examples:**
+
 ```bash
-its bc warehouse bin-contents
+its bc warehouse bin-contents --item 1000 --location MAIN
+
+its bc warehouse bin-contents --blocked --location MAIN
 ```
 
 #### `its bc warehouse picks`
@@ -786,8 +827,10 @@ Warehouse pick lines (Take and Place). Reads THF/mcp/v2.0 (warehouseActivityLine
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 | `--top` | `` | Max rows (default 50) | 50 |
 
+**Examples:**
+
 ```bash
-its bc warehouse picks
+its bc warehouse picks --status open --location MAIN
 ```
 
 #### `its bc warehouse entries`
@@ -805,8 +848,10 @@ Registered warehouse entries (movements), oldest first (BC cannot sort this rout
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 | `--top` | `` | Max rows (default 50) | 50 |
 
+**Examples:**
+
 ```bash
-its bc warehouse entries
+its bc warehouse entries --item 1000 --from 2026-12-01
 ```
 
 #### `its bc warehouse reservations`
@@ -824,8 +869,10 @@ Reservation entries, oldest first (BC cannot sort this route). --source-doc matc
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 | `--top` | `` | Max rows (default 50) | 50 |
 
+**Examples:**
+
 ```bash
-its bc warehouse reservations
+its bc warehouse reservations --source-doc SO-10234
 ```
 
 ---
@@ -853,8 +900,12 @@ Job queue entries, most recently changed first. Reads standard v2.0 (jobQueueEnt
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 | `--top` | `` | Max rows (default 50) | 50 |
 
+**Examples:**
+
 ```bash
-its bc jobqueue
+its bc jobqueue --status error
+
+its bc jobqueue --top 50
 ```
 
 #### `its bc jobqueue errors`
@@ -870,8 +921,12 @@ Failed job queue runs with the error text, newest first. Default window is the l
 | `--env` | `` | BC environment name (default: BC_ENVIRONMENT) | — |
 | `--top` | `` | Max rows (default 50) | 50 |
 
+**Examples:**
+
 ```bash
 its bc jobqueue errors
+
+its bc jobqueue errors --since -7d
 ```
 
 #### `its bc jobqueue restart <id>`

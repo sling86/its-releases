@@ -57,13 +57,13 @@ Requires the Azure CLI (`az`) to be installed and logged in. No environment vari
 
 | Command | Description |
 |---------|-------------|
-| `its az account` | List all Azure subscriptions. Surfaces the most common fields; pass --json for raw shape. |
+| `its az account` | List all Azure subscriptions. |
 | `its az account get` | Show current active subscription. Pass the id (or any natural identifier) as the positional arg. |
 | `its az account set <subscription>` | Switch active subscription. Single-value write; idempotent on no-op. |
 
 #### `its az account`
 
-List all Azure subscriptions. Surfaces the most common fields; pass --json for raw shape.
+List all Azure subscriptions.
 
 **Examples:**
 
@@ -104,11 +104,11 @@ its az account set <sub-id> --confirm
 
 | Command | Description |
 |---------|-------------|
-| `its az groups` | List resource groups. Surfaces the most common fields; pass --json for raw shape. |
+| `its az groups` | List resource groups. |
 
 #### `its az groups`
 
-List resource groups. Surfaces the most common fields; pass --json for raw shape.
+List resource groups.
 
 **Flags:**
 
@@ -133,12 +133,12 @@ its az groups --watch
 
 | Command | Description |
 |---------|-------------|
-| `its az resources` | List Azure resources. Surfaces the most common fields; pass --json for raw shape. |
+| `its az resources` | List Azure resources. |
 | `its az resources get <id>` | Show resource detail by ID. Requires the full Azure resource ID (/subscriptions/.../resourceGroups/.../providers/...) as the positional arg — copy it from `az resources` output. |
 
 #### `its az resources`
 
-List Azure resources. Surfaces the most common fields; pass --json for raw shape.
+List Azure resources.
 
 **Flags:**
 
@@ -177,7 +177,7 @@ its az resources get /subscriptions/<sub>/resourceGroups/<rg>/...
 
 | Command | Description |
 |---------|-------------|
-| `its az vm` | List virtual machines with power state. Surfaces the most common fields; pass --json for raw shape. |
+| `its az vm` | List virtual machines with power state. |
 | `its az vm get <name>` | Show VM detail. Pass the id (or any natural identifier) as the positional arg. |
 | `its az vm start <name>` | Start a VM. Start the resource. Idempotent. |
 | `its az vm stop <name>` | Stop a VM (still billed — use deallocate to stop billing). Stop the resource. Use --confirm if the action is destructive. |
@@ -186,7 +186,7 @@ its az resources get /subscriptions/<sub>/resourceGroups/<rg>/...
 
 #### `its az vm`
 
-List virtual machines with power state. Surfaces the most common fields; pass --json for raw shape.
+List virtual machines with power state.
 
 **Flags:**
 
@@ -312,11 +312,11 @@ its az vm deallocate my-vm --rg my-rg
 
 | Command | Description |
 |---------|-------------|
-| `its az storage` | List storage accounts. Surfaces the most common fields; pass --json for raw shape. |
+| `its az storage` | List storage accounts. |
 
 #### `its az storage`
 
-List storage accounts. Surfaces the most common fields; pass --json for raw shape.
+List storage accounts.
 
 **Flags:**
 
@@ -342,12 +342,12 @@ its az storage --watch
 
 | Command | Description |
 |---------|-------------|
-| `its az keyvault` | List Key Vaults. Surfaces the most common fields; pass --json for raw shape. |
+| `its az keyvault` | List Key Vaults. |
 | `its az keyvault secrets <vault>` | List secret names in a Key Vault. List vault secret names (values aren't returned by default). |
 
 #### `its az keyvault`
 
-List Key Vaults. Surfaces the most common fields; pass --json for raw shape.
+List Key Vaults.
 
 **Flags:**
 
@@ -383,12 +383,12 @@ its az keyvault secrets my-kv
 
 | Command | Description |
 |---------|-------------|
-| `its az nsg` | List network security groups. Surfaces the most common fields; pass --json for raw shape. |
+| `its az nsg` | List network security groups. |
 | `its az nsg get <name>` | Show NSG detail with security rules. Pass the id (or any natural identifier) as the positional arg. |
 
 #### `its az nsg`
 
-List network security groups. Surfaces the most common fields; pass --json for raw shape.
+List network security groups.
 
 **Flags:**
 
@@ -430,12 +430,12 @@ its az nsg get my-nsg --rg my-rg
 
 | Command | Description |
 |---------|-------------|
-| `its az vnet` | List virtual networks. Surfaces the most common fields; pass --json for raw shape. |
+| `its az vnet` | List virtual networks. |
 | `its az vnet get <name>` | Show VNet detail with subnets. Pass the id (or any natural identifier) as the positional arg. |
 
 #### `its az vnet`
 
-List virtual networks. Surfaces the most common fields; pass --json for raw shape.
+List virtual networks.
 
 **Flags:**
 
@@ -477,13 +477,13 @@ its az vnet get my-vnet --rg my-rg
 
 | Command | Description |
 |---------|-------------|
-| `its az webapp` | List web apps. Surfaces the most common fields; pass --json for raw shape. |
+| `its az webapp` | List App Service web apps: name, resource group, state, default host name and kind. |
 | `its az webapp get <name>` | Show web app detail. Pass the id (or any natural identifier) as the positional arg. |
 | `its az webapp restart <name>` | Restart a web app. Stop + start in one call. |
 
 #### `its az webapp`
 
-List web apps. Surfaces the most common fields; pass --json for raw shape.
+List App Service web apps: name, resource group, state, default host name and kind.
 
 **Flags:**
 
@@ -575,11 +575,11 @@ its az cost summary --watch
 
 | Command | Description |
 |---------|-------------|
-| `its az advisor` | List Azure Advisor recommendations — surfaces cost, security, reliability and performance waste. Pass --json for raw shape. |
+| `its az advisor` | List Azure Advisor recommendations — surfaces cost, security, reliability and performance waste. |
 
 #### `its az advisor`
 
-List Azure Advisor recommendations — surfaces cost, security, reliability and performance waste. Pass --json for raw shape.
+List Azure Advisor recommendations — surfaces cost, security, reliability and performance waste.
 
 **Flags:**
 

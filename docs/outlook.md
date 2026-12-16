@@ -127,8 +127,13 @@ Get a single message including body, recipients, and flags.
 | `--no-body` | `` | Skip the body content (faster, smaller output) | — |
 | `--user` | `` | Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me. | — |
 
+**Examples:**
+
 ```bash
-its outlook mail get <message_id>
+# Message ids come from `its outlook mail list --ai`.
+its outlook mail get AAMkAGI2...
+
+its outlook mail get AAMkAGI2... --no-body
 ```
 
 #### `its outlook mail export <message_id>`
@@ -161,8 +166,11 @@ Show a message's internet headers + parsed antispam verdict (SCL/SFV/CAT/BCL + s
 | `--all` | `` | Show every raw internet header, not just the antispam summary | — |
 | `--user` | `` | Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me. | — |
 
+**Examples:**
+
 ```bash
-its outlook mail headers <message_id>
+# SPF / DKIM / DMARC and the SCL score, parsed.
+its outlook mail headers AAMkAGI2...
 ```
 
 #### `its outlook mail search <query>`
@@ -199,8 +207,11 @@ List every message in the same conversation (entire thread).
 | `--top` | `` | Max messages (0 = the whole thread) | 0 |
 | `--user` | `` | Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me. | — |
 
+**Examples:**
+
 ```bash
-its outlook mail thread <conversation_id>
+# Conversation ids come from `mail get --ai`.
+its outlook mail thread AAQkAGI2...
 ```
 
 #### `its outlook mail move <message_id> <folder_id>`
@@ -558,8 +569,12 @@ List draft messages (convenience for `mail list --folder drafts`).
 | `--skip` | `` | Skip first N (pagination) | 0 |
 | `--user` | `` | Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me. | — |
 
+**Examples:**
+
 ```bash
 its outlook drafts
+
+its outlook drafts --user shared@example.com
 ```
 
 #### `its outlook drafts delete <id>`
@@ -604,8 +619,12 @@ List mail folders with counts (totalItemCount, unreadItemCount). Graph returns t
 | `--all` | `` | Walk the whole hierarchy, not just the root level | — |
 | `--user` | `` | Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me. | — |
 
+**Examples:**
+
 ```bash
 its outlook folders
+
+its outlook folders --all
 ```
 
 #### `its outlook folders get <folder_id>`
@@ -618,8 +637,10 @@ Get a single mail folder by ID or well-known name (inbox, sentitems, drafts, del
 |------|-------|-------------|---------|
 | `--user` | `` | Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me. | — |
 
+**Examples:**
+
 ```bash
-its outlook folders get <folder_id>
+its outlook folders get inbox
 ```
 
 #### `its outlook folders create <name>`
@@ -699,8 +720,10 @@ List attachments on a message.
 |------|-------|-------------|---------|
 | `--user` | `` | Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me. | — |
 
+**Examples:**
+
 ```bash
-its outlook attachments <message_id>
+its outlook attachments AAMkAGI2...
 ```
 
 #### `its outlook attachments extract <message_id> [attachment_id]`
@@ -832,8 +855,10 @@ Get a single calendar event by ID.
 |------|-------|-------------|---------|
 | `--user` | `` | Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me. | — |
 
+**Examples:**
+
 ```bash
-its outlook events get <event_id>
+its outlook events get AAMkAGI2...
 ```
 
 #### `its outlook events create`
@@ -975,8 +1000,12 @@ Get full mailbox settings (time zone, locale, working hours, auto-reply state).
 |------|-------|-------------|---------|
 | `--user` | `` | Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me. | — |
 
+**Examples:**
+
 ```bash
 its outlook settings get
+
+its outlook settings get --user jane.smith@example.com
 ```
 
 ---
@@ -1000,8 +1029,10 @@ Get current automatic reply (out-of-office) settings.
 |------|-------|-------------|---------|
 | `--user` | `` | Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me. | — |
 
+**Examples:**
+
 ```bash
-its outlook autoreply get
+its outlook autoreply get --user jane.smith@example.com
 ```
 
 #### `its outlook autoreply set`
@@ -1051,6 +1082,8 @@ List master categories (named colour labels available for `mail categorise`).
 | Flag | Alias | Description | Default |
 |------|-------|-------------|---------|
 | `--user` | `` | Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me. | — |
+
+**Examples:**
 
 ```bash
 its outlook categories
@@ -1130,8 +1163,12 @@ List inbox message rules.
 |------|-------|-------------|---------|
 | `--user` | `` | Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me. | — |
 
+**Examples:**
+
 ```bash
 its outlook rules
+
+its outlook rules --user jane.smith@example.com
 ```
 
 #### `its outlook rules create`
@@ -1196,8 +1233,10 @@ Search the /people graph for matching contacts and frequent collaborators.
 | `--top` | `` | Max results (default 10, max 25) | 10 |
 | `--user` | `` | Override mailbox UPN (app-only auth). Default: OUTLOOK_DEFAULT_USER or /me. | — |
 
+**Examples:**
+
 ```bash
-its outlook contacts search <query>
+its outlook contacts search "jane" --top 5
 ```
 
 ---

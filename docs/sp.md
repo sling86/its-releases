@@ -67,7 +67,7 @@ SharePoint can use dedicated credentials (`SP_CLIENT_ID`/`SP_CLIENT_SECRET`) or 
 
 | Command | Description |
 |---------|-------------|
-| `its sp sites` | List all SharePoint sites. Surfaces the most common fields; pass --json for raw shape. |
+| `its sp sites` | List all SharePoint sites. |
 | `its sp sites get <siteId>` | Get site details by ID. Pass the id (or any natural identifier) as the positional arg. |
 | `its sp sites search <query>` | Search sites by name. Substring match across the most relevant fields; case-insensitive. |
 | `its sp sites root` | Get the root site. Returns the document library root. |
@@ -77,7 +77,7 @@ SharePoint can use dedicated credentials (`SP_CLIENT_ID`/`SP_CLIENT_SECRET`) or 
 
 #### `its sp sites`
 
-List all SharePoint sites. Surfaces the most common fields; pass --json for raw shape.
+List all SharePoint sites.
 
 **Flags:**
 
@@ -161,7 +161,7 @@ its sp sites storage [siteId]
 
 | Command | Description |
 |---------|-------------|
-| `its sp drives <siteId>` | List document libraries on a site. Surfaces the most common fields; pass --json for raw shape. |
+| `its sp drives <siteId>` | List document libraries on a site. |
 | `its sp drives root <siteId>` | List files at document library root. Returns the document library root. |
 | `its sp drives folder <siteId>` | List folder contents. Returns the contents of a folder by path. |
 | `its sp drives get <siteId>` | Get file or folder details. Pass the id (or any natural identifier) as the positional arg. |
@@ -169,7 +169,7 @@ its sp sites storage [siteId]
 
 #### `its sp drives <siteId>`
 
-List document libraries on a site. Surfaces the most common fields; pass --json for raw shape.
+List document libraries on a site.
 
 **Examples:**
 
@@ -256,7 +256,7 @@ its sp drives recent <siteId>
 
 | Command | Description |
 |---------|-------------|
-| `its sp lists <siteId>` | List all lists on a site. Surfaces the most common fields; pass --json for raw shape. |
+| `its sp lists <siteId>` | List all lists on a site. |
 | `its sp lists get <siteId>` | Get list details. Pass the id (or any natural identifier) as the positional arg. |
 | `its sp lists columns <siteId>` | Get column definitions for a list. Returns column definitions for a list. |
 | `its sp lists items <siteId>` | List items from a list. Returns rows of a list, with column values. |
@@ -266,7 +266,7 @@ its sp drives recent <siteId>
 
 #### `its sp lists <siteId>`
 
-List all lists on a site. Surfaces the most common fields; pass --json for raw shape.
+List all lists on a site.
 
 **Flags:**
 
@@ -796,7 +796,7 @@ its sp search "quarterly report" --watch
 |---------|-------------|
 | `its sp permissions find-group <groupId>` | Reverse-lookup: which sites grant an Entra group access, directly or nested inside a site's Owners/Members group. Run this before retiring a security group. Reports sites it could not read rather than counting them as clear — absence of hits only proves the group is unused if every site was readable. |
 | `its sp permissions roles [site]` | Who holds which permission level on each site's root web — users, Entra groups and SharePoint groups, with Full Control / Edit / Read etc. One site, or every team site when none is given. Reports sites it could not read. SharePoint groups are shown as themselves; use `find-group` to see an Entra group nested inside one. |
-| `its sp permissions <siteId>` | List app-level site permissions. Surfaces the most common fields; pass --json for raw shape. |
+| `its sp permissions <siteId>` | List app-level site permissions. |
 | `its sp permissions item <siteId>` | List sharing permissions on a file or folder. Single record detail. |
 | `its sp permissions share <siteId>` | Create a sharing link. Creates a sharing link / direct grant. |
 | `its sp permissions links <siteId>` | Every sharing link on a site's document libraries — who it's for (anyone / organisation / named people), view or edit, expiry, password. Scans every library for items with their own permissions (a link breaks inheritance), then reads only those. --max-items caps the scan, with a warning. Link URLs are credentials and stay redacted unless --include-secrets. |
@@ -855,7 +855,7 @@ its sp permissions roles --principal jane.smith
 
 #### `its sp permissions <siteId>`
 
-List app-level site permissions. Surfaces the most common fields; pass --json for raw shape.
+List app-level site permissions.
 
 **Examples:**
 
@@ -1282,14 +1282,14 @@ its sp onenote page <page_id>
 
 | Command | Description |
 |---------|-------------|
-| `its sp pages <siteId>` | List modern pages on a site. Surfaces the most common fields; pass --json for raw shape. |
+| `its sp pages <siteId>` | List modern pages on a site. |
 | `its sp pages get <siteId>` | Get page details. Pass the id (or any natural identifier) as the positional arg. |
 | `its sp pages create <site>` | Create a modern page (draft, not published). With --text it holds one text web part (plain text: blank line = new paragraph, # heading). Without --confirm, shows the request body and changes nothing. Reads the page back. Publish it with `pages publish`. |
 | `its sp pages publish <site> <page>` | Publish a page, by id or file name. Without --confirm, names the page and changes nothing. Reads the state back. |
 
 #### `its sp pages <siteId>`
 
-List modern pages on a site. Surfaces the most common fields; pass --json for raw shape.
+List modern pages on a site.
 
 **Examples:**
 
@@ -1362,11 +1362,11 @@ its sp pages publish https://example.sharepoint.com/sites/IT it-help.aspx --conf
 
 | Command | Description |
 |---------|-------------|
-| `its sp dashboard` | Comprehensive SharePoint overview. Surfaces the most common fields; pass --json for raw shape. |
+| `its sp dashboard` | Comprehensive SharePoint overview. |
 
 #### `its sp dashboard`
 
-Comprehensive SharePoint overview. Surfaces the most common fields; pass --json for raw shape.
+Comprehensive SharePoint overview.
 
 **Examples:**
 

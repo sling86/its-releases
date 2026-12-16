@@ -614,7 +614,7 @@ its entra users reinstate jane.smith@example.com --from-audit-minutes 120 --conf
 
 | Command | Description |
 |---------|-------------|
-| `its entra groups` | List Entra ID groups. Surfaces the most common fields; pass --json for raw shape. Use --dynamic to narrow to dynamic-membership groups via server-side $filter (auto-fetches all pages). |
+| `its entra groups` | List Entra ID groups. Use --dynamic to narrow to dynamic-membership groups via server-side $filter (auto-fetches all pages). |
 | `its entra groups search <query>` | Search groups by name. Substring match across the most relevant fields; case-insensitive. |
 | `its entra groups get <group_id>` | Get group details. Pass the id (or any natural identifier) as the positional arg. |
 | `its entra groups members <group_id>` | List members of a group. Pass --include-sps (or --all) to also surface service principals, nested groups, and devices — useful for groups like 'Fabric Admin API Service Principals' that the user-only view shows as empty. |
@@ -630,7 +630,7 @@ its entra users reinstate jane.smith@example.com --from-audit-minutes 120 --conf
 
 #### `its entra groups`
 
-List Entra ID groups. Surfaces the most common fields; pass --json for raw shape. Use --dynamic to narrow to dynamic-membership groups via server-side $filter (auto-fetches all pages).
+List Entra ID groups. Use --dynamic to narrow to dynamic-membership groups via server-side $filter (auto-fetches all pages).
 
 **Flags:**
 
@@ -1013,7 +1013,7 @@ its entra licences waste
 
 | Command | Description |
 |---------|-------------|
-| `its entra roles` | List activated directory roles. Surfaces the most common fields; pass --json for raw shape. |
+| `its entra roles` | List activated directory roles. |
 | `its entra roles members <role>` | List members of a directory role. Returns direct members; nested groups aren't expanded. |
 | `its entra roles assign <user>` | Assign a directory role to a user, permanently (always on). For a role they switch on when needed, use `its entra pim assign`. The user can be a UPN, email or ID; the role a display name or ID. --dry-run shows the resolved IDs. |
 | `its entra roles remove <user>` | Remove a directory role from a user (requires --confirm, or --dry-run to preview with resolved IDs). The user can be a UPN, email or ID; the role a display name or ID. Permanent. |
@@ -1021,7 +1021,7 @@ its entra licences waste
 
 #### `its entra roles`
 
-List activated directory roles. Surfaces the most common fields; pass --json for raw shape.
+List activated directory roles.
 
 **Examples:**
 
@@ -1104,14 +1104,14 @@ its entra roles assignments
 
 | Command | Description |
 |---------|-------------|
-| `its entra signin` | List recent sign-in logs. Surfaces the most common fields; pass --json for raw shape. |
+| `its entra signin` | List recent sign-in logs. |
 | `its entra signin summary <user_id>` | Sign-in summary for a user (last sign-in timestamps). Quick one-screen view — designed for dashboards / `--watch`. |
 | `its entra signin explain <id>` | Decode a single sign-in event: error code, failureReason, and the CA policies that fired (appliedConditionalAccessPolicies). Pass the sign-in ID from `signin list`. |
 | `its entra signin suspicious` | List sign-ins with risk indicators. Bounded by --since; defaults to last 24h. |
 
 #### `its entra signin`
 
-List recent sign-in logs. Surfaces the most common fields; pass --json for raw shape.
+List recent sign-in logs.
 
 **Flags:**
 
@@ -1258,7 +1258,7 @@ its entra tap revoke jane.smith@example.com <method-id>
 
 | Command | Description |
 |---------|-------------|
-| `its entra ca` | List all Conditional Access policies. Surfaces the most common fields; pass --json for raw shape. |
+| `its entra ca` | List all Conditional Access policies. |
 | `its entra ca enabled` | List only enabled CA policies. Filters by `state eq 'enabled'`. |
 | `its entra ca get <id_or_name>` | Show full CA policy JSON by id or displayName. Pass the id (or any natural identifier) as the positional arg. |
 | `its entra ca patch <id_or_name>` | Patch a CA policy (state or full JSON body). PATCH semantics — only the supplied fields change. |
@@ -1275,7 +1275,7 @@ its entra tap revoke jane.smith@example.com <method-id>
 
 #### `its entra ca`
 
-List all Conditional Access policies. Surfaces the most common fields; pass --json for raw shape.
+List all Conditional Access policies.
 
 **Flags:**
 
@@ -2065,11 +2065,11 @@ its entra xtenant partner-set <partner-tenant-id> --trust-mfa on --json --confir
 
 | Command | Description |
 |---------|-------------|
-| `its entra audit` | List directory audit logs. Surfaces the most common fields; pass --json for raw shape. |
+| `its entra audit` | List directory audit logs. |
 
 #### `its entra audit`
 
-List directory audit logs. Surfaces the most common fields; pass --json for raw shape.
+List directory audit logs.
 
 **Flags:**
 
