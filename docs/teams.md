@@ -367,7 +367,7 @@ its teams meetings transcript <joinUrl> --format vtt --to-file meeting.vtt
 
 | Command | Description |
 |---------|-------------|
-| `its teams teams archive <team>` | Archive a team (by id or exact name): it goes read-only for members, nothing is deleted, and `unarchive` reverses it. --read-only-sharepoint also makes its SharePoint site read-only. Graph does this in the background, so this waits (up to --timeout) and reads `isArchived` back. Without --confirm it only previews. Needs delegated TeamSettings.ReadWrite.All. |
+| `its teams teams archive <team>` | Archive a team (by id or exact name): it goes read-only for members, nothing is deleted, and `unarchive` reverses it. --read-only-sharepoint asks Graph to make its SharePoint site read-only for members when archiving. The command waits (up to --timeout) and checks `isArchived`; Graph has no read for the site's read-only state, so that part is reported as unverified. On a team that is already archived the flag cannot be applied, and the command exits 1. Without --confirm it only previews. Needs delegated TeamSettings.ReadWrite.All. |
 | `its teams teams unarchive <team>` | Unarchive a team (by id or exact name) so members can post again. Waits (up to --timeout) and reads `isArchived` back. Without --confirm it only previews. Needs delegated TeamSettings.ReadWrite.All. |
 | `its teams teams` | Teams you are a member of. Needs delegated Team.ReadBasic.All. |
 | `its teams teams create <name>` | Create a team (the standard template). Graph does this in the background, so this waits for it to finish (up to --timeout) and reads the team back. Without --confirm it only shows what it would create. You become the owner unless --owner says otherwise. Needs delegated Team.Create. |
@@ -375,7 +375,7 @@ its teams meetings transcript <joinUrl> --format vtt --to-file meeting.vtt
 
 #### `its teams teams archive <team>`
 
-Archive a team (by id or exact name): it goes read-only for members, nothing is deleted, and `unarchive` reverses it. --read-only-sharepoint also makes its SharePoint site read-only. Graph does this in the background, so this waits (up to --timeout) and reads `isArchived` back. Without --confirm it only previews. Needs delegated TeamSettings.ReadWrite.All.
+Archive a team (by id or exact name): it goes read-only for members, nothing is deleted, and `unarchive` reverses it. --read-only-sharepoint asks Graph to make its SharePoint site read-only for members when archiving. The command waits (up to --timeout) and checks `isArchived`; Graph has no read for the site's read-only state, so that part is reported as unverified. On a team that is already archived the flag cannot be applied, and the command exits 1. Without --confirm it only previews. Needs delegated TeamSettings.ReadWrite.All.
 
 **Flags:**
 

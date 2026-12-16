@@ -15,6 +15,19 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.40.2] - 2026-12-16
+
+### Fixed
+
+- SharePoint permission grants fail verification unless every recipient has a direct grant with the requested role.
+- Teams archive checks `isArchived` and reports the SharePoint read-only part as unverified (Graph has no read for it). An already-archived team given `--read-only-sharepoint` exits non-zero, because the flag cannot be applied.
+- Exchange quarantine release checks the recipients in the read-back and exits non-zero if their release is unconfirmed.
+- Outlook send reports that Microsoft Graph accepted the message for delivery.
+- Business Central user updates verify that the expiry date was set or cleared.
+- Intune checks the settings of new enrolment restrictions and verifies priority changes even when group assignments stay the same.
+- Tactical RMM script runs exit non-zero if an agent reports a failure. Fleet runs still show every agent's result.
+- Wrike checks group membership and ticket assignees after writes. Offboarding leaves the leaver ticket open if Wrike cannot confirm a group removal.
+
 ## [0.40.1] - 2026-12-16
 
 ### Fixed
