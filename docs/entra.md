@@ -181,8 +181,8 @@ its entra messages list --days 30
 | `its entra users enable <id>` | Enable a user account. Switch to active state. Idempotent. |
 | `its entra users bootstrap-admin <id>` | Macro: create a TAP for the user, then optionally exclude them from CA policies that would block initial sign-in (e.g. phishing-resistant MFA admin policy). Emits a checklist with re-inclusion reminders. |
 | `its entra users stale` | Find users with no recent successful sign-in — candidates for offboarding/clean-up. Defaults to enabled accounts with `lastSuccessfulSignInDateTime` older than 90 days; pass --days, --include-disabled, --include-guests to widen. |
-| `its entra users disable <id>` | Disable a user account (requires --confirm). Pass --revoke-sessions to also kill active refresh tokens + cookies — recommended during offboarding so the user is forced out of M365 immediately. |
-| `its entra users revoke-sessions <id>` | Revoke all sign-in sessions for a user (POST /users/{id}/revokeSignInSessions). Forces re-auth on all clients without disabling the account. |
+| `its entra users disable <id>` | Disable a user account (requires --confirm). Pass --revoke-sessions to also invalidate refresh tokens and session cookies. Revocation can take a few minutes to reach every app. |
+| `its entra users revoke-sessions <id>` | Revoke sign-in sessions for a user (POST /users/{id}/revokeSignInSessions) without disabling the account. Revocation can take a few minutes to reach every app. |
 | `its entra users set-password <id>` | Set a user's password (requires --confirm). The calling principal needs Password Administrator / User Administrator — app-only User.ReadWrite.All returns 403. Add --force-change to require a reset at next sign-in. |
 | `its entra users delete <id>` | Soft-delete a user (requires --confirm). Recoverable for 30 days via directory/deletedItems. |
 | `its entra users transfer <id>` | Internal transfer (Company A→B): rename UPN + swap primary SMTP (optionally keep old as alias) + set company / department / manager in one pass. Requires --confirm. Cloud-only accounts (proxyAddresses must be Entra-writable). |
@@ -486,27 +486,27 @@ its entra users stale --include-disabled
 
 #### `its entra users disable <id>`
 
-Disable a user account (requires --confirm). Pass --revoke-sessions to also kill active refresh tokens + cookies — recommended during offboarding so the user is forced out of M365 immediately.
+Disable a user account (requires --confirm). Pass --revoke-sessions to also invalidate refresh tokens and session cookies. Revocation can take a few minutes to reach every app.
 
 **Flags:**
 
 | Flag | Alias | Description | Default |
 |------|-------|-------------|---------|
 | `--confirm` | `` | Confirm the disable | — |
-| `--revoke-sessions` | `` | Also call /revokeSignInSessions — invalidates refresh tokens and forces re-auth on all clients | — |
+| `--revoke-sessions` | `` | Also call /revokeSignInSessions to invalidate refresh tokens and session cookies | — |
 
 **Examples:**
 
 ```bash
 its entra users disable jane.smith@example.com --confirm
 
-# Kills active refresh tokens too — without this a signed-in session survives the disable
+# Also asks Graph to invalidate refresh tokens and session cookies
 its entra users disable jane.smith@example.com --revoke-sessions --confirm
 ```
 
 #### `its entra users revoke-sessions <id>`
 
-Revoke all sign-in sessions for a user (POST /users/{id}/revokeSignInSessions). Forces re-auth on all clients without disabling the account.
+Revoke sign-in sessions for a user (POST /users/{id}/revokeSignInSessions) without disabling the account. Revocation can take a few minutes to reach every app.
 
 **Flags:**
 
@@ -517,7 +517,7 @@ Revoke all sign-in sessions for a user (POST /users/{id}/revokeSignInSessions). 
 **Examples:**
 
 ```bash
-# First move on a suspected compromise — signs every client out without disabling the account
+# Invalidate refresh tokens and session cookies after a suspected compromise
 its entra users revoke-sessions jane.smith@example.com --confirm
 
 # Force re-auth on every device

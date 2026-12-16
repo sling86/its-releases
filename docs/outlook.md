@@ -78,8 +78,8 @@ its outlook setup --reset   # Re-run setup (overwrite config)
 | `its outlook mail unread <message_id>` | Mark a message as unread. |
 | `its outlook mail flag <message_id>` | Set follow-up flag status on a message. |
 | `its outlook mail categorise <message_id> <categories>` | Set the category list on a message (replaces existing categories). |
-| `its outlook mail delete [message_id]` | Delete one or more messages (moves to Deleted Items) and notes which folder each came from, so `mail restore` can put it back. A message already in Deleted Items is deleted permanently and cannot be restored. Pass a single id positionally, or pipe `mail list --json` to stdin with --stdin for bulk delete. |
-| `its outlook mail restore [message_id]` | Move deleted messages back to the folder each came from. Uses the local journal `mail delete` writes (~/.its/state/outlook-deleted.jsonl, kept 30 days); for a message with no entry, --to <folder> says where it goes. Pass ids, --stdin, --last N or --since 1h. Without --confirm it only shows the plan. |
+| `its outlook mail delete [message_id]` | Delete one or more messages (moves to Deleted Items) and notes which folder each came from, so `mail restore` can put it back. A message already in Deleted Items is deleted permanently and cannot be restored. Pass a single id positionally, or pipe `mail list --json` to stdin with --stdin and an explicit --max-input for bulk delete. |
+| `its outlook mail restore [message_id]` | Move deleted messages back to the folder each came from. Uses the local journal `mail delete` writes (~/.its/state/outlook-deleted.jsonl, kept 30 days); for a message with no entry, --to <folder> says where it goes. Pass ids, --stdin, --last N or --since 1h. With --stdin, --max-input defaults to 100. Without --confirm it only shows the plan. |
 | `its outlook mail draft` | Create a draft instead of sending. Nothing leaves the mailbox until `its outlook drafts send <id>`. Alias of `drafts create` / `drafts reply` — it lives here because `mail send` is where people look during an incident, and only finding `send` means firing straight at a third party (ctxc #11845 item 6). |
 | `its outlook mail send` | Send a new email directly (no draft step). Saves a copy in Sent Items. To review before it goes out — the safer default for anything to a third party — use `its outlook mail draft` (alias of `drafts create` / `drafts reply`), then `its outlook drafts send <id>`. |
 
@@ -316,7 +316,7 @@ its outlook mail categorise AAMkAGI1AAAt0M0AAA= "IT,Follow up" --user jane.smith
 
 #### `its outlook mail delete [message_id]`
 
-Delete one or more messages (moves to Deleted Items) and notes which folder each came from, so `mail restore` can put it back. A message already in Deleted Items is deleted permanently and cannot be restored. Pass a single id positionally, or pipe `mail list --json` to stdin with --stdin for bulk delete.
+Delete one or more messages (moves to Deleted Items) and notes which folder each came from, so `mail restore` can put it back. A message already in Deleted Items is deleted permanently and cannot be restored. Pass a single id positionally, or pipe `mail list --json` to stdin with --stdin and an explicit --max-input for bulk delete.
 
 **Flags:**
 
@@ -331,12 +331,12 @@ Delete one or more messages (moves to Deleted Items) and notes which folder each
 ```bash
 its outlook mail delete <message_id> --confirm
 
-its outlook mail --filter "from/emailAddress/address eq 'spammer@x'" --json | its outlook mail delete --stdin --confirm
+its outlook mail --filter "from/emailAddress/address eq 'spammer@x'" --json | its outlook mail delete --stdin --confirm --max-input 100
 ```
 
 #### `its outlook mail restore [message_id]`
 
-Move deleted messages back to the folder each came from. Uses the local journal `mail delete` writes (~/.its/state/outlook-deleted.jsonl, kept 30 days); for a message with no entry, --to <folder> says where it goes. Pass ids, --stdin, --last N or --since 1h. Without --confirm it only shows the plan.
+Move deleted messages back to the folder each came from. Uses the local journal `mail delete` writes (~/.its/state/outlook-deleted.jsonl, kept 30 days); for a message with no entry, --to <folder> says where it goes. Pass ids, --stdin, --last N or --since 1h. With --stdin, --max-input defaults to 100. Without --confirm it only shows the plan.
 
 **Flags:**
 
@@ -708,7 +708,7 @@ its outlook folders delete "IT Archive" --user jane.smith@example.com --confirm
 | `its outlook attachments extract <message_id> [attachment_id]` | Readable TEXT out of an attachment — DOCX, XLSX (tab-separated per sheet), PPTX (per slide), PDF (needs pdftotext), HTML, CSV/plain text. --all does every readable attachment on the message, skipping inline images. Nothing is written to disk. |
 | `its outlook attachments get <message_id> [attachment_id]` | Get a single attachment (includes contentBytes for fileAttachment). Pass --save-all <dir> to dump every attachment on the message instead of one. |
 | `its outlook attachments add <message_id>` | Attach a file to a draft message. Pass --file <path> to read from disk, or --content-bytes (base64) directly. |
-| `its outlook attachments delete <message_id> [attachment_id]` | Delete attachment(s) from a message. Single: pass <message_id> <attachment_id>. Bulk: pass <message_id> and pipe `attachments list --json` to stdin with --stdin. |
+| `its outlook attachments delete <message_id> [attachment_id]` | Delete attachment(s) from a message. Single: pass <message_id> <attachment_id>. Bulk: pass <message_id> and pipe `attachments list --json` to stdin with --stdin and an explicit --max-input. |
 
 #### `its outlook attachments <message_id>`
 
@@ -790,7 +790,7 @@ its outlook attachments add <draft_id> --file logo.png --content-type image/png 
 
 #### `its outlook attachments delete <message_id> [attachment_id]`
 
-Delete attachment(s) from a message. Single: pass <message_id> <attachment_id>. Bulk: pass <message_id> and pipe `attachments list --json` to stdin with --stdin.
+Delete attachment(s) from a message. Single: pass <message_id> <attachment_id>. Bulk: pass <message_id> and pipe `attachments list --json` to stdin with --stdin and an explicit --max-input.
 
 **Flags:**
 
@@ -805,7 +805,7 @@ Delete attachment(s) from a message. Single: pass <message_id> <attachment_id>. 
 ```bash
 its outlook attachments delete <message_id> <attachment_id> --confirm
 
-its outlook attachments <message_id> --json | its outlook attachments delete <message_id> --stdin --confirm
+its outlook attachments <message_id> --json | its outlook attachments delete <message_id> --stdin --confirm --max-input 100
 ```
 
 ---

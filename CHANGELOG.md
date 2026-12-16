@@ -15,6 +15,18 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.40.1] - 2026-12-16
+
+### Fixed
+
+- Entra commands now fail when Microsoft Graph does not confirm session revocation. Wrike leaves the leaver ticket open, and confirmed revocations report that changes can take a few minutes to reach every app.
+- Entra offboarding reads back the account state after disabling it and reports failure with a non-zero exit code when a step fails.
+- UniFi commands now report controller errors returned with HTTP 200. Clearing a fixed IP requires the client to appear in the follow-up read before reporting success.
+- RMM firewall removal, printer removal and print queue clearing now require an explicit empty result to verify absence. Unreadable agent output fails the command and includes the agent's response.
+- Stdin batches report failed rows and honour `--on-error` when a command returns a failed outcome.
+- Outlook mail delete, mail restore and attachment delete enforce `--max-input` before the first write and exit non-zero if an item fails.
+- Boolean `--confirm` flags refuse attached values such as `--confirm=false`.
+
 ## [0.40.0] - 2026-12-16
 
 ### Added
