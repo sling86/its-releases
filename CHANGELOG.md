@@ -15,6 +15,15 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.40.3] - 2026-12-21
+
+### Fixed
+
+- `its outlook` now runs as the signed-in person when their sign-in carries `Mail.ReadWrite` and `Mail.Send`, and always under `--auth delegated` (which beats `OUTLOOK_DELEGATED=0`). Before, both were ignored unless `OUTLOOK_DELEGATED=1` was set, so a person with delegated Mail permissions still ran as the app and was asked for `OUTLOOK_DEFAULT_USER`. A sign-in without both keeps the app-only default. When auto mode moves off `OUTLOOK_DEFAULT_USER` it says so on stderr. `OUTLOOK_DELEGATED=0` turns the sign-in off.
+- `its entra groups get|members|owners|add-member|remove-member|edit-rule|make-dynamic|audit-rules` take an exact group name (quoted if it has spaces) as well as an id. A name used to reach Graph as an id and fail with `Invalid object identifier`.
+- `its entra apps assign|unassign` wait up to 20 seconds for the read-back. Entra lists a new assignment a few seconds late, so a good write reported `verified: false` and exit code 1.
+- A 403 on a delegated consent or app-role write now says when the app you signed in through lacks the delegated permission (`DelegatedPermissionGrant.ReadWrite.All`, `AppRoleAssignment.ReadWrite.All`), not "switch on a PIM role", which cannot fix it.
+
 ## [0.40.2] - 2026-12-16
 
 ### Fixed
