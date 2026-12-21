@@ -15,6 +15,13 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.41.0] - 2026-12-21
+
+### Added
+
+- `its entra apps remove-permission <app> <Perm1,Perm2> [--type role|scope]` takes permissions off an app's requested list (requiredResourceAccess), so a portal "Grant admin consent" click can't grant them back. It previews without `--confirm`, leaves existing grants alone and says so, and reads back after. `apps apply` only ever adds, so there was no CLI way to do this.
+- `its entra apps remove-password <app> <keyId>` removes one client secret. It previews without `--confirm`, refuses the app's last live credential (secret or certificate) and reads back after. Before, the only way to drop a live secret was the portal or a raw Graph call.
+
 ## [0.40.3] - 2026-12-21
 
 ### Fixed

@@ -2540,6 +2540,8 @@ its entra doctor --watch
 | `its entra apps register <name>` | Bootstrap a new Entra app registration end-to-end — creates the application, its service principal, and a 12-month client secret. Returns the appId, objectId, SP id, and the plaintext secret (only shown once). |
 | `its entra apps add-cert <app>` | Add a certificate credential to an app registration WITHOUT dropping the existing ones (Graph replaces the whole keyCredentials list, so this sends existing + new). Refuses a certificate whose thumbprint is already on the app. Reads back and prints the thumbprint and expiry. |
 | `its entra apps remove-cert <app> <cert>` | Remove one certificate (by keyId or SHA-1 thumbprint) from an app registration. Graph replaces the whole keyCredentials list, so this sends the existing list minus that one. Refuses when it is the app's last credential (no other certificate or client secret). Previews without --confirm; reads back after. |
+| `its entra apps remove-password <app> <key_id>` | Remove one client secret (by keyId) from an app registration. Anything still using that secret stops signing in. Refuses when it is the app's last live credential (secret or certificate). Previews without --confirm; reads back after. |
+| `its entra apps remove-permission <app> <permissions>` | Remove declared permissions from an app registration's requested list (requiredResourceAccess). The opposite of what `apps apply` adds; it does not touch grants that already exist (see `consent remove-scope` / `consent app-role-revoke`) and warns about them. Previews without --confirm; reads back after. |
 | `its entra apps add-password <app>` | Rotate / add a client secret on an existing app registration. The plaintext secretText is only returned once. |
 | `its entra apps secrets` | Credential expiry dashboard — every client secret and certificate across all app registrations, with days-left and a status of EXPIRED, expiring (within --warn-days), long-lived (>2y), or ok. |
 | `its entra apps rotate <app>` | Mint a new client secret on an app registration and store it straight into the OS keychain (--env-key), Bitwarden (--bw), and/or a mode-0600 file (--to-file, for handing straight to `dokploy env set --from-file`). Additive — existing credentials are untouched unless --prune-expired. Output carries a fingerprint, never the secret (unless --include-secrets). Fails closed: if every storage target fails (locked vault, unavailable keychain) the new credential is rolled back and nothing is printed — pass --include-secrets to accept the secret on stderr instead. |
@@ -2607,6 +2609,42 @@ Remove one certificate (by keyId or SHA-1 thumbprint) from an app registration. 
 ```bash
 # Other certificates are kept. Refuses to remove the app's last credential.
 its entra apps remove-cert its-sp-groups-reader 48F2F8FF9C32A8448E965CE0C3CCBFE609F1EE8A --confirm
+```
+
+#### `its entra apps remove-password <app> <key_id>`
+
+Remove one client secret (by keyId) from an app registration. Anything still using that secret stops signing in. Refuses when it is the app's last live credential (secret or certificate). Previews without --confirm; reads back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--confirm` | `` | Remove it | — |
+
+**Examples:**
+
+```bash
+# Find the keyId with `its entra apps secrets`. Refuses to remove the app's last live credential.
+its entra apps remove-password "Entra MCP Server" 4971a5d2-e663-46fd-875f-2c9e2f418d24 --confirm
+```
+
+#### `its entra apps remove-permission <app> <permissions>`
+
+Remove declared permissions from an app registration's requested list (requiredResourceAccess). The opposite of what `apps apply` adds; it does not touch grants that already exist (see `consent remove-scope` / `consent app-role-revoke`) and warns about them. Previews without --confirm; reads back after.
+
+**Flags:**
+
+| Flag | Alias | Description | Default |
+|------|-------|-------------|---------|
+| `--type` | `` | role = application permission, scope = delegated | role |
+| `--resource-app-id` | `` | Resource appId (default: Microsoft Graph) | — |
+| `--confirm` | `` | Remove them | — |
+
+**Examples:**
+
+```bash
+# Takes them off the app's requested permissions, so a portal 'Grant admin consent' click can't put them back. Revoke the grant itself with `its entra consent app-role-revoke`.
+its entra apps remove-permission c15df88c-3070-4606-a95b-27a871b6a7da Mail.ReadWrite,Mail.Send --type role --confirm
 ```
 
 #### `its entra apps add-password <app>`

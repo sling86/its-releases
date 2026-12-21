@@ -43,7 +43,7 @@ its <provider> <resource> [action] [args] [--flags]
 | Provider | Alias | Commands | Docs |
 |----------|-------|----------|------|
 | Tactical RMM | `rmm` | 95 commands, 22 resources | [rmm.md](./rmm.md) |
-| Entra ID | `entra` | 153 commands, 27 resources | [entra.md](./entra.md) |
+| Entra ID | `entra` | 155 commands, 27 resources | [entra.md](./entra.md) |
 | Dokploy | `dokploy` | 126 commands, 25 resources | [dokploy.md](./dokploy.md) |
 | Bitwarden | `bw` | 72 commands, 17 resources | [bw.md](./bw.md) |
 | SharePoint | `sp` | 69 commands, 14 resources | [sp.md](./sp.md) |

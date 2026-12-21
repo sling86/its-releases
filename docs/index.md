@@ -12,7 +12,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [cli.md](./cli.md) | CLI reference — usage, options, output modes |
 | [global.md](./global.md) | Global commands — 25 commands that take no provider |
 | [rmm.md](./rmm.md) | Tactical RMM — 95 commands across 22 resources |
-| [entra.md](./entra.md) | Entra ID — 153 commands across 27 resources |
+| [entra.md](./entra.md) | Entra ID — 155 commands across 27 resources |
 | [dokploy.md](./dokploy.md) | Dokploy — 126 commands across 25 resources |
 | [bw.md](./bw.md) | Bitwarden — 72 commands across 17 resources |
 | [sp.md](./sp.md) | SharePoint — 69 commands across 14 resources |
@@ -34,7 +34,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [yodeck.md](./yodeck.md) | Yodeck — 3 commands across 2 resources |
 | [purview.md](./purview.md) | Purview — 2 commands across 2 resources |
 
-**22 providers** · **288 resources** · **1094 commands**
+**22 providers** · **288 resources** · **1096 commands**
 
 ### [Tactical RMM](./rmm.md)
 
@@ -89,7 +89,7 @@ Start here to find any command, resource, or source file in the `its` CLI.
 | [break-glass](./entra.md#break-glass) | audit | `src/providers/entra/commands/break-glass.ts` |
 | [whoami](./entra.md#whoami) | show | `src/providers/entra/commands/whoami.ts` |
 | [doctor](./entra.md#doctor) | list | `src/providers/entra/commands/doctor.ts` |
-| [apps](./entra.md#apps) | register, add-cert, remove-cert, add-password, secrets, rotate, plan, apply, permissions, export, audit, usage, assignments, assign, unassign | `src/providers/entra/commands/apps.ts` |
+| [apps](./entra.md#apps) | register, add-cert, remove-cert, remove-password, remove-permission, add-password, secrets, rotate, plan, apply, permissions, export, audit, usage, assignments, assign, unassign | `src/providers/entra/commands/apps.ts` |
 | [admin-bootstrap](./entra.md#admin-bootstrap) | run | `src/providers/entra/commands/admin-bootstrap.ts` |
 | [pim](./entra.md#pim) | list, activate, deactivate, assign, unassign, eligible, settings, set | `src/providers/entra/commands/pim.ts` |
 | [sync](./entra.md#sync) | status, logs, provision | `src/providers/entra/commands/sync.ts` |
@@ -733,6 +733,8 @@ its
 │   │   ├── register <name>
 │   │   ├── add-cert <app>
 │   │   ├── remove-cert <app> <cert>
+│   │   ├── remove-password <app> <key_id>
+│   │   ├── remove-permission <app> <permissions>
 │   │   ├── add-password <app>
 │   │   ├── secrets
 │   │   ├── rotate <app>
