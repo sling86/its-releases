@@ -15,6 +15,16 @@ HEAD (conventional-commit prefixes only: `feat`, `fix`, `perf`,
 
 _Nothing yet._
 
+## [0.41.1] - 2026-12-26
+
+### Added
+
+- `its rmm tasks edit --task <id> --weekdays mon,tue,...` changes the days of a weekly task and leaves the time alone.
+
+### Fixed
+
+- `its rmm tasks create --weekdays` set every day one early (Monday to Friday ran Sunday to Thursday). Tasks created before this fix keep the wrong days until you run `tasks edit --weekdays` on them.
+
 ## [0.41.0] - 2026-12-21
 
 ### Added

@@ -1409,7 +1409,7 @@ its rmm checks delete <check-id> --confirm
 |---------|-------------|
 | `its rmm tasks [agent]` | Recurring task schedule attached to one agent — script + interval + next-run. Pass --policy <id> instead of an agent to list a policy's tasks, including the check-failure remediations that fire fleet-wide. |
 | `its rmm tasks create [agent]` | Create an automated task that runs a script. Target an agent, or --policy <id> to apply across every agent under a policy. Default is a manual task (run on demand); --daily-time HH:MM makes it scheduled (+ --weekdays to limit days); --on-check-failure <checkId> makes it a remediation that fires whenever that check fails. |
-| `its rmm tasks edit` | Enable or disable an existing task without delete+recreate. Recreating a policy checkfailure task would lose its assigned_check wiring, so this is the only safe way to arm or disarm a remediation. Also retunes name, severity and run-asap. |
+| `its rmm tasks edit` | Enable or disable an existing task without delete+recreate. Recreating a policy checkfailure task would lose its assigned_check wiring, so this is the only safe way to arm or disarm a remediation. Also retunes name, severity and run-asap, and changes the days of a weekly task (the time stays). |
 | `its rmm tasks delete` | Remove a scheduled task from an agent. Destructive — needs --confirm. |
 
 #### `its rmm tasks [agent]`
@@ -1474,7 +1474,7 @@ its rmm tasks create <agent-id> --name "Weekly reboot" --script <script-id> --da
 
 #### `its rmm tasks edit`
 
-Enable or disable an existing task without delete+recreate. Recreating a policy checkfailure task would lose its assigned_check wiring, so this is the only safe way to arm or disarm a remediation. Also retunes name, severity and run-asap.
+Enable or disable an existing task without delete+recreate. Recreating a policy checkfailure task would lose its assigned_check wiring, so this is the only safe way to arm or disarm a remediation. Also retunes name, severity and run-asap, and changes the days of a weekly task (the time stays).
 
 **Flags:**
 
@@ -1486,10 +1486,14 @@ Enable or disable an existing task without delete+recreate. Recreating a policy 
 | `--name` | `` | Rename the task | — |
 | `--severity` | `` | Alert severity | — |
 | `--run-asap` | `` | Run as soon as possible after a missed schedule | — |
+| `--weekdays` | `` | Replace the days a weekly task runs on (mon,tue,wed,thu,fri,sat,sun). Weekly tasks only | — |
 
 **Examples:**
 
 ```bash
+# Monday to Friday at the time the task already has
+its rmm tasks edit --task 92 --weekdays mon,tue,wed,thu,fri --confirm
+
 # Turn on a checkfailure task created with --disabled
 its rmm tasks edit --task 243 --enable --confirm
 
